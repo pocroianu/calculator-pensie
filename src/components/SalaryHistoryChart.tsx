@@ -1,3 +1,4 @@
+import { useChartPalette } from '../hooks/useChartPalette';
 import React from 'react';
 import {
   Chart as ChartJS,
@@ -43,6 +44,7 @@ interface YearlyData {
 
 const SalaryHistoryChart: React.FC<Props> = ({ contributionPeriods }) => {
   const { t } = useTranslation();
+  const palette = useChartPalette();
 
   // Calculate yearly salary data from contribution periods
   const chartData = React.useMemo(() => {
@@ -180,7 +182,7 @@ const SalaryHistoryChart: React.FC<Props> = ({ contributionPeriods }) => {
       {
         label: t('pension.salaryHistory.yourSalary'),
         data: chartData.map(d => d.userSalary),
-        borderColor: 'rgba(59, 130, 246, 1)', // blue-500
+        borderColor: palette.primary,
         backgroundColor: 'rgba(59, 130, 246, 0.1)',
         fill: false,
         tension: 0.3,
@@ -203,7 +205,7 @@ const SalaryHistoryChart: React.FC<Props> = ({ contributionPeriods }) => {
       {
         label: t('pension.salaryHistory.nationalAverage'),
         data: chartData.map(d => d.nationalAverage),
-        borderColor: 'rgba(156, 163, 175, 1)', // gray-400
+        borderColor: palette.comparison,
         backgroundColor: 'rgba(156, 163, 175, 0.1)',
         borderDash: [5, 5],
         fill: false,
@@ -216,6 +218,7 @@ const SalaryHistoryChart: React.FC<Props> = ({ contributionPeriods }) => {
 
   const options: ChartOptions<'line'> = {
     responsive: true,
+    animation: false,
     maintainAspectRatio: false,
     interaction: {
       mode: 'index',
@@ -225,7 +228,10 @@ const SalaryHistoryChart: React.FC<Props> = ({ contributionPeriods }) => {
       legend: {
         position: 'bottom',
         labels: {
-          padding: 20,
+          padding: 16,
+          color: palette.ink,
+          boxWidth: 9,
+          boxHeight: 9,
           usePointStyle: true,
           font: {
             size: 11,
@@ -233,6 +239,7 @@ const SalaryHistoryChart: React.FC<Props> = ({ contributionPeriods }) => {
         },
       },
       tooltip: {
+        ...palette.tooltip,
         callbacks: {
           label: function(context) {
             const label = context.dataset.label || '';
@@ -259,8 +266,10 @@ const SalaryHistoryChart: React.FC<Props> = ({ contributionPeriods }) => {
     },
     scales: {
       x: {
+        ...palette.x,
         display: true,
         title: {
+          color: palette.ink,
           display: true,
           text: t('pension.salaryHistory.year'),
           font: {
@@ -268,15 +277,20 @@ const SalaryHistoryChart: React.FC<Props> = ({ contributionPeriods }) => {
           },
         },
         ticks: {
+          color: palette.ink,
+          maxTicksLimit: 7,
+          padding: 7,
           font: {
-            size: 10,
+            size: 11,
           },
-          maxRotation: 45,
+          maxRotation: 0,
         },
       },
       y: {
+        ...palette.y,
         display: true,
         title: {
+          color: palette.ink,
           display: true,
           text: t('pension.salaryHistory.salaryRON'),
           font: {
@@ -284,8 +298,11 @@ const SalaryHistoryChart: React.FC<Props> = ({ contributionPeriods }) => {
           },
         },
         ticks: {
+          color: palette.ink,
+          maxTicksLimit: 7,
+          padding: 7,
           font: {
-            size: 10,
+            size: 11,
           },
           callback: function(value) {
             return formatCurrency(value as number);
@@ -309,7 +326,7 @@ const SalaryHistoryChart: React.FC<Props> = ({ contributionPeriods }) => {
       <div className="p-6">
         {/* Statistics Summary - WCAG AA Compliant */}
         {statistics && (
-          <div className="grid grid-cols-3 gap-4 mb-6" role="group" aria-label="Salary statistics">
+          <div className="chart-metrics grid grid-cols-3 gap-2 sm:gap-4 mb-6" role="group" aria-label="Salary statistics">
             <div className="text-center p-3 bg-a11y-neutral-bg rounded-lg">
               <div className="flex items-center justify-center gap-1 mb-1">
                 {statistics.avgRatio >= 1 ? (

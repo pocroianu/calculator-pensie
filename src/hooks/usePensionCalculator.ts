@@ -39,8 +39,8 @@ const DEFAULT_INPUTS: PensionInputs = {
   retirementYear: 2035,
   contributionPeriods: [
     {
-      fromDate: '2015-09-01',
-      toDate: '2019-06-30',
+      fromDate: '1990-09-01',
+      toDate: '1994-06-30',
       nonContributiveType: 'university',
     },
     {

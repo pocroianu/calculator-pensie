@@ -586,6 +586,10 @@
         "title": "Pension Estimate",
         "monthlyPension": "Monthly Pension",
         "yearlyPension": "Yearly Pension",
+        "pillar": "Pillar I",
+        "rate": "Gross replacement rate",
+        "salary": "Latest gross salary",
+        "standardAge": "Standard age",
         "basedOn": "Based on {{points}} total points",
         "formula": "Based on the 2024 Romanian pension calculation formula",
         "completeMinimum": "Complete the minimum contribution period to see your estimated pension"

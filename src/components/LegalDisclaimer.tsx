@@ -109,7 +109,7 @@ const LegalDisclaimer: React.FC<LegalDisclaimerProps> = ({ onAccept }) => {
       {/* Modal Overlay */}
       {isOpen && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50"
+          className="legal-overlay fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50"
           data-testid="legal-disclaimer-modal"
           onClick={handleBackdropClick}
           role="presentation"

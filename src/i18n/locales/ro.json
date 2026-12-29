@@ -586,6 +586,10 @@
         "title": "Estimare Pensie",
         "monthlyPension": "Pensie Lunară",
         "yearlyPension": "Pensie Anuală",
+        "pillar": "Pilonul I",
+        "rate": "Rata brută de înlocuire",
+        "salary": "Ultimul salariu brut",
+        "standardAge": "Vârsta standard",
         "basedOn": "Bazat pe {{points}} puncte totale",
         "formula": "Conform formulei de calcul a pensiei din 2024",
         "completeMinimum": "Completează perioada minimă de contribuție pentru a vedea pensia estimată"

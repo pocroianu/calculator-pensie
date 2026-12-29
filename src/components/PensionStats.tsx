@@ -24,6 +24,7 @@ import Tabs from './Tabs';
 import { debouncedAnnounce, getProgressDescription } from '../utils/accessibility';
 
 interface Props {
+  standardAge?: number;
   pensionDetails: PensionDetails;
   inputs: PensionInputs;
 }
@@ -47,6 +48,7 @@ const getInitialTab = (): ResultsTab => {
 
 const PensionStats: React.FC<Props> = ({
   pensionDetails,
+  standardAge = RETIREMENT_AGE,
   inputs
 }) => {
   const { t } = useTranslation();
@@ -190,11 +192,21 @@ const PensionStats: React.FC<Props> = ({
 
   const validationStatus = getValidationStatus();
 
+  // Compare against the most recent employment period, regardless of entry order.
+  const lastJob = inputs.contributionPeriods?.reduce<ContributionPeriod | undefined>((latest, period) => {
+    if (period.nonContributiveType || !period.fromDate || !period.toDate || period.toDate < period.fromDate) return latest;
+    return !latest || period.toDate > latest.toDate ? period : latest;
+  }, undefined);
+  const gross = lastJob?.monthlyGrossSalary;
+  const replacement = gross && gross > 0 && pensionDetails.monthlyPension > 0
+    ? formatPercentage(100 * pensionDetails.monthlyPension / gross)
+    : '—';
+
   // Calculate gap count for badge
   const gapCount = hasGaps ? gapAnalysis.gaps.length : 0;
 
   return (
-    <div className="space-y-5" role="region" aria-label={t('accessibility.resultsSection')}>
+    <div className="results-stack" role="region" aria-label={t('accessibility.resultsSection')}>
       {/* Print Header - only visible when printing */}
       {isPrinting && <PrintHeader />}
 
@@ -202,38 +214,31 @@ const PensionStats: React.FC<Props> = ({
       {isPrinting && <PrintSummary pensionDetails={pensionDetails} inputs={inputs} />}
 
       <section
-        className="overflow-hidden rounded-lg border border-blue-100 bg-white shadow-sm dark:border-blue-900 dark:bg-dark-bg-secondary print-no-break"
+        className="estimate print-no-break"
         data-tour="pension-estimate"
         aria-labelledby="pension-estimate-heading"
         aria-live="polite"
       >
-        <div className="flex flex-col gap-3 border-b border-blue-100 bg-blue-50 px-5 py-4 dark:border-blue-900 dark:bg-blue-900/20 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2">
-            <TrendingUp className="h-5 w-5 text-blue-700 dark:text-blue-300" aria-hidden="true" />
-            <h2 id="pension-estimate-heading" className="font-semibold text-slate-950 dark:text-dark-text">
+        <div className="estimate-face">
+          <svg className="estimate-engraving" viewBox="0 0 360 240" fill="none" aria-hidden="true">
+            {Array.from({ length: 25 }, (_, i) => (
+              <path key={i} d={`M-20 ${260 + i * 4} C155 ${130 - i * 6} 205 ${345 - i * 7} 385 ${-30 + i * 7}`} stroke="currentColor" />
+            ))}
+          </svg>
+          <div className="relative flex items-center justify-between gap-2">
+            <h2 id="pension-estimate-heading" className="flex items-center gap-2 text-sm font-semibold">
+              <TrendingUp size={18} aria-hidden="true" />
               {t('pension.stats.pensionEstimate.title')}
             </h2>
+            <PrintButton />
           </div>
-          <PrintButton />
-        </div>
-
-        <div className="grid gap-5 p-5 lg:grid-cols-[minmax(0,1fr)_minmax(240px,0.65fr)] lg:items-center">
-          <div>
+          <div className="relative mt-5">
             {pensionDetails.monthlyPension > 0 ? (
               <>
-                <div className="text-sm font-medium text-slate-500 dark:text-dark-text-muted" id="monthly-pension-label">
-                  {t('pension.stats.pensionEstimate.monthlyPension')}
-                </div>
-                <div
-                  className="mt-2 text-4xl font-semibold tracking-normal text-slate-950 dark:text-dark-text sm:text-5xl"
-                  aria-labelledby="monthly-pension-label"
-                  role="status"
-                >
+                <div id="monthly-pension-label">{t('pension.stats.pensionEstimate.monthlyPension')}</div>
+                <div className="estimate-amount" aria-labelledby="monthly-pension-label" role="status">
                   {formatCurrency(pensionDetails.monthlyPension)}
                 </div>
-                <p className="mt-2 text-sm text-slate-600 dark:text-dark-text-secondary">
-                  {t('pension.stats.pensionEstimate.basedOn', { points: formatPoints(pensionDetails.totalPoints) })}
-                </p>
               </>
             ) : (
               <div className="flex items-start gap-4" data-testid="pension-blocked-message" role="status">
@@ -245,10 +250,10 @@ const PensionStats: React.FC<Props> = ({
                   )}
                 </div>
                 <div>
-                  <div className="text-sm font-medium uppercase tracking-wide text-red-700 dark:text-red-300">
-                    Action needed
+                  <div className="text-sm font-medium text-rose-200">
+                    {t('pension.stats.pensionEstimate.monthlyPension')}
                   </div>
-                  <p className="mt-2 max-w-xl text-base leading-7 text-slate-700 dark:text-dark-text-secondary">
+                  <p className="mt-2 max-w-xl text-base leading-7">
                     {pensionDetails.error === 'overlappingPeriods'
                       ? t('pension.contributionPeriods.validation.calculationBlockedByOverlap')
                       : pensionDetails.error || t('pension.stats.pensionEstimate.completeMinimum')}
@@ -258,51 +263,64 @@ const PensionStats: React.FC<Props> = ({
             )}
           </div>
 
-          <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-dark-border dark:bg-dark-bg">
-            <div className="flex items-center justify-between gap-4">
-              <span className="text-sm text-slate-600 dark:text-dark-text-secondary">
-                {t('pension.stats.pensionEstimate.yearlyPension')}
-              </span>
-              <span className="text-lg font-semibold text-slate-950 dark:text-dark-text">
-                {formatCurrency((pensionDetails.monthlyPension || 0) * 12)}
-              </span>
-            </div>
-            <div className="mt-3 border-t border-slate-200 pt-3 text-xs leading-5 text-slate-500 dark:border-dark-border dark:text-dark-text-muted">
-              {t('pension.stats.pensionEstimate.formula')}
-            </div>
+          <div className="estimate-year">
+            <span>{t('pension.stats.pensionEstimate.yearlyPension')}</span>
+            <strong>{formatCurrency((pensionDetails.monthlyPension || 0) * 12)}</strong>
           </div>
+        </div>
+        <dl className="estimate-metrics">
+          <div>
+            <dt>{t('pension.stats.pointsBreakdown.totalPoints')}</dt>
+            <dd>{hasCalculationError ? '—' : formatPoints(pensionDetails.totalPoints)} pts</dd>
+          </div>
+          <div>
+            <dt>{t('pension.stats.pensionEstimate.standardAge')}</dt>
+            <dd>{standardAge} <small>{t('pension.stats.timeline.years')}</small></dd>
+          </div>
+          <div>
+            <dt>{t('pension.stats.pensionEstimate.rate')}</dt>
+            <dd>{replacement}</dd>
+          </div>
+        </dl>
+        <div className="estimate-note">
+          <span>{t('pension.stats.pensionEstimate.formula')}</span>
+          {replacement !== '—' && gross && (
+            <span>{t('pension.stats.pensionEstimate.salary')} · {formatCurrency(gross)}</span>
+          )}
         </div>
       </section>
 
-      {/* Status Card - Always visible */}
-      <div
-        className={`rounded-lg border p-4 ${validationStatus.color}`}
-        role="status"
-        aria-live="polite"
-      >
-        <div className="flex items-start gap-3">
-          <span aria-hidden="true">{validationStatus.icon}</span>
-          <p className="text-sm">{validationStatus.message}</p>
+      <div className="status-pair">
+        {/* Status Card - Always visible */}
+        <div
+          className={`rounded-lg border p-4 ${validationStatus.color}`}
+          role="status"
+          aria-live="polite"
+        >
+          <div className="flex items-start gap-3">
+            <span aria-hidden="true">{validationStatus.icon}</span>
+            <p className="text-sm">{validationStatus.message}</p>
+          </div>
         </div>
-      </div>
 
-      {/* Retirement Status - Always visible */}
-      <div
-        className={`${hasCalculationError ? 'bg-a11y-neutral-bg-subtle border-a11y-neutral-border text-a11y-neutral-text' : (pensionDetails.yearsUntilRetirement ?? 0) <= 0 ? 'bg-a11y-info-bg-subtle border-a11y-info-border text-a11y-info-text' : 'bg-a11y-neutral-bg-subtle border-a11y-neutral-border text-a11y-neutral-text'} rounded-lg border p-4`}
-        role="status"
-      >
-        <div className="flex items-start gap-3">
-          <Clock className="w-5 h-5 text-a11y-info-icon" aria-hidden="true" />
-          <div>
-            <h3 className="font-medium">{t('pension.stats.retirementStatus.title')}</h3>
-            <p className="text-sm">
-              {hasCalculationError
-                ? t('pension.stats.retirementStatus.unavailable', 'Complete valid contribution periods to calculate retirement status')
-                : (pensionDetails.yearsUntilRetirement ?? 0) <= 0
-                ? t('pension.stats.retirementStatus.eligible')
-                : t('pension.stats.retirementStatus.yearsRemaining', { years: pensionDetails.yearsUntilRetirement })
-              }
-            </p>
+        {/* Retirement Status - Always visible */}
+        <div
+          className={`${hasCalculationError ? 'bg-a11y-neutral-bg-subtle border-a11y-neutral-border text-a11y-neutral-text' : (pensionDetails.yearsUntilRetirement ?? 0) <= 0 ? 'bg-a11y-info-bg-subtle border-a11y-info-border text-a11y-info-text' : 'bg-a11y-neutral-bg-subtle border-a11y-neutral-border text-a11y-neutral-text'} rounded-lg border p-4`}
+          role="status"
+        >
+          <div className="flex items-start gap-3">
+            <Clock className="w-5 h-5 text-a11y-info-icon" aria-hidden="true" />
+            <div>
+              <h3 className="font-medium">{t('pension.stats.retirementStatus.title')}</h3>
+              <p className="text-sm">
+                {hasCalculationError
+                  ? t('pension.stats.retirementStatus.unavailable', 'Complete valid contribution periods to calculate retirement status')
+                  : (pensionDetails.yearsUntilRetirement ?? 0) <= 0
+                  ? t('pension.stats.retirementStatus.eligible')
+                  : t('pension.stats.retirementStatus.yearsRemaining', { years: pensionDetails.yearsUntilRetirement })
+                }
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -320,8 +338,8 @@ const PensionStats: React.FC<Props> = ({
         >
           {/* Tab Content */}
           {activeTab === 'overview' && (
-            <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
-        <div className="space-y-5">
+            <div className="overview-grid">
+        <div className="overview-cards">
           {/* Timeline Card */}
           <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm dark:border-dark-border dark:bg-dark-bg-secondary print-no-break">
             <div className="border-b border-slate-200 bg-slate-50 p-4 dark:border-dark-border dark:bg-dark-bg">
@@ -339,7 +357,7 @@ const PensionStats: React.FC<Props> = ({
                 </div>
                 <div>
                   <div className="text-sm text-gray-600 dark:text-dark-text-secondary mb-1">{t('pension.stats.timeline.retirementAge')}</div>
-                  <div className="text-lg font-medium dark:text-dark-text">{RETIREMENT_AGE} {t('pension.stats.timeline.years')}</div>
+                  <div className="text-lg font-medium dark:text-dark-text">{standardAge} {t('pension.stats.timeline.years')}</div>
                 </div>
               </div>
 
@@ -619,7 +637,7 @@ const PensionStats: React.FC<Props> = ({
                 </div>
                 <div>
                   <div className="text-sm text-gray-600 dark:text-dark-text-secondary mb-1">{t('pension.stats.timeline.retirementAge')}</div>
-                  <div className="text-lg font-medium dark:text-dark-text">{RETIREMENT_AGE} {t('pension.stats.timeline.years')}</div>
+                  <div className="text-lg font-medium dark:text-dark-text">{standardAge} {t('pension.stats.timeline.years')}</div>
                 </div>
               </div>
             </div>

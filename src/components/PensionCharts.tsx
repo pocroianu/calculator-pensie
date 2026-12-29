@@ -1,3 +1,4 @@
+import { useChartPalette } from '../hooks/useChartPalette';
 import React from 'react';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend, Chart, TooltipItem } from 'chart.js';
 import { Pie } from 'react-chartjs-2';
@@ -17,6 +18,7 @@ interface Props {
 
 const PensionCharts: React.FC<Props> = ({ contributionPeriods, birthDate, className = '' }) => {
   const { t } = useTranslation();
+  const palette = useChartPalette();
 
   // Calculate data for contribution type pie chart
   const contributionTypeData = React.useMemo(() => {
@@ -131,11 +133,17 @@ const PensionCharts: React.FC<Props> = ({ contributionPeriods, birthDate, classN
 
   const options = {
     responsive: true,
+    animation: false as const,
+    cutout: '62%',
+    spacing: 3,
     plugins: {
       legend: {
         position: 'bottom' as const,
         labels: {
-          padding: 20,
+          padding: 16,
+          color: palette.ink,
+          boxWidth: 9,
+          boxHeight: 9,
           usePointStyle: true,
           font: {
             size: 11
@@ -150,6 +158,7 @@ const PensionCharts: React.FC<Props> = ({ contributionPeriods, birthDate, classN
             const {labels} = chart.data;
             return labels.map((label: string, i: number) => ({
               text: label.length > 25 ? label.substring(0, 25) + '...' : label,
+              fontColor: palette.ink,
               fillStyle: datasets[0].backgroundColor[i],
               strokeStyle: datasets[0].borderColor[i],
               lineWidth: datasets[0].borderWidth,
@@ -161,6 +170,7 @@ const PensionCharts: React.FC<Props> = ({ contributionPeriods, birthDate, classN
         },
       },
       tooltip: {
+        ...palette.tooltip,
         callbacks: {
           label: function(context: TooltipItem<'pie'>) {
             const label = context.label || '';
@@ -173,7 +183,7 @@ const PensionCharts: React.FC<Props> = ({ contributionPeriods, birthDate, classN
   };
 
   return (
-    <div className={`space-y-6 ${className}`}>
+    <div className={`chart-stack space-y-6 ${className}`}>
       {/* Cumulative Points Accumulation Chart - Line chart showing points growth over time */}
       <CumulativePointsChart contributionPeriods={contributionPeriods} birthDate={birthDate} />
 

@@ -213,7 +213,7 @@ const ImportExportPanel = forwardRef<ImportExportPanelRef, ImportExportPanelProp
 
           {/* Panel */}
           <div
-          className="fixed right-0 top-0 z-50 flex h-full w-full max-w-xl flex-col overflow-hidden bg-white shadow-2xl dark:bg-dark-bg-secondary"
+          className="side-sheet fixed right-0 top-0 z-50 flex h-full w-full max-w-xl flex-col overflow-hidden bg-white shadow-2xl dark:bg-dark-bg-secondary"
             data-testid="import-export-panel"
           >
             {/* Header */}

@@ -85,18 +85,12 @@ const PensionCalculator = forwardRef<PensionCalculatorRef, PensionCalculatorProp
 
   return (
     <section className="space-y-6 dark:bg-dark-bg" aria-label={t('pension.title')}>
-      <div className="flex flex-col gap-4 rounded-lg border border-slate-200 bg-white p-4 shadow-sm dark:border-dark-border dark:bg-dark-bg-secondary md:flex-row md:items-center md:justify-between print:hidden">
+      <div className="workspace-heading print:hidden">
         <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-dark-text-muted">
-            Calculator workspace
-          </h2>
-          <p className="mt-1 text-sm text-slate-600 dark:text-dark-text-secondary">
-            {monthlyPension > 0
-              ? t('pension.stats.pensionEstimate.basedOn', { points: pensionDetails?.totalPoints?.toFixed(2) ?? '0.00' })
-              : t('pension.stats.retirementStatus.unavailable', 'Complete valid contribution periods to calculate retirement status')}
-          </p>
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t('pension.title')}</h1>
+          <p className="mt-1 text-sm text-slate-600 dark:text-dark-text-secondary">{t('pension.description')}</p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="workspace-actions flex flex-wrap items-center gap-2">
           <button
             onClick={() => importExportRef.current?.openPanel()}
             className="inline-flex h-10 items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 text-sm font-medium text-emerald-800 transition-colors hover:bg-emerald-100 dark:border-emerald-900 dark:bg-emerald-900/20 dark:text-emerald-300 dark:hover:bg-emerald-900/30 sm:px-4"
@@ -127,7 +121,7 @@ const PensionCalculator = forwardRef<PensionCalculatorRef, PensionCalculatorProp
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(400px,0.8fr)_minmax(0,1.2fr)]">
+      <div className="planner-grid">
           <div className="space-y-5 print-hide-input-form">
             {/* Law Version Selector */}
             <LawVersionSelector
@@ -148,13 +142,13 @@ const PensionCalculator = forwardRef<PensionCalculatorRef, PensionCalculatorProp
           </div>
 
           {/* Right Column */}
-          <div className="space-y-6">
+          <div className="result-column">
             <ErrorBoundary
               title={t('error.calculationError')}
               description={t('error.calculationErrorDescription')}
             >
               <PensionStats
-                monthlyPension={monthlyPension}
+                standardAge={lawVersion.parameters.retirementAge}
                 pensionDetails={pensionDetails}
                 inputs={inputs}
               />

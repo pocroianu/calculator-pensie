@@ -1,3 +1,4 @@
+import { useChartPalette } from '../hooks/useChartPalette';
 import React from 'react';
 import {
   Chart as ChartJS,
@@ -60,6 +61,7 @@ const TIER3_POINTS = 1.00; // Years 36+
 
 const CumulativePointsChart: React.FC<Props> = ({ contributionPeriods, birthDate }) => {
   const { t } = useTranslation();
+  const palette = useChartPalette();
 
   // Calculate cumulative points data by year
   const chartData = React.useMemo(() => {
@@ -213,22 +215,22 @@ const CumulativePointsChart: React.FC<Props> = ({ contributionPeriods, birthDate
       {
         label: t('pension.pointsAccumulation.totalPoints'),
         data: chartData.map(d => d.totalPoints),
-        borderColor: 'rgba(16, 185, 129, 1)', // emerald-500
+        borderColor: palette.total,
         backgroundColor: 'rgba(16, 185, 129, 0.1)',
         fill: false,
         tension: 0.3,
-        pointRadius: 3,
+        pointRadius: chartData.length > 24 ? 1 : 3,
         pointHoverRadius: 5,
         borderWidth: 3,
       },
       {
         label: t('pension.pointsAccumulation.contributionPoints'),
         data: chartData.map(d => d.contributionPoints),
-        borderColor: 'rgba(59, 130, 246, 1)', // blue-500
+        borderColor: palette.primary,
         backgroundColor: 'rgba(59, 130, 246, 0.1)',
         fill: true,
         tension: 0.3,
-        pointRadius: 2,
+        pointRadius: chartData.length > 24 ? 0 : 2,
         pointHoverRadius: 4,
         borderWidth: 2,
       },
@@ -239,7 +241,7 @@ const CumulativePointsChart: React.FC<Props> = ({ contributionPeriods, birthDate
         backgroundColor: 'rgba(139, 92, 246, 0.1)',
         fill: true,
         tension: 0.3,
-        pointRadius: 2,
+        pointRadius: chartData.length > 24 ? 0 : 2,
         pointHoverRadius: 4,
         borderWidth: 2,
       },
@@ -250,7 +252,7 @@ const CumulativePointsChart: React.FC<Props> = ({ contributionPeriods, birthDate
         backgroundColor: 'rgba(236, 72, 153, 0.1)',
         fill: true,
         tension: 0.3,
-        pointRadius: 2,
+        pointRadius: chartData.length > 24 ? 0 : 2,
         pointHoverRadius: 4,
         borderWidth: 2,
       },
@@ -259,6 +261,7 @@ const CumulativePointsChart: React.FC<Props> = ({ contributionPeriods, birthDate
 
   const options: ChartOptions<'line'> = {
     responsive: true,
+    animation: false,
     maintainAspectRatio: false,
     interaction: {
       mode: 'index',
@@ -268,7 +271,10 @@ const CumulativePointsChart: React.FC<Props> = ({ contributionPeriods, birthDate
       legend: {
         position: 'bottom',
         labels: {
-          padding: 20,
+          padding: 16,
+          color: palette.ink,
+          boxWidth: 9,
+          boxHeight: 9,
           usePointStyle: true,
           font: {
             size: 11,
@@ -276,6 +282,7 @@ const CumulativePointsChart: React.FC<Props> = ({ contributionPeriods, birthDate
         },
       },
       tooltip: {
+        ...palette.tooltip,
         callbacks: {
           label: function(context) {
             const label = context.dataset.label || '';
@@ -288,8 +295,10 @@ const CumulativePointsChart: React.FC<Props> = ({ contributionPeriods, birthDate
     },
     scales: {
       x: {
+        ...palette.x,
         display: true,
         title: {
+          color: palette.ink,
           display: true,
           text: t('pension.pointsAccumulation.year'),
           font: {
@@ -297,15 +306,20 @@ const CumulativePointsChart: React.FC<Props> = ({ contributionPeriods, birthDate
           },
         },
         ticks: {
+          color: palette.ink,
+          maxTicksLimit: 7,
+          padding: 7,
           font: {
-            size: 10,
+            size: 11,
           },
-          maxRotation: 45,
+          maxRotation: 0,
         },
       },
       y: {
+        ...palette.y,
         display: true,
         title: {
+          color: palette.ink,
           display: true,
           text: t('pension.pointsAccumulation.points'),
           font: {
@@ -313,8 +327,11 @@ const CumulativePointsChart: React.FC<Props> = ({ contributionPeriods, birthDate
           },
         },
         ticks: {
+          color: palette.ink,
+          maxTicksLimit: 7,
+          padding: 7,
           font: {
-            size: 10,
+            size: 11,
           },
           callback: function(value) {
             return (value as number).toFixed(1);
@@ -337,7 +354,7 @@ const CumulativePointsChart: React.FC<Props> = ({ contributionPeriods, birthDate
 
       <div className="p-6">
         {/* Summary Statistics - WCAG AA Compliant */}
-        <div className="grid grid-cols-4 gap-4 mb-6">
+        <div className="chart-metrics grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 mb-6">
           <div className="text-center p-3 bg-a11y-emerald-bg rounded-lg">
             <div className="text-lg font-semibold text-a11y-emerald-text">
               {finalData.totalPoints.toFixed(2)}

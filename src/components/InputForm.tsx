@@ -58,7 +58,6 @@ const InputForm = forwardRef<InputFormRef, InputFormProps>(({
   const isTouch = useIsTouchDevice();
   const { lightTap } = useHapticFeedback();
 
-  const birthDateInputRef = useRef<HTMLInputElement>(null);
   const retirementYearInputRef = useRef<HTMLInputElement>(null);
   const addPeriodButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -148,9 +147,13 @@ const InputForm = forwardRef<InputFormRef, InputFormProps>(({
 
   useImperativeHandle(ref, () => ({
     addPeriod: handleAddPeriod,
-    focusBirthDate: () => { birthDateInputRef.current?.focus(); birthDateInputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
-    focusRetirementYear: () => { retirementYearInputRef.current?.focus(); retirementYearInputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
-    focusContributionPeriods: () => { addPeriodButtonRef.current?.focus(); addPeriodButtonRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
+    focusBirthDate: () => {
+      const field = document.getElementById('birthDate');
+      field?.focus();
+      field?.scrollIntoView({ block: 'center' });
+    },
+    focusRetirementYear: () => { retirementYearInputRef.current?.focus(); retirementYearInputRef.current?.scrollIntoView({ block: 'center' }); },
+    focusContributionPeriods: () => { addPeriodButtonRef.current?.focus(); addPeriodButtonRef.current?.scrollIntoView({ block: 'center' }); },
     collapseAll,
     expandAll,
   }), [handleAddPeriod, collapseAll, expandAll]);
@@ -198,6 +201,11 @@ const InputForm = forwardRef<InputFormRef, InputFormProps>(({
     return null;
   }, [inputs.retirementYear, inputs.birthDate, t]);
 
+  const currentYear = new Date().getFullYear();
+  const birthYear = new Date(inputs.birthDate).getFullYear();
+  const firstYear = Math.max(currentYear, birthYear + 50);
+  const lastYear = Math.min(currentYear + 100, birthYear + 90);
+
   const getPeriodErrors = (index: number) => validationResult.periodErrors.get(index) || [];
 
   // Contribution progress
@@ -217,7 +225,7 @@ const InputForm = forwardRef<InputFormRef, InputFormProps>(({
   }, [inputs.contributionPeriods]);
 
   return (
-    <div className="space-y-5">
+    <div className="input-stack space-y-5">
       {/* Personal Information Section */}
       <section
         className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm dark:border-dark-border dark:bg-dark-bg-secondary"
@@ -230,7 +238,7 @@ const InputForm = forwardRef<InputFormRef, InputFormProps>(({
           </div>
         </div>
 
-        <div className="p-6 space-y-6">
+        <div className="p-5 space-y-4">
           <div>
             <label htmlFor="birthDate" className="flex items-center gap-2 text-sm text-gray-700 dark:text-dark-text mb-1.5">
               {t('pension.personalInfo.birthDate')}
@@ -239,6 +247,7 @@ const InputForm = forwardRef<InputFormRef, InputFormProps>(({
               <Tooltip content={t('help.tooltips.birthDate')} />
             </label>
             <TouchDatePicker
+              id="birthDate"
               value={inputs.birthDate}
               onChange={(date) => onChange('birthDate', date)}
               max={new Date().toISOString().split('T')[0]}
@@ -286,12 +295,27 @@ const InputForm = forwardRef<InputFormRef, InputFormProps>(({
                   onClick={() => { lightTap(); onChange('retirementYear', suggestedRetirementYear); }}
                   type="button"
                   aria-label={t('pension.personalInfo.use2061', { year: suggestedRetirementYear })}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-blue-600 hover:text-blue-700 active:bg-blue-100 bg-blue-50 px-3 py-2 rounded-lg touch-target-small"
+                  className="mt-2 text-xs text-blue-600 hover:text-blue-700 active:bg-blue-100 bg-blue-50 px-3 py-2 rounded-lg touch-target-small"
                 >
                   {t('pension.personalInfo.use2061', { year: suggestedRetirementYear })}
                 </button>
               )}
             </div>
+            {!birthDateError && firstYear < lastYear && (
+              <div className="year-scale">
+                <input
+                  type="range"
+                  min={firstYear}
+                  max={lastYear}
+                  value={Math.min(lastYear, Math.max(firstYear, inputs.retirementYear || firstYear))}
+                  aria-label={t('pension.personalInfo.plannedRetirementYear')}
+                  onChange={event => onChange('retirementYear', Number(event.target.value))}
+                />
+                <div className="flex justify-between" aria-hidden="true">
+                  <span>{firstYear}</span><span>{lastYear}</span>
+                </div>
+              </div>
+            )}
             {retirementYearError && (
               <p id="retirement-year-error" role="alert" className="mt-1 text-sm text-red-600 flex items-center gap-1">
                 <AlertCircle className="w-3 h-3" aria-hidden="true" />
@@ -320,7 +344,7 @@ const InputForm = forwardRef<InputFormRef, InputFormProps>(({
         aria-labelledby="contribution-periods-heading"
       >
         <div className="border-b border-slate-200 bg-slate-50 p-4 dark:border-dark-border dark:bg-dark-bg">
-          <div className="flex justify-between items-center">
+          <div className="flex flex-wrap justify-between items-center gap-2">
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4 text-gray-500 dark:text-dark-text-muted" aria-hidden="true" />
               <h2 id="contribution-periods-heading" className="font-medium text-gray-900 dark:text-dark-text">{t('pension.contributionPeriods.title')}</h2>

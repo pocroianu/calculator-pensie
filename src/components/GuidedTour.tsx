@@ -75,7 +75,7 @@ const GuidedTour: React.FC<GuidedTourProps> = ({ isOpen, onClose, onComplete }) 
         const rect = element.getBoundingClientRect();
         setTargetRect(rect);
         // Scroll element into view if needed
-        element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        element.scrollIntoView({ block: 'center' });
       } else {
         setTargetRect(null);
       }
@@ -206,12 +206,12 @@ const GuidedTour: React.FC<GuidedTourProps> = ({ isOpen, onClose, onComplete }) 
 
       {/* Tooltip */}
       <div
-        className="z-[102] bg-white rounded-xl shadow-2xl w-[360px] max-w-[calc(100vw-32px)] overflow-hidden"
+        className="tour-card z-[102] bg-white rounded-xl shadow-2xl w-[360px] max-w-[calc(100vw-32px)] overflow-hidden"
         style={getTooltipStyle()}
         data-testid="tour-tooltip"
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-gray-200 bg-gradient-to-r from-blue-50 to-indigo-50">
+        <div className="flex items-center justify-between p-4 border-b border-gray-200 bg-slate-50">
           <div className="flex items-center gap-2">
             <Compass className="w-5 h-5 text-blue-600" />
             <span className="text-sm font-medium text-gray-600">
@@ -239,7 +239,7 @@ const GuidedTour: React.FC<GuidedTourProps> = ({ isOpen, onClose, onComplete }) 
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between p-4 border-t border-gray-200 bg-gray-50">
+        <div className="flex flex-wrap gap-2 items-center justify-between p-4 border-t border-gray-200 bg-gray-50">
           <button
             onClick={handleSkip}
             className="text-sm text-gray-500 hover:text-gray-700 transition-colors"

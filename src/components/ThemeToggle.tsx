@@ -134,7 +134,7 @@ const ThemeToggle: React.FC<ThemeToggleProps> = ({ variant = 'toggle', className
 
       {isDropdownOpen && (
         <div
-          className="absolute right-0 mt-2 w-36 bg-white dark:bg-dark-bg-secondary border border-gray-200 dark:border-dark-border rounded-lg shadow-lg z-50 animate-scale-in"
+          className="absolute left-0 sm:left-auto sm:right-0 mt-2 w-36 bg-white dark:bg-dark-bg-secondary border border-gray-200 dark:border-dark-border rounded-lg shadow-lg z-50 animate-scale-in"
           role="listbox"
           aria-label={t('theme.themeOptions', 'Theme options')}
         >

@@ -158,7 +158,7 @@ const CalculationHistoryPanel: React.FC<CalculationHistoryPanelProps> = ({
 
         {/* Panel */}
         <div className="flex min-h-full items-start justify-end">
-          <div className="relative flex h-screen w-full max-w-xl transform flex-col overflow-hidden bg-white shadow-xl transition-all dark:bg-dark-bg-secondary">
+          <div className="side-sheet relative flex h-screen w-full max-w-xl transform flex-col overflow-hidden bg-white shadow-xl transition-all dark:bg-dark-bg-secondary">
             {/* Header */}
             <div className="flex flex-shrink-0 items-center justify-between border-b border-slate-200 bg-slate-50 p-5 dark:border-dark-border dark:bg-dark-bg">
               <div className="flex items-center gap-2">

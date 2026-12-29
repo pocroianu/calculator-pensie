@@ -9,6 +9,8 @@ interface TouchDatePickerProps {
   max?: string;
   min?: string;
   label?: string;
+  id?: string;
+  'aria-describedby'?: string;
   error?: boolean;
   className?: string;
   'data-testid'?: string;
@@ -31,6 +33,8 @@ const TouchDatePicker: React.FC<TouchDatePickerProps> = ({
   max,
   min,
   label,
+  id,
+  'aria-describedby': description,
   error = false,
   className = '',
   'data-testid': testId
@@ -195,6 +199,9 @@ const TouchDatePicker: React.FC<TouchDatePickerProps> = ({
         onChange={(e) => onChange(e.target.value)}
         max={max}
         min={min}
+        id={id}
+        aria-describedby={description}
+        aria-invalid={error}
         data-testid={testId}
         className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 touch-input ${
           error ? 'border-red-300 bg-red-50' : 'border-gray-300'
@@ -212,6 +219,9 @@ const TouchDatePicker: React.FC<TouchDatePickerProps> = ({
           lightTap();
           setIsOpen(true);
         }}
+        id={id}
+        aria-describedby={description}
+        aria-invalid={error}
         data-testid={testId}
         className={`w-full px-4 py-3 border rounded-lg text-left flex items-center justify-between touch-target active:bg-gray-100 ${
           error ? 'border-red-300 bg-red-50' : 'border-gray-300 bg-white'

@@ -581,6 +581,10 @@
         "title": "Estimación de Pensión",
         "monthlyPension": "Pensión Mensual",
         "yearlyPension": "Pensión Anual",
+        "pillar": "Pilar I",
+        "rate": "Tasa bruta de sustitución",
+        "salary": "Último salario bruto",
+        "standardAge": "Edad ordinaria",
         "basedOn": "Basado en {{points}} puntos totales",
         "formula": "Basado en la fórmula de cálculo de pensión rumana de 2024",
         "completeMinimum": "Complete el período mínimo de contribución para ver su pensión estimada"

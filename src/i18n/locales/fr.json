@@ -581,6 +581,10 @@
         "title": "Estimation de Pension",
         "monthlyPension": "Pension Mensuelle",
         "yearlyPension": "Pension Annuelle",
+        "pillar": "Pilier I",
+        "rate": "Taux de remplacement brut",
+        "salary": "Dernier salaire brut",
+        "standardAge": "Âge légal",
         "basedOn": "Base sur {{points}} points au total",
         "formula": "Base sur la formule de calcul de pension roumaine 2024",
         "completeMinimum": "Completez la periode minimale de cotisation pour voir votre pension estimee"

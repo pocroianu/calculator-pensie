@@ -581,6 +581,10 @@
         "title": "Rentenschaetzung",
         "monthlyPension": "Monatliche Rente",
         "yearlyPension": "Jaehrliche Rente",
+        "pillar": "Säule I",
+        "rate": "Bruttoersatzquote",
+        "salary": "Letztes Bruttogehalt",
+        "standardAge": "Regelaltersgrenze",
         "basedOn": "Basierend auf {{points}} Gesamtpunkten",
         "formula": "Basierend auf der rumaenischen Rentenberechnungsformel von 2024",
         "completeMinimum": "Vervollstaendigen Sie die Mindestbeitragszeit, um Ihre geschaetzte Rente zu sehen"
