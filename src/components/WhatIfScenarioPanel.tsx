@@ -1,3 +1,4 @@
+import { SegmentedControl } from '@pocroianu/ui';
 /**
  * What-If Scenario Panel Component
  *
@@ -12,8 +13,6 @@ import {
   Layers,
   ChevronDown,
   ChevronUp,
-  Table,
-  LayoutList,
   Trash2,
   Lightbulb,
   AlertCircle,
@@ -257,30 +256,15 @@ const WhatIfScenarioPanel: React.FC<WhatIfScenarioPanelProps> = ({
 
               {/* View mode toggle */}
               {scenarioCount > 0 && (
-                <div className="ml-auto flex items-center gap-1 bg-gray-100 dark:bg-dark-bg-tertiary rounded-lg p-1">
-                  <button
-                    onClick={() => setViewMode('cards')}
-                    className={`p-1.5 rounded ${
-                      viewMode === 'cards'
-                        ? 'bg-white dark:bg-dark-bg-secondary shadow-sm text-gray-900 dark:text-dark-text'
-                        : 'text-gray-500 dark:text-dark-text-muted hover:text-gray-700 dark:hover:text-dark-text'
-                    }`}
-                    title={t('scenarios.viewCards')}
-                  >
-                    <LayoutList className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => setViewMode('table')}
-                    className={`p-1.5 rounded ${
-                      viewMode === 'table'
-                        ? 'bg-white dark:bg-dark-bg-secondary shadow-sm text-gray-900 dark:text-dark-text'
-                        : 'text-gray-500 dark:text-dark-text-muted hover:text-gray-700 dark:hover:text-dark-text'
-                    }`}
-                    title={t('scenarios.viewTable')}
-                  >
-                    <Table className="w-4 h-4" />
-                  </button>
-                </div>
+                <SegmentedControl<ViewMode>
+                  label={t('scenarios.title')}
+                  value={viewMode}
+                  onChange={setViewMode}
+                  options={[
+                    { value: 'cards', label: t('scenarios.viewCards') },
+                    { value: 'table', label: t('scenarios.viewTable') },
+                  ]}
+                />
               )}
             </div>
           )}
@@ -304,7 +288,7 @@ const WhatIfScenarioPanel: React.FC<WhatIfScenarioPanelProps> = ({
                   <button
                     key={template.id}
                     onClick={() => handleCreateFromTemplate(template.id)}
-                    className="text-left p-3 bg-white dark:bg-dark-bg-secondary border border-gray-200 dark:border-dark-border rounded-lg hover:border-purple-300 dark:hover:border-purple-700 hover:shadow-sm transition-all"
+                    className="text-left p-3 bg-white dark:bg-dark-bg-secondary border border-gray-200 dark:border-dark-border rounded-lg hover:border-purple-300 dark:hover:border-purple-700 hover:shadow-sm transition-colors"
                   >
                     <div className="font-medium text-gray-900 dark:text-dark-text text-sm">
                       {t(template.nameKey)}

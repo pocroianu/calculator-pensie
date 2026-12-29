@@ -251,7 +251,7 @@ const PeriodTemplatesPanel: React.FC<PeriodTemplatesPanelProps> = ({
           {(selectedCategory === 'all' || selectedCategory === 'employment') &&
             employmentTemplates.length > 0 && (
               <div>
-                <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                <h4 className="text-xs font-semibold text-gray-500  mb-2">
                   {t('periodTemplates.categories.employment')}
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -288,7 +288,7 @@ const PeriodTemplatesPanel: React.FC<PeriodTemplatesPanelProps> = ({
           {(selectedCategory === 'all' || selectedCategory === 'nonContributive') &&
             nonContributiveTemplates.length > 0 && (
               <div>
-                <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                <h4 className="text-xs font-semibold text-gray-500  mb-2">
                   {t('periodTemplates.categories.nonContributive')}
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -325,7 +325,7 @@ const PeriodTemplatesPanel: React.FC<PeriodTemplatesPanelProps> = ({
           {(selectedCategory === 'all' || selectedCategory === 'custom') &&
             customFilteredTemplates.length > 0 && (
               <div>
-                <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                <h4 className="text-xs font-semibold text-gray-500  mb-2">
                   {t('periodTemplates.categories.custom')}
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">

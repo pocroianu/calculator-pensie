@@ -1,3 +1,4 @@
+import { Switch } from '@pocroianu/ui';
 import React, { useState, useMemo } from 'react';
 import { TrendingDown, AlertCircle, ChevronDown, ChevronUp, DollarSign } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -272,7 +273,7 @@ const InflationAdjustment: React.FC<Props> = ({
             </div>
             <div className="w-full bg-gray-100 dark:bg-dark-bg rounded-full h-3">
               <div
-                className={`h-3 rounded-full transition-all duration-500 ${severityBarColors[severity]}`}
+                className={`h-3 rounded-full transition-colors duration-500 ${severityBarColors[severity]}`}
                 style={{
                   width: `${Math.min(100, finalProjection.purchasingPowerLossPercent)}%`,
                 }}
@@ -298,18 +299,10 @@ const InflationAdjustment: React.FC<Props> = ({
 
           {/* Year-by-Year Toggle */}
           <div>
-            <button
-              onClick={() => setShowYearByYear(!showYearByYear)}
-              className="w-full flex items-center justify-between px-3 py-2 text-sm text-gray-600 dark:text-dark-text-secondary bg-gray-50 dark:bg-dark-bg rounded-lg hover:bg-gray-100 dark:hover:bg-dark-bg-secondary transition-colors"
-              data-testid="year-by-year-toggle"
-            >
-              <span>{t('pension.inflationAdjustment.yearByYear')}</span>
-              {showYearByYear ? (
-                <ChevronUp className="w-4 h-4" />
-              ) : (
-                <ChevronDown className="w-4 h-4" />
-              )}
-            </button>
+            <div data-testid="year-by-year-toggle">
+              <Switch checked={showYearByYear} onCheckedChange={setShowYearByYear}
+                label={t('pension.inflationAdjustment.yearByYear')} />
+            </div>
 
             {showYearByYear && (
               <div className="mt-3 overflow-x-auto">

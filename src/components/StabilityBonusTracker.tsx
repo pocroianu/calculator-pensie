@@ -268,7 +268,7 @@ const StabilityBonusTracker: React.FC<Props> = ({
           <div className="relative">
             <div className="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
               <div
-                className="h-3 rounded-full bg-gradient-to-r from-purple-400 via-purple-500 to-purple-600 transition-all duration-500"
+                className="h-3 rounded-full bg-gradient-to-r from-purple-400 via-purple-500 to-purple-600 transition-colors duration-500"
                 style={{ width: `${Math.min(100, (totalContributiveYears / TIER3_END) * 100)}%` }}
                 data-testid="overall-progress-bar"
               />
@@ -326,7 +326,7 @@ const StabilityBonusTracker: React.FC<Props> = ({
             return (
               <div
                 key={tier.tier}
-                className={`${colors.bg} border ${colors.border} rounded-lg p-4 transition-all duration-200`}
+                className={`${colors.bg} border ${colors.border} rounded-lg p-4 transition-colors duration-200`}
                 data-testid={`tier-${tier.tier}`}
               >
                 <div className="flex items-center justify-between mb-2">
@@ -369,7 +369,7 @@ const StabilityBonusTracker: React.FC<Props> = ({
                   </div>
                   <div className="w-full bg-gray-200 rounded-full h-2">
                     <div
-                      className={`h-2 rounded-full ${colors.progress} transition-all duration-300`}
+                      className={`h-2 rounded-full ${colors.progress} transition-colors duration-300`}
                       style={{ width: `${tierProgress}%` }}
                     />
                   </div>

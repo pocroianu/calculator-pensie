@@ -231,7 +231,7 @@ const PeriodSummaryTimeline: React.FC<Props> = ({ contributionPeriods }) => {
             return (
               <div
                 key={index}
-                className={`flex items-center gap-3 p-3 rounded-lg border ${colors.bg} ${colors.border} transition-all hover:shadow-sm`}
+                className={`flex items-center gap-3 p-3 rounded-lg border ${colors.bg} ${colors.border} transition-colors hover:shadow-sm`}
                 data-testid={`timeline-entry-${index}`}
               >
                 {/* Timeline dot and line */}

@@ -20,7 +20,10 @@ import WhatIfScenarioPanel from './WhatIfScenarioPanel';
 import PrintButton from './PrintButton';
 import PrintHeader from './PrintHeader';
 import PrintSummary from './PrintSummary';
-import Tabs from './Tabs';
+import {
+  AnimatedNumber, Badge, BreakdownBar, BreakdownList, BreakdownRow, Card, CardContent,
+  CardHeader, CardTitle, MetricStrip, StatCard, Tabs, TabsContent, TabsList, TabsTrigger,
+} from '@pocroianu/ui';
 import { debouncedAnnounce, getProgressDescription } from '../utils/accessibility';
 
 interface Props {
@@ -199,8 +202,14 @@ const PensionStats: React.FC<Props> = ({
   }, undefined);
   const gross = lastJob?.monthlyGrossSalary;
   const replacement = gross && gross > 0 && pensionDetails.monthlyPension > 0
-    ? formatPercentage(100 * pensionDetails.monthlyPension / gross)
+    ? 100 * pensionDetails.monthlyPension / gross
     : '—';
+
+  const pointItems = [
+    { label: t('pension.stats.pointsBreakdown.contribution'), value: pensionDetails.contributionPoints },
+    { label: t('pension.stats.pointsBreakdown.stability'), value: pensionDetails.stabilityPoints },
+    { label: t('pension.stats.pointsBreakdown.nonContributive'), value: pensionDetails.nonContributivePoints || 0 },
+  ];
 
   // Calculate gap count for badge
   const gapCount = hasGaps ? gapAnalysis.gaps.length : 0;
@@ -237,7 +246,7 @@ const PensionStats: React.FC<Props> = ({
               <>
                 <div id="monthly-pension-label">{t('pension.stats.pensionEstimate.monthlyPension')}</div>
                 <div className="estimate-amount" aria-labelledby="monthly-pension-label" role="status">
-                  {formatCurrency(pensionDetails.monthlyPension)}
+                  <AnimatedNumber value={pensionDetails.monthlyPension} format={formatCurrency} />
                 </div>
               </>
             ) : (
@@ -268,24 +277,18 @@ const PensionStats: React.FC<Props> = ({
             <strong>{formatCurrency((pensionDetails.monthlyPension || 0) * 12)}</strong>
           </div>
         </div>
-        <dl className="estimate-metrics">
-          <div>
-            <dt>{t('pension.stats.pointsBreakdown.totalPoints')}</dt>
-            <dd>{hasCalculationError ? '—' : formatPoints(pensionDetails.totalPoints)} pts</dd>
-          </div>
-          <div>
-            <dt>{t('pension.stats.pensionEstimate.standardAge')}</dt>
-            <dd>{standardAge} <small>{t('pension.stats.timeline.years')}</small></dd>
-          </div>
-          <div>
-            <dt>{t('pension.stats.pensionEstimate.rate')}</dt>
-            <dd>{replacement}</dd>
-          </div>
-        </dl>
+        <MetricStrip className="estimate-metrics">
+          <StatCard label={t('pension.stats.pointsBreakdown.totalPoints')}
+            value={<>{hasCalculationError ? '—' : <AnimatedNumber value={pensionDetails.totalPoints} format={points => formatPoints(points) + ' pts'} />}</>} />
+          <StatCard label={t('pension.stats.pensionEstimate.standardAge')}
+            value={<><AnimatedNumber value={standardAge} format={age => String(Math.round(age))} /> <small>{t('pension.stats.timeline.years')}</small></>} />
+          <StatCard label={t('pension.stats.pensionEstimate.rate')}
+            value={typeof replacement === 'number' ? <AnimatedNumber value={replacement} format={formatPercentage} /> : replacement} />
+        </MetricStrip>
         <div className="estimate-note">
           <span>{t('pension.stats.pensionEstimate.formula')}</span>
           {replacement !== '—' && gross && (
-            <span>{t('pension.stats.pensionEstimate.salary')} · {formatCurrency(gross)}</span>
+            <span>{t('pension.stats.pensionEstimate.salary')}, {formatCurrency(gross)}</span>
           )}
         </div>
       </section>
@@ -327,16 +330,16 @@ const PensionStats: React.FC<Props> = ({
 
       {/* Tabbed Interface - Screen only */}
       <div className="print:hidden">
-        <Tabs
-          tabs={[
-            { id: 'overview', label: t('tabs.overview'), icon: <TrendingUp className="w-4 h-4" /> },
-            { id: 'progress', label: t('tabs.progress'), icon: <Activity className="w-4 h-4" /> },
-            { id: 'planning', label: t('tabs.planning'), icon: <Compass className="w-4 h-4" />, count: gapCount }
-          ]}
-          activeTab={activeTab}
-          onChange={(tabId) => setActiveTab(tabId as 'overview' | 'progress' | 'planning')}
-        >
-          {/* Tab Content */}
+        <Tabs value={activeTab} onValueChange={tab => setActiveTab(tab as ResultsTab)}>
+          <TabsList label={t('pension.stats.pensionEstimate.title')}>
+            <TabsTrigger value="overview"><TrendingUp size={16} />{t('tabs.overview')}</TabsTrigger>
+            <TabsTrigger value="progress"><Activity size={16} />{t('tabs.progress')}</TabsTrigger>
+            <TabsTrigger value="planning">
+              <Compass size={16} />{t('tabs.planning')}
+              {gapCount > 0 && <Badge tone="warning" aria-label={gapCount + ' items'}>{gapCount}</Badge>}
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value={activeTab} className="mt-5">
           {activeTab === 'overview' && (
             <div className="overview-grid">
         <div className="overview-cards">
@@ -391,35 +394,23 @@ const PensionStats: React.FC<Props> = ({
           </div>
 
               {/* Points Breakdown Card */}
-          <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm dark:border-dark-border dark:bg-dark-bg-secondary print-no-break">
-            <div className="border-b border-slate-200 bg-slate-50 p-4 dark:border-dark-border dark:bg-dark-bg">
-              <div className="flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-gray-500 dark:text-dark-text-muted" />
-                <h3 className="font-medium text-gray-900 dark:text-dark-text">{t('pension.stats.pointsBreakdown.title')}</h3>
-              </div>
-            </div>
-
-            <div className="p-6">
-              <div className="space-y-4">
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600 dark:text-dark-text-secondary">{t('pension.stats.pointsBreakdown.contribution')}</span>
-                  <span className="text-sm font-medium dark:text-dark-text">{formatPoints(pensionDetails.contributionPoints)}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600 dark:text-dark-text-secondary">{t('pension.stats.pointsBreakdown.stability')}</span>
-                  <span className="text-sm font-medium dark:text-dark-text">{formatPoints(pensionDetails.stabilityPoints)}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600 dark:text-dark-text-secondary">{t('pension.stats.pointsBreakdown.nonContributive')}</span>
-                  <span className="text-sm font-medium dark:text-dark-text">{formatPoints(pensionDetails.nonContributivePoints || 0)}</span>
-                </div>
-              </div>
-              <div className="flex justify-between items-center pt-3 border-t border-gray-200 dark:border-dark-border mt-4">
-                <span className="text-sm font-medium text-gray-900 dark:text-dark-text">{t('pension.stats.pointsBreakdown.totalPoints')}</span>
-                <span className="text-sm font-bold text-blue-600">{formatPoints(pensionDetails.totalPoints)}</span>
-              </div>
-            </div>
-          </div>
+          <Card className="print-no-break" density="compact">
+            <CardHeader>
+              <CardTitle>{t('pension.stats.pointsBreakdown.title')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {pointItems.some(item => item.value > 0) && (
+                <BreakdownBar label={t('pension.stats.pointsBreakdown.title')}
+                  format={formatPoints} items={pointItems} />
+              )}
+              <BreakdownList>
+                {pointItems.filter(item => !item.value || item.value < 0).map(item => (
+                  <BreakdownRow key={item.label} label={item.label} value={formatPoints(item.value)} />
+                ))}
+                <BreakdownRow label={t('pension.stats.pointsBreakdown.totalPoints')} value={formatPoints(pensionDetails.totalPoints)} />
+              </BreakdownList>
+            </CardContent>
+          </Card>
             </div>
             {pensionDetails.monthlyPension > 0 && (
               <PensionComparisonWidget monthlyPension={pensionDetails.monthlyPension} />
@@ -612,6 +603,7 @@ const PensionStats: React.FC<Props> = ({
               )}
             </div>
           )}
+          </TabsContent>
         </Tabs>
       </div>
 

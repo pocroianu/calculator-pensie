@@ -22,7 +22,7 @@ const OfflineIndicator: React.FC = () => {
       role="status"
       aria-live="polite"
       data-testid="offline-indicator"
-      className={`fixed top-0 left-0 right-0 z-[60] transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-[60] transition-colors duration-300 ${
         isOnline ? 'animate-slide-down-out' : ''
       }`}
     >

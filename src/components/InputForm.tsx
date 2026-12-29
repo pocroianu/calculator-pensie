@@ -4,7 +4,7 @@ import { PensionInputs, ContributionPeriod as ContributionPeriodType } from '../
 import ContributionPeriod from './ContributionPeriod';
 import PeriodTemplatesPanel from './PeriodTemplatesPanel';
 import SaveTemplateModal from './SaveTemplateModal';
-import Tooltip from './Tooltip';
+import { Button, Card, CardHeader, CardTitle, CardContent, Tooltip } from '@pocroianu/ui';
 import ShortcutHint from './ShortcutHint';
 import TouchDatePicker from './TouchDatePicker';
 import { RETIREMENT_AGE } from '../utils/pensionCalculations';
@@ -227,24 +227,20 @@ const InputForm = forwardRef<InputFormRef, InputFormProps>(({
   return (
     <div className="input-stack space-y-5">
       {/* Personal Information Section */}
-      <section
-        className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm dark:border-dark-border dark:bg-dark-bg-secondary"
-        aria-labelledby="personal-info-heading"
-      >
-        <div className="border-b border-slate-200 bg-slate-50 p-4 dark:border-dark-border dark:bg-dark-bg">
-          <div className="flex items-center gap-2">
-            <CalendarDays className="w-4 h-4 text-gray-500 dark:text-dark-text-muted" aria-hidden="true" />
-            <h2 id="personal-info-heading" className="font-medium text-gray-900 dark:text-dark-text">{t('pension.personalInfo.title')}</h2>
-          </div>
-        </div>
-
-        <div className="p-5 space-y-4">
+      <Card aria-labelledby="personal-info-heading" density="compact">
+        <CardHeader>
+          <CardTitle id="personal-info-heading" className="flex items-center gap-2">
+            <CalendarDays size={18} aria-hidden="true" />
+            {t('pension.personalInfo.title')}
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
           <div>
             <label htmlFor="birthDate" className="flex items-center gap-2 text-sm text-gray-700 dark:text-dark-text mb-1.5">
               {t('pension.personalInfo.birthDate')}
               <span className="text-red-500" aria-hidden="true">*</span>
               <span className="sr-only">{t('accessibility.requiredField')}</span>
-              <Tooltip content={t('help.tooltips.birthDate')} />
+              <Tooltip label="Help">{t('help.tooltips.birthDate')}</Tooltip>
             </label>
             <TouchDatePicker
               id="birthDate"
@@ -270,7 +266,7 @@ const InputForm = forwardRef<InputFormRef, InputFormProps>(({
               {t('pension.personalInfo.plannedRetirementYear')}
               <span className="text-red-500" aria-hidden="true">*</span>
               <span className="sr-only">{t('accessibility.requiredField')}</span>
-              <Tooltip content={t('help.tooltips.retirementYear')} />
+              <Tooltip label="Help">{t('help.tooltips.retirementYear')}</Tooltip>
             </label>
             <div className="relative">
               <input
@@ -323,8 +319,8 @@ const InputForm = forwardRef<InputFormRef, InputFormProps>(({
               </p>
             )}
           </div>
-        </div>
-      </section>
+        </CardContent>
+      </Card>
 
       {/* Period Templates Panel */}
       <PeriodTemplatesPanel
@@ -403,7 +399,7 @@ const InputForm = forwardRef<InputFormRef, InputFormProps>(({
                 />
                 {/* Progress fill */}
                 <div
-                  className={`h-full rounded-full transition-all duration-500 ease-out ${
+                  className={`h-full rounded-full transition-colors duration-500 ease-out ${
                     totalYears >= completeYears
                       ? 'bg-green-500'
                       : totalYears >= minYears
@@ -468,15 +464,14 @@ const InputForm = forwardRef<InputFormRef, InputFormProps>(({
 
             {/* Inline add-another button after existing periods */}
             {periodsCount > 0 && (
-              <button
+              <Button variant="outline"
                 onClick={() => { lightTap(); handleAddPeriod(); }}
                 type="button"
-                data-testid="add-another-period-button"
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 text-sm font-medium text-blue-600 dark:text-blue-400 border-2 border-dashed border-blue-200 dark:border-blue-800 rounded-xl hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:border-blue-300 dark:hover:border-blue-700 transition-all active:scale-[0.99] touch-target"
+                data-testid="add-another-period-button" className="w-full"
               >
                 <Plus className="w-4 h-4" aria-hidden="true" />
                 {t('pension.contributionPeriods.addPeriod')}
-              </button>
+              </Button>
             )}
 
             {/* Empty State — guided onboarding */}
@@ -509,11 +504,11 @@ const InputForm = forwardRef<InputFormRef, InputFormProps>(({
                     <button
                       onClick={() => { lightTap(); handleAddPeriod(); }}
                       type="button" data-testid="add-first-period-button"
-                      className="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 text-sm font-medium text-white bg-blue-600 rounded-xl hover:bg-blue-700 active:bg-blue-800 transition-all touch-target shadow-sm hover:shadow-md group"
+                      className="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 text-sm font-medium text-white bg-blue-600 rounded-xl hover:bg-blue-700 active:bg-blue-800 transition-colors touch-target shadow-sm hover:shadow-md group"
                     >
                       <Briefcase className="w-4 h-4" aria-hidden="true" />
                       {t('pension.contributionPeriods.addEmployment')}
-                      <ArrowRight className="w-4 h-4 opacity-0 -ml-2 group-hover:opacity-100 group-hover:ml-0 transition-all" aria-hidden="true" />
+                      <ArrowRight className="w-4 h-4 opacity-0 -ml-2 group-hover:opacity-100 group-hover:ml-0 transition-colors" aria-hidden="true" />
                     </button>
                     <button
                       onClick={() => {

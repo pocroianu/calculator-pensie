@@ -192,7 +192,7 @@ const ImportExportPanel = forwardRef<ImportExportPanelRef, ImportExportPanelProp
       {showTrigger && (
         <button
           onClick={() => setIsOpen(true)}
-          className={`fixed bottom-36 right-4 z-40 flex items-center gap-2 rounded-full bg-emerald-700 px-4 py-2 text-white shadow-lg transition-all hover:bg-emerald-800 hover:shadow-xl ${className}`}
+          className={`fixed bottom-36 right-4 z-40 flex items-center gap-2 rounded-full bg-emerald-700 px-4 py-2 text-white shadow-lg transition-colors hover:bg-emerald-800 hover:shadow-xl ${className}`}
           aria-label={t('importExport.title')}
           data-testid="import-export-button"
         >

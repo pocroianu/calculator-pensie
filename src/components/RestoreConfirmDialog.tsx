@@ -65,7 +65,7 @@ const RestoreConfirmDialog: React.FC<RestoreConfirmDialogProps> = ({
 
       {/* Modal */}
       <div className="flex min-h-full items-center justify-center p-4">
-        <div className="relative bg-white dark:bg-dark-bg-secondary rounded-2xl shadow-xl max-w-md w-full mx-auto transform transition-all">
+        <div className="relative bg-white dark:bg-dark-bg-secondary rounded-2xl shadow-xl max-w-md w-full mx-auto transform transition-colors">
           {/* Header */}
           <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-dark-border">
             <div className="flex items-center gap-2">
@@ -107,7 +107,7 @@ const RestoreConfirmDialog: React.FC<RestoreConfirmDialogProps> = ({
 
               <div className="grid grid-cols-2 gap-4 pt-2 border-t border-gray-200 dark:border-dark-border">
                 <div>
-                  <div className="text-xs text-gray-500 dark:text-dark-text-secondary uppercase tracking-wide">
+                  <div className="text-xs text-gray-500 dark:text-dark-text-secondary ">
                     {t('history.monthlyPension')}
                   </div>
                   <div className="text-lg font-semibold text-gray-900 dark:text-dark-text">
@@ -115,7 +115,7 @@ const RestoreConfirmDialog: React.FC<RestoreConfirmDialogProps> = ({
                   </div>
                 </div>
                 <div>
-                  <div className="text-xs text-gray-500 dark:text-dark-text-secondary uppercase tracking-wide">
+                  <div className="text-xs text-gray-500 dark:text-dark-text-secondary ">
                     {t('history.totalPoints')}
                   </div>
                   <div className="text-lg font-semibold text-gray-900 dark:text-dark-text">

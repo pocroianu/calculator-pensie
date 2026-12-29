@@ -22,6 +22,8 @@ export default defineConfig({
         // Manual chunk splitting for better caching and reduced initial bundle size
         manualChunks: {
           // Vendor chunks - heavy libraries
+          'translations': ['ro', 'en', 'fr', 'es', 'de'].map(locale => './src/i18n/locales/' + locale + '.json'),
+          'vendor-ui': ['@pocroianu/ui', 'lucide-react'],
           'vendor-react': ['react', 'react-dom'],
           'vendor-i18n': ['react-i18next', 'i18next'],
           'vendor-charts': ['chart.js', 'react-chartjs-2'],

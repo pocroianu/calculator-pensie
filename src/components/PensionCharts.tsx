@@ -47,21 +47,17 @@ const PensionCharts: React.FC<Props> = ({ contributionPeriods, birthDate, classN
       datasets: [
         {
           data: [data.normal, data.special, data.nonContributive],
-          backgroundColor: [
+          backgroundColor: palette.primary ? [palette.primary, palette.series[3], palette.series[4]] : [
             'rgba(59, 130, 246, 0.8)', // blue-500
             'rgba(139, 92, 246, 0.8)',  // purple-500
             'rgba(236, 72, 153, 0.8)',  // pink-500
           ],
-          borderColor: [
-            'rgba(59, 130, 246, 1)',
-            'rgba(139, 92, 246, 1)',
-            'rgba(236, 72, 153, 1)',
-          ],
+          borderColor: [palette.primary, palette.series[3], palette.series[4]],
           borderWidth: 1,
         },
       ],
     };
-  }, [contributionPeriods]);
+  }, [contributionPeriods, palette]);
 
   // Calculate data for period type pie chart
   const periodTypeData = React.useMemo(() => {
@@ -103,33 +99,20 @@ const PensionCharts: React.FC<Props> = ({ contributionPeriods, birthDate, classN
       periodData[key].years += years;
     });
 
-    const colors = [
-      'rgba(59, 130, 246, 0.8)',   // blue-500
-      'rgba(236, 72, 153, 0.8)',   // pink-500
-      'rgba(139, 92, 246, 0.8)',   // purple-500
-      'rgba(245, 158, 11, 0.8)',   // amber-500
-      'rgba(16, 185, 129, 0.8)',   // emerald-500
-      'rgba(239, 68, 68, 0.8)',    // red-500
-      'rgba(75, 85, 99, 0.8)',     // gray-600
-      'rgba(55, 48, 163, 0.8)',    // indigo-800
-      'rgba(180, 83, 9, 0.8)',     // yellow-800
-      'rgba(4, 120, 87, 0.8)',     // emerald-700
-    ];
+    const colors = Object.keys(periodData).map((_, i) => palette.series[i % palette.series.length]);
 
     return {
       labels: Object.values(periodData).map(d => d.label),
       datasets: [
         {
           data: Object.values(periodData).map(d => d.years),
-          backgroundColor: colors.slice(0, Object.keys(periodData).length),
-          borderColor: colors.slice(0, Object.keys(periodData).length).map(color => 
-            color.replace('0.8', '1')
-          ),
+          backgroundColor: colors,
+          borderColor: colors.map(color => color || 'rgba(59, 130, 246, 1)'),
           borderWidth: 1,
         },
       ],
     };
-  }, [contributionPeriods]);
+  }, [contributionPeriods, palette]);
 
   const options = {
     responsive: true,

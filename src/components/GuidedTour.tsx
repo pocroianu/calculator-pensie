@@ -198,7 +198,7 @@ const GuidedTour: React.FC<GuidedTourProps> = ({ isOpen, onClose, onComplete }) 
             left: targetRect.left - 4,
             width: targetRect.width + 8,
             height: targetRect.height + 8,
-            boxShadow: '0 0 0 9999px rgba(0, 0, 0, 0.5)'
+            boxShadow: '0 0 0 9999px var(--pui-backdrop)'
           }}
           data-testid="tour-highlight"
         />

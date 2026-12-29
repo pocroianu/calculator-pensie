@@ -216,7 +216,7 @@ const CumulativePointsChart: React.FC<Props> = ({ contributionPeriods, birthDate
         label: t('pension.pointsAccumulation.totalPoints'),
         data: chartData.map(d => d.totalPoints),
         borderColor: palette.total,
-        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+        backgroundColor: palette.total + '1a',
         fill: false,
         tension: 0.3,
         pointRadius: chartData.length > 24 ? 1 : 3,
@@ -227,7 +227,7 @@ const CumulativePointsChart: React.FC<Props> = ({ contributionPeriods, birthDate
         label: t('pension.pointsAccumulation.contributionPoints'),
         data: chartData.map(d => d.contributionPoints),
         borderColor: palette.primary,
-        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+        backgroundColor: palette.primary + '1a',
         fill: true,
         tension: 0.3,
         pointRadius: chartData.length > 24 ? 0 : 2,
@@ -237,8 +237,8 @@ const CumulativePointsChart: React.FC<Props> = ({ contributionPeriods, birthDate
       {
         label: t('pension.pointsAccumulation.stabilityPoints'),
         data: chartData.map(d => d.stabilityPoints),
-        borderColor: 'rgba(139, 92, 246, 1)', // purple-500
-        backgroundColor: 'rgba(139, 92, 246, 0.1)',
+        borderColor: palette.series[3],
+        backgroundColor: palette.series[3] + '1a',
         fill: true,
         tension: 0.3,
         pointRadius: chartData.length > 24 ? 0 : 2,
@@ -248,8 +248,8 @@ const CumulativePointsChart: React.FC<Props> = ({ contributionPeriods, birthDate
       {
         label: t('pension.pointsAccumulation.nonContributivePoints'),
         data: chartData.map(d => d.nonContributivePoints),
-        borderColor: 'rgba(236, 72, 153, 1)', // pink-500
-        backgroundColor: 'rgba(236, 72, 153, 0.1)',
+        borderColor: palette.series[4],
+        backgroundColor: palette.series[4] + '1a',
         fill: true,
         tension: 0.3,
         pointRadius: chartData.length > 24 ? 0 : 2,

@@ -61,7 +61,7 @@ const HelpPanel = forwardRef<HelpPanelRef, HelpPanelProps>(({ className = '', de
       {showFloatingButton && (
         <button
           onClick={() => setIsOpen(true)}
-          className={`fixed bottom-6 left-4 z-30 flex h-11 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 shadow-md transition-all hover:bg-slate-50 hover:text-blue-700 dark:border-dark-border dark:bg-dark-bg-secondary dark:text-dark-text dark:hover:bg-dark-bg-tertiary sm:px-4 ${className}`}
+          className={`fixed bottom-6 left-4 z-30 flex h-11 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 shadow-md transition-colors hover:bg-slate-50 hover:text-blue-700 dark:border-dark-border dark:bg-dark-bg-secondary dark:text-dark-text dark:hover:bg-dark-bg-tertiary sm:px-4 ${className}`}
           aria-label={t('help.openHelp')}
           data-testid="help-button"
         >

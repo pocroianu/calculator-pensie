@@ -84,9 +84,7 @@ const LegalDisclaimer: React.FC<LegalDisclaimerProps> = ({ onAccept }) => {
   return (
     <>
       {/* Footer Link to Open Disclaimer */}
-      <footer
-        className="border-t border-slate-200 bg-white px-4 py-4 dark:border-dark-border dark:bg-dark-bg-secondary"
-        role="contentinfo"
+      <div role="group"
         aria-label={t('legal.footerAriaLabel', 'Legal information and copyright')}
       >
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-4 text-sm text-gray-600 dark:text-dark-text-secondary">
@@ -104,7 +102,7 @@ const LegalDisclaimer: React.FC<LegalDisclaimerProps> = ({ onAccept }) => {
             © {new Date().getFullYear()} {t('legal.copyright')}
           </span>
         </div>
-      </footer>
+      </div>
 
       {/* Modal Overlay */}
       {isOpen && (

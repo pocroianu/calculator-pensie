@@ -1,3 +1,4 @@
+import { Button, EmptyState } from '@pocroianu/ui';
 /**
  * Calculation History Panel Component
  *
@@ -158,7 +159,7 @@ const CalculationHistoryPanel: React.FC<CalculationHistoryPanelProps> = ({
 
         {/* Panel */}
         <div className="flex min-h-full items-start justify-end">
-          <div className="side-sheet relative flex h-screen w-full max-w-xl transform flex-col overflow-hidden bg-white shadow-xl transition-all dark:bg-dark-bg-secondary">
+          <div className="side-sheet relative flex h-screen w-full max-w-xl transform flex-col overflow-hidden bg-white shadow-xl transition-colors dark:bg-dark-bg-secondary">
             {/* Header */}
             <div className="flex flex-shrink-0 items-center justify-between border-b border-slate-200 bg-slate-50 p-5 dark:border-dark-border dark:bg-dark-bg">
               <div className="flex items-center gap-2">
@@ -182,15 +183,14 @@ const CalculationHistoryPanel: React.FC<CalculationHistoryPanelProps> = ({
             {/* Save current calculation section */}
             <div className="flex-shrink-0 border-b border-slate-200 p-5 dark:border-dark-border">
               {!showSaveForm ? (
-                <button
+                <Button variant="primary"
                   onClick={() => setShowSaveForm(true)}
                   disabled={monthlyPension <= 0}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   data-testid="save-snapshot-button"
                 >
                   <Save className="w-4 h-4" />
                   {t('history.saveCurrentCalculation')}
-                </button>
+                </Button>
               ) : (
                 <div className="space-y-3">
                   <div>
@@ -233,14 +233,13 @@ const CalculationHistoryPanel: React.FC<CalculationHistoryPanelProps> = ({
                     >
                       {t('common.cancel')}
                     </button>
-                    <button
+                    <Button variant="primary"
                       onClick={handleSave}
-                      className="flex-1 flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors"
                       data-testid="confirm-save-button"
                     >
                       <Save className="w-4 h-4" />
                       {t('common.save')}
-                    </button>
+                    </Button>
                   </div>
                 </div>
               )}
@@ -261,11 +260,9 @@ const CalculationHistoryPanel: React.FC<CalculationHistoryPanelProps> = ({
                   {t('common.loading')}
                 </div>
               ) : sortedSnapshots.length === 0 ? (
-                <div className="text-center text-gray-500 dark:text-dark-text-secondary py-8">
-                  <History className="w-12 h-12 mx-auto mb-3 opacity-40" />
-                  <p>{t('history.noSnapshots')}</p>
-                  <p className="text-sm mt-1">{t('history.noSnapshotsHint')}</p>
-                </div>
+                <EmptyState icon={<History size={32} />} title={t('history.noSnapshots')}>
+                  {t('history.noSnapshotsHint')}
+                </EmptyState>
               ) : (
                 <div className="space-y-3">
                   {sortedSnapshots.map((snapshot, index) => (
@@ -285,14 +282,13 @@ const CalculationHistoryPanel: React.FC<CalculationHistoryPanelProps> = ({
             {snapshotCount > 0 && (
               <div className="flex-shrink-0 border-t border-slate-200 p-5 dark:border-dark-border">
                 {!showClearConfirm ? (
-                  <button
+                  <Button variant="destructive"
                     onClick={() => setShowClearConfirm(true)}
-                    className="w-full flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors"
                     data-testid="clear-history-button"
                   >
                     <Trash2 className="w-4 h-4" />
                     {t('history.clearAll')}
-                  </button>
+                  </Button>
                 ) : (
                   <div className="space-y-2">
                     <p className="text-sm text-center text-gray-600 dark:text-dark-text-secondary">
@@ -305,14 +301,13 @@ const CalculationHistoryPanel: React.FC<CalculationHistoryPanelProps> = ({
                       >
                         {t('common.cancel')}
                       </button>
-                      <button
+                      <Button variant="destructive"
                         onClick={handleClearAll}
-                        className="flex-1 flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-lg hover:bg-red-700 transition-colors"
                         data-testid="confirm-clear-button"
                       >
                         <Trash2 className="w-4 h-4" />
                         {t('history.clearAllConfirm')}
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 )}

@@ -19,6 +19,7 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
+    "@pocroianu/ui": "github:pocroianu/ui",
     "@radix-ui/react-tooltip": "^1.1.6",
     "chart.js": "^4.4.7",
     "date-fns": "^4.1.0",
@@ -68,5 +69,8 @@
     "typescript-eslint": "^8.3.0",
     "vite": "^6.4.6",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "parse5": "8.1.1"
   }
 }

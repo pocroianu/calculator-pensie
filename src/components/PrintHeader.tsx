@@ -27,7 +27,7 @@ const PrintHeader: React.FC = () => {
         aria-hidden="true"
         data-testid="print-header"
       >
-        <p style={{ fontSize: '9pt', color: '#6b7280', margin: 0 }}>
+        <p style={{ fontSize: '9pt', color: 'var(--pui-muted)', margin: 0 }}>
           {t('print.generatedOn', { date: formattedDate, time: formattedTime })}
         </p>
       </div>

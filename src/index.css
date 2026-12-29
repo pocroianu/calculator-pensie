@@ -19,8 +19,8 @@
 
   /* Dark mode body background */
   html.dark body {
-    background-color: #0f172a;
-    color: #f8fafc;
+    background-color: var(--pui-bg);
+    color: var(--pui-ink);
   }
 }
 
@@ -231,7 +231,7 @@
 
   /* Tab transitions */
   .tab-transition {
-    transition: all 0.2s ease-in-out;
+    transition: opacity 0.2s ease-in-out;
   }
 
   /* Hover scale effect */
@@ -247,7 +247,7 @@
   .gradient-subtle {
     background: linear-gradient(
       to bottom,
-      rgba(59, 130, 246, 0.05),
+      color-mix(in srgb, var(--pui-focus) 5%, transparent),
       transparent
     );
   }
@@ -255,20 +255,20 @@
   html.dark .gradient-subtle {
     background: linear-gradient(
       to bottom,
-      rgba(59, 130, 246, 0.1),
+      color-mix(in srgb, var(--pui-focus) 10%, transparent),
       transparent
     );
   }
 
   /* Glass effect (glassmorphism) */
   .glass-effect {
-    background: rgba(255, 255, 255, 0.8);
+    background: color-mix(in srgb, var(--pui-paper) 80%, transparent);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }
 
   html.dark .glass-effect {
-    background: rgba(15, 23, 42, 0.8);
+    background: color-mix(in srgb, var(--pui-paper) 80%, transparent);
   }
 
   /* ========================================
@@ -277,81 +277,81 @@
 
   /* Basic elevation levels (backward compatibility) */
   .elevation-1 {
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 1px 3px color-mix(in srgb, var(--pui-ink) 10%, transparent);
   }
 
   .elevation-2 {
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 6px color-mix(in srgb, var(--pui-ink) 10%, transparent);
   }
 
   .elevation-3 {
-    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 10px 15px color-mix(in srgb, var(--pui-ink) 10%, transparent);
   }
 
   html.dark .elevation-1 {
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 1px 3px color-mix(in srgb, var(--pui-ink) 30%, transparent);
   }
 
   html.dark .elevation-2 {
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 6px color-mix(in srgb, var(--pui-ink) 30%, transparent);
   }
 
   html.dark .elevation-3 {
-    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 10px 15px color-mix(in srgb, var(--pui-ink) 30%, transparent);
   }
 
   /* Material Design 3.0 Multi-Layered Shadows */
   .elevation-multi-layer {
     box-shadow:
-      0 1px 2px rgba(0, 0, 0, 0.07),
-      0 2px 4px rgba(0, 0, 0, 0.07),
-      0 4px 8px rgba(0, 0, 0, 0.07),
-      0 8px 16px rgba(0, 0, 0, 0.07),
-      0 0 0 1px rgba(0, 0, 0, 0.05) inset;
+      0 1px 2px color-mix(in srgb, var(--pui-ink) 7%, transparent),
+      0 2px 4px color-mix(in srgb, var(--pui-ink) 7%, transparent),
+      0 4px 8px color-mix(in srgb, var(--pui-ink) 7%, transparent),
+      0 8px 16px color-mix(in srgb, var(--pui-ink) 7%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--pui-ink) 5%, transparent) inset;
   }
 
   html.dark .elevation-multi-layer {
     box-shadow:
-      0 1px 2px rgba(0, 0, 0, 0.15),
-      0 2px 4px rgba(0, 0, 0, 0.15),
-      0 4px 8px rgba(0, 0, 0, 0.15),
-      0 8px 16px rgba(0, 0, 0, 0.15),
-      0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+      0 1px 2px color-mix(in srgb, var(--pui-ink) 15%, transparent),
+      0 2px 4px color-mix(in srgb, var(--pui-ink) 15%, transparent),
+      0 4px 8px color-mix(in srgb, var(--pui-ink) 15%, transparent),
+      0 8px 16px color-mix(in srgb, var(--pui-ink) 15%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--pui-paper) 5%, transparent) inset;
   }
 
   /* Active tab elevation (closer to viewer) */
   .shadow-elevation-active {
     box-shadow:
-      0 2px 4px rgba(0, 0, 0, 0.08),
-      0 4px 8px rgba(0, 0, 0, 0.08),
-      0 8px 16px rgba(0, 0, 0, 0.08),
-      0 0 0 1px rgba(59, 130, 246, 0.1) inset;
+      0 2px 4px color-mix(in srgb, var(--pui-ink) 8%, transparent),
+      0 4px 8px color-mix(in srgb, var(--pui-ink) 8%, transparent),
+      0 8px 16px color-mix(in srgb, var(--pui-ink) 8%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--pui-focus) 10%, transparent) inset;
   }
 
   html.dark .shadow-elevation-active {
     box-shadow:
-      0 2px 4px rgba(0, 0, 0, 0.2),
-      0 4px 8px rgba(0, 0, 0, 0.2),
-      0 8px 16px rgba(0, 0, 0, 0.2),
-      0 0 0 1px rgba(59, 130, 246, 0.2) inset;
+      0 2px 4px color-mix(in srgb, var(--pui-ink) 20%, transparent),
+      0 4px 8px color-mix(in srgb, var(--pui-ink) 20%, transparent),
+      0 8px 16px color-mix(in srgb, var(--pui-ink) 20%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--pui-focus) 20%, transparent) inset;
   }
 
   /* Hover tab elevation (subtle lift) */
   .shadow-elevation-hover:hover {
     box-shadow:
-      0 1px 3px rgba(0, 0, 0, 0.06),
-      0 2px 6px rgba(0, 0, 0, 0.06),
-      0 4px 12px rgba(0, 0, 0, 0.06),
-      0 0 0 1px rgba(0, 0, 0, 0.04) inset;
+      0 1px 3px color-mix(in srgb, var(--pui-ink) 6%, transparent),
+      0 2px 6px color-mix(in srgb, var(--pui-ink) 6%, transparent),
+      0 4px 12px color-mix(in srgb, var(--pui-ink) 6%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--pui-ink) 4%, transparent) inset;
     transition: box-shadow 0.2s ease-in-out;
   }
 
   html.dark .shadow-elevation-hover:hover {
     box-shadow:
-      0 1px 3px rgba(0, 0, 0, 0.12),
-      0 2px 6px rgba(0, 0, 0, 0.12),
-      0 4px 12px rgba(0, 0, 0, 0.12),
-      0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+      0 1px 3px color-mix(in srgb, var(--pui-ink) 12%, transparent),
+      0 2px 6px color-mix(in srgb, var(--pui-ink) 12%, transparent),
+      0 4px 12px color-mix(in srgb, var(--pui-ink) 12%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--pui-paper) 8%, transparent) inset;
   }
 
   /* ========================================
@@ -361,7 +361,7 @@
   /* Custom scrollbar styling for better UX */
   .scrollbar-styled {
     scrollbar-width: thin;
-    scrollbar-color: rgba(156, 163, 175, 0.5) transparent;
+    scrollbar-color: color-mix(in srgb, var(--pui-muted) 50%, transparent) transparent;
   }
 
   .scrollbar-styled::-webkit-scrollbar {
@@ -373,27 +373,27 @@
   }
 
   .scrollbar-styled::-webkit-scrollbar-thumb {
-    background-color: rgba(156, 163, 175, 0.5);
+    background-color: color-mix(in srgb, var(--pui-muted) 50%, transparent);
     border-radius: 4px;
     border: 2px solid transparent;
     background-clip: content-box;
   }
 
   .scrollbar-styled::-webkit-scrollbar-thumb:hover {
-    background-color: rgba(107, 114, 128, 0.7);
+    background-color: color-mix(in srgb, var(--pui-muted) 70%, transparent);
   }
 
   /* Dark mode scrollbar */
   .dark .scrollbar-styled {
-    scrollbar-color: rgba(71, 85, 105, 0.5) transparent;
+    scrollbar-color: color-mix(in srgb, var(--pui-muted) 50%, transparent) transparent;
   }
 
   .dark .scrollbar-styled::-webkit-scrollbar-thumb {
-    background-color: rgba(71, 85, 105, 0.5);
+    background-color: color-mix(in srgb, var(--pui-muted) 50%, transparent);
   }
 
   .dark .scrollbar-styled::-webkit-scrollbar-thumb:hover {
-    background-color: rgba(71, 85, 105, 0.7);
+    background-color: color-mix(in srgb, var(--pui-muted) 70%, transparent);
   }
 
   /* ========================================
@@ -641,55 +641,21 @@
    Enhanced Focus Ring (WCAG 2.4.13 AAA Compliance)
    ======================================== */
 
-/* Enhanced focus ring with 3px outline, 3:1 contrast, and pulse */
+/* Enhanced focus ring with 3px outline, 3:1 contrast */
 .focus-ring-enhanced {
   position: relative;
   outline: none;
 }
 
 .focus-ring-enhanced:focus {
-  outline: 3px solid rgba(59, 130, 246, 0.8);
+  outline: 3px solid color-mix(in srgb, var(--pui-focus) 80%, transparent);
   outline-offset: 2px;
   border-radius: 0.75rem;
-  animation: focusPulse 2s ease-in-out infinite;
+  animation: none;
 }
 
 html.dark .focus-ring-enhanced:focus {
-  outline: 3px solid rgba(96, 165, 250, 0.9);
-}
-
-@keyframes focusPulse {
-  0%, 100% {
-    outline-width: 3px;
-    outline-color: rgba(59, 130, 246, 0.8);
-  }
-  50% {
-    outline-width: 3px;
-    outline-color: rgba(59, 130, 246, 1);
-  }
-}
-
-/* Focus glow effect (layered on top of outline) */
-.focus-ring-enhanced:focus::before {
-  content: '';
-  position: absolute;
-  inset: -6px;
-  border-radius: 1rem;
-  background: linear-gradient(135deg,
-    rgba(59, 130, 246, 0.2),
-    rgba(147, 51, 234, 0.2)
-  );
-  filter: blur(12px);
-  opacity: 0;
-  animation: focusGlow 0.3s ease-out forwards;
-  z-index: -1;
-  pointer-events: none;
-}
-
-@keyframes focusGlow {
-  to {
-    opacity: 1;
-  }
+  outline: 3px solid color-mix(in srgb, var(--pui-muted) 90%, transparent);
 }
 
 /* Legacy tab-focus support (backward compatibility) */
@@ -699,30 +665,16 @@ html.dark .focus-ring-enhanced:focus {
 }
 
 .tab-focus:focus {
-  outline: 3px solid rgba(59, 130, 246, 0.8);
+  outline: 3px solid color-mix(in srgb, var(--pui-focus) 80%, transparent);
   outline-offset: 2px;
   border-radius: 0.75rem;
 }
 
 html.dark .tab-focus:focus {
-  outline: 3px solid rgba(96, 165, 250, 0.9);
+  outline: 3px solid color-mix(in srgb, var(--pui-muted) 90%, transparent);
 }
 
-.tab-focus:focus::before {
-  content: '';
-  position: absolute;
-  inset: -6px;
-  border-radius: 1rem;
-  background: linear-gradient(135deg,
-    rgba(59, 130, 246, 0.2),
-    rgba(147, 51, 234, 0.2)
-  );
-  filter: blur(12px);
-  opacity: 0;
-  animation: focusGlow 0.3s ease-out forwards;
-  z-index: -1;
-  pointer-events: none;
-}
+
 
 /* ========================================
    Mobile-specific Media Queries
@@ -769,14 +721,14 @@ html.dark .tab-focus:focus {
     right: 0;
     padding: 1rem;
     background: white;
-    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 -2px 10px color-mix(in srgb, var(--pui-ink) 10%, transparent);
     z-index: 40;
   }
 
   /* Dark mode sticky bottom */
   .dark .mobile-sticky-bottom {
-    background: #1e293b;
-    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+    background: var(--pui-paper);
+    box-shadow: 0 -2px 10px color-mix(in srgb, var(--pui-ink) 30%, transparent);
   }
 
   /* Add safe area padding for devices with notch */
@@ -858,20 +810,15 @@ html.dark .tab-focus:focus {
     transition: none !important;
   }
 
-  /* Disable focus glow animation but keep outline */
-  .tab-focus:focus::before,
-  .focus-ring-enhanced:focus::before {
-    animation: none;
-    opacity: 0;
-  }
+
 
   .focus-ring-enhanced:focus {
     animation: none;
-    outline: 3px solid rgba(59, 130, 246, 1);
+    outline: 3px solid color-mix(in srgb, var(--pui-focus) 100%, transparent);
   }
 
   html.dark .focus-ring-enhanced:focus {
-    outline: 3px solid rgba(96, 165, 250, 1);
+    outline: 3px solid color-mix(in srgb, var(--pui-muted) 100%, transparent);
   }
 }
 
@@ -909,7 +856,7 @@ html.dark .tab-focus:focus {
 
   body {
     background: white !important;
-    color: #1f2937 !important;
+    color: var(--pui-ink) !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
     line-height: 1.4 !important;
@@ -1036,17 +983,17 @@ html.dark .tab-focus:focus {
   header.text-center {
     margin-bottom: 12pt !important;
     padding-bottom: 6pt !important;
-    border-bottom: 2pt solid #2563eb !important;
+    border-bottom: 2pt solid var(--pui-accent) !important;
   }
 
   header h1 {
     font-size: 16pt !important;
-    color: #1e3a8a !important;
+    color: var(--pui-accent) !important;
   }
 
   header p {
     font-size: 9pt !important;
-    color: #4b5563 !important;
+    color: var(--pui-muted) !important;
   }
 
   /* ---- Card Styling ---- */
@@ -1064,14 +1011,14 @@ html.dark .tab-focus:focus {
   .bg-white,
   .dark\:bg-dark-bg-secondary {
     background: white !important;
-    border: 0.5pt solid #d1d5db !important;
+    border: 0.5pt solid var(--pui-line) !important;
   }
 
   /* ---- Pension Estimate Card (Blue gradient) ---- */
   section[data-tour="pension-estimate"] {
-    background: #2563eb !important;
+    background: var(--pui-accent) !important;
     color: white !important;
-    border: 1pt solid #1d4ed8 !important;
+    border: 1pt solid var(--pui-accent) !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
     margin-bottom: 12pt !important;
@@ -1084,55 +1031,55 @@ html.dark .tab-focus:focus {
   section[data-tour="pension-estimate"] .text-blue-100,
   section[data-tour="pension-estimate"] .text-blue-200,
   section[data-tour="pension-estimate"] .text-blue-100\/80 {
-    color: rgba(255, 255, 255, 0.85) !important;
+    color: color-mix(in srgb, var(--pui-paper) 85%, transparent) !important;
   }
 
   /* ---- Status Cards ---- */
   .a11y-success,
   .a11y-success-subtle,
   .bg-a11y-success-bg-subtle {
-    background-color: #f0fdf4 !important;
-    border-color: #86efac !important;
+    background-color: var(--pui-positive-soft) !important;
+    border-color: var(--pui-accent) !important;
   }
 
   .a11y-warning,
   .a11y-warning-subtle,
   .bg-a11y-warning-bg-subtle {
-    background-color: #fffbeb !important;
-    border-color: #fcd34d !important;
+    background-color: var(--pui-warning-soft) !important;
+    border-color: var(--pui-accent) !important;
   }
 
   .a11y-error,
   .a11y-error-subtle,
   .bg-a11y-error-bg-subtle {
-    background-color: #fef2f2 !important;
-    border-color: #fca5a5 !important;
+    background-color: var(--pui-destructive-soft) !important;
+    border-color: var(--pui-accent) !important;
   }
 
   .a11y-info,
   .a11y-info-subtle,
   .bg-a11y-info-bg-subtle {
-    background-color: #eff6ff !important;
-    border-color: #93c5fd !important;
+    background-color: var(--pui-tint) !important;
+    border-color: var(--pui-accent) !important;
   }
 
   /* ---- Progress Bars ---- */
   .bg-blue-500 {
-    background-color: #3b82f6 !important;
+    background-color: var(--pui-accent) !important;
   }
 
   .bg-orange-500 {
-    background-color: #f97316 !important;
+    background-color: var(--pui-accent) !important;
   }
 
   .bg-gray-100 {
-    background-color: #f3f4f6 !important;
+    background-color: var(--pui-soft) !important;
   }
 
   /* Ensure progress bar backgrounds print correctly */
   [role="progressbar"] {
-    background-color: #f3f4f6 !important;
-    border: 0.5pt solid #e5e7eb !important;
+    background-color: var(--pui-soft) !important;
+    border: 0.5pt solid var(--pui-line) !important;
   }
 
   [role="progressbar"] > div {
@@ -1141,7 +1088,7 @@ html.dark .tab-focus:focus {
 
   /* ---- Typography ---- */
   h2, h3 {
-    color: #1f2937 !important;
+    color: var(--pui-ink) !important;
     font-weight: 600 !important;
     font-size: 11pt !important;
   }
@@ -1166,16 +1113,16 @@ html.dark .tab-focus:focus {
   .text-gray-500,
   .dark\:text-dark-text-secondary,
   .dark\:text-dark-text-muted {
-    color: #4b5563 !important;
+    color: var(--pui-muted) !important;
   }
 
   .text-gray-900,
   .dark\:text-dark-text {
-    color: #1f2937 !important;
+    color: var(--pui-ink) !important;
   }
 
   .text-blue-600 {
-    color: #2563eb !important;
+    color: var(--pui-accent) !important;
   }
 
   /* ---- Dark Mode Override for Print ---- */
@@ -1183,26 +1130,26 @@ html.dark .tab-focus:focus {
   .dark .bg-dark-bg,
   .dark .bg-dark-bg-secondary {
     background: white !important;
-    color: #1f2937 !important;
+    color: var(--pui-ink) !important;
   }
 
   .dark .text-dark-text,
   .dark .text-dark-text-secondary,
   .dark .text-dark-text-muted {
-    color: #1f2937 !important;
+    color: var(--pui-ink) !important;
   }
 
   .dark .border-dark-border,
   .dark .border-dark-border-subtle {
-    border-color: #d1d5db !important;
+    border-color: var(--pui-line) !important;
   }
 
   .dark .bg-dark-bg {
-    background-color: #f9fafb !important;
+    background-color: var(--pui-bg-alt) !important;
   }
 
   .dark section[data-tour="pension-estimate"] {
-    background: #2563eb !important;
+    background: var(--pui-accent) !important;
   }
 
   .dark section[data-tour="pension-estimate"] * {
@@ -1257,7 +1204,7 @@ html.dark .tab-focus:focus {
 
   /* ---- Table & Period Breakdown ---- */
   .divide-y > div {
-    border-bottom: 0.5pt solid #e5e7eb !important;
+    border-bottom: 0.5pt solid var(--pui-line) !important;
     padding: 6pt 10pt !important;
   }
 
@@ -1267,7 +1214,7 @@ html.dark .tab-focus:focus {
     text-align: center;
     margin-bottom: 10pt;
     padding-bottom: 6pt;
-    border-bottom: 1.5pt solid #2563eb;
+    border-bottom: 1.5pt solid var(--pui-accent);
   }
 
   .print-footer {
@@ -1278,16 +1225,16 @@ html.dark .tab-focus:focus {
     right: 0;
     text-align: center;
     font-size: 7pt;
-    color: #9ca3af;
+    color: var(--pui-accent);
     padding-top: 4pt;
-    border-top: 0.5pt solid #e5e7eb;
+    border-top: 0.5pt solid var(--pui-line);
   }
 
   /* ---- Print Summary Section ---- */
   .print-summary {
     display: block !important;
-    background: #f8fafc !important;
-    border: 1pt solid #2563eb !important;
+    background: var(--pui-ink) !important;
+    border: 1pt solid var(--pui-accent) !important;
     border-radius: 4pt !important;
     padding: 12pt !important;
     margin-bottom: 12pt !important;
@@ -1298,10 +1245,10 @@ html.dark .tab-focus:focus {
   .print-summary-title {
     font-size: 11pt !important;
     font-weight: 700 !important;
-    color: #1e3a8a !important;
+    color: var(--pui-accent) !important;
     margin-bottom: 8pt !important;
     padding-bottom: 4pt !important;
-    border-bottom: 1pt solid #dbeafe !important;
+    border-bottom: 1pt solid var(--pui-line) !important;
   }
 
   .print-summary-grid {
@@ -1315,24 +1262,24 @@ html.dark .tab-focus:focus {
     justify-content: space-between !important;
     align-items: baseline !important;
     padding: 3pt 0 !important;
-    border-bottom: 0.5pt dotted #d1d5db !important;
+    border-bottom: 0.5pt dotted var(--pui-line) !important;
   }
 
   .print-summary-label {
     font-size: 8.5pt !important;
-    color: #4b5563 !important;
+    color: var(--pui-muted) !important;
   }
 
   .print-summary-value {
     font-size: 9.5pt !important;
     font-weight: 600 !important;
-    color: #1f2937 !important;
+    color: var(--pui-ink) !important;
   }
 
   .print-summary-highlight {
     font-size: 13pt !important;
     font-weight: 700 !important;
-    color: #2563eb !important;
+    color: var(--pui-accent) !important;
   }
 
   /* ---- Links ---- */
@@ -1353,7 +1300,7 @@ html.dark .tab-focus:focus {
 
   /* ---- Background color overrides ---- */
   .bg-gray-50 {
-    background-color: #f9fafb !important;
+    background-color: var(--pui-bg-alt) !important;
   }
 
   /* ---- Chart visibility in print ---- */

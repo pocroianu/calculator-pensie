@@ -198,7 +198,7 @@ const RetirementCountdown: React.FC<Props> = ({ birthDate }) => {
           <div className="relative">
             <div className="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
               <div
-                className="h-3 rounded-full bg-gradient-to-r from-blue-400 via-blue-500 to-blue-600 transition-all duration-500"
+                className="h-3 rounded-full bg-gradient-to-r from-blue-400 via-blue-500 to-blue-600 transition-colors duration-500"
                 style={{ width: `${progressPercentage}%` }}
                 data-testid="progress-bar"
               />

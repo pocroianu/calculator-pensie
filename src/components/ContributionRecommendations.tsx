@@ -86,7 +86,7 @@ const RecommendationCard: React.FC<{
 
   return (
     <div
-      className={`border-l-4 ${styles.border} ${styles.bg} rounded-r-lg p-4 transition-all duration-200 hover:shadow-sm`}
+      className={`border-l-4 ${styles.border} ${styles.bg} rounded-r-lg p-4 transition-colors duration-200 hover:shadow-sm`}
       data-testid={`recommendation-${recommendation.id}`}
     >
       <div className="flex items-start gap-3">
@@ -130,7 +130,7 @@ const RecommendationCard: React.FC<{
               </div>
               <div className="w-full bg-gray-200 dark:bg-dark-bg rounded-full h-1.5">
                 <div
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                  className={`h-1.5 rounded-full transition-colors duration-300 ${
                     recommendation.priority === 'high'
                       ? 'bg-red-500'
                       : recommendation.priority === 'medium'

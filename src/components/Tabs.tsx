@@ -146,7 +146,7 @@ const Tabs: React.FC<TabsProps> = ({ tabs, activeTab, onChange, children }) => {
                   className={`
                     flex items-center gap-2 px-4 py-3 min-h-[44px]
                     font-medium text-sm rounded-t-lg
-                    transition-all duration-200 ease-in-out
+                    transition-colors duration-200 ease-in-out
                     relative tab-focus
                     ${
                       isActive
@@ -184,7 +184,7 @@ const Tabs: React.FC<TabsProps> = ({ tabs, activeTab, onChange, children }) => {
           <div
             className="absolute bottom-0 h-0.5 bg-gradient-to-r from-blue-500 to-blue-600
                        dark:from-blue-400 dark:to-blue-500
-                       transition-all duration-300 ease-in-out rounded-full"
+                       transition-colors duration-300 ease-in-out rounded-full"
             style={{
               left: `${indicatorStyle.left}px`,
               width: `${indicatorStyle.width}px`,

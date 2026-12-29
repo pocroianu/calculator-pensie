@@ -158,13 +158,13 @@ const ContributionPeriod: React.FC<Props> = ({
       if (period.company) parts.push(period.company);
       if (period.monthlyGrossSalary && period.monthlyGrossSalary > 0) parts.push(`${period.monthlyGrossSalary.toLocaleString('ro-RO')} RON`);
     }
-    return parts.join(' · ');
+    return parts.join(', ');
   }, [period, duration]);
 
   const cardClasses = useMemo(() => {
-    const base = 'rounded-xl shadow-sm transition-all duration-200 swipeable-card border-l-4';
-    if (hasOverlapError) return `${base} bg-red-50 dark:bg-red-900/20 border border-red-300 dark:border-red-700 border-l-red-500`;
-    return `${base} border border-gray-200 dark:border-dark-border ${typeConfig.borderAccent} ${typeConfig.bgAccent}`;
+    const base = 'transition-colors duration-200 swipeable-card border-l-4';
+    if (hasOverlapError) return `${base} bg-red-50 dark:bg-red-900/20 border-l-red-500`;
+    return `${base} ${typeConfig.borderAccent} ${typeConfig.bgAccent}`;
   }, [hasOverlapError, typeConfig]);
 
   return (
@@ -267,13 +267,13 @@ const ContributionPeriod: React.FC<Props> = ({
 
           {/* PERIOD TYPE SELECTOR — at top for faster classification */}
           <div>
-            <label className="flex items-center gap-2 text-xs font-semibold text-gray-500 dark:text-dark-text-muted uppercase tracking-wider mb-2">
+            <label className="flex items-center gap-2 text-xs font-semibold text-gray-500 dark:text-dark-text-muted  mb-2">
               {t('pension.contributionPeriods.periodType')}
               <Tooltip content={t('help.tooltips.nonContributiveType')} />
             </label>
             <div className="flex flex-wrap gap-1.5" data-testid={`period-type-selector-${index}`}>
               <button type="button" onClick={() => handleChange('nonContributiveType', '')}
-                className={`flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-medium transition-all ${!period.nonContributiveType ? 'border-blue-400 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 shadow-sm ring-1 ring-blue-200 dark:ring-blue-800' : 'border-gray-200 dark:border-dark-border text-gray-500 dark:text-dark-text-muted hover:border-gray-300 hover:bg-gray-50 dark:hover:bg-dark-bg-tertiary'}`}
+                className={`flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-medium transition-colors ${!period.nonContributiveType ? 'border-blue-400 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 shadow-sm ring-1 ring-blue-200 dark:ring-blue-800' : 'border-gray-200 dark:border-dark-border text-gray-500 dark:text-dark-text-muted hover:border-gray-300 hover:bg-gray-50 dark:hover:bg-dark-bg-tertiary'}`}
                 data-testid={`type-employment-${index}`}>
                 <Briefcase className="w-3.5 h-3.5 flex-shrink-0" /><span>{t('pension.contributionPeriods.typeEmployment')}</span>
               </button>
@@ -283,7 +283,7 @@ const ContributionPeriod: React.FC<Props> = ({
                 const isSelected = period.nonContributiveType === type;
                 return (
                   <button key={type} type="button" onClick={() => handleChange('nonContributiveType', type)}
-                    className={`flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-medium transition-all ${isSelected ? 'border-blue-400 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 shadow-sm ring-1 ring-blue-200 dark:ring-blue-800' : 'border-gray-200 dark:border-dark-border text-gray-500 dark:text-dark-text-muted hover:border-gray-300 hover:bg-gray-50 dark:hover:bg-dark-bg-tertiary'}`}
+                    className={`flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-medium transition-colors ${isSelected ? 'border-blue-400 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 shadow-sm ring-1 ring-blue-200 dark:ring-blue-800' : 'border-gray-200 dark:border-dark-border text-gray-500 dark:text-dark-text-muted hover:border-gray-300 hover:bg-gray-50 dark:hover:bg-dark-bg-tertiary'}`}
                     data-testid={`type-${type}-${index}`}>
                     <Icon className="w-3.5 h-3.5 flex-shrink-0" /><span>{t(`pension.contributionPeriods.nonContributivePeriod.${type}`)}</span>
                   </button>
@@ -296,7 +296,7 @@ const ContributionPeriod: React.FC<Props> = ({
           <div>
             <div className="flex items-center gap-2 mb-3">
               <Calendar className="w-3.5 h-3.5 text-gray-400" />
-              <span className="text-xs font-semibold text-gray-500 dark:text-dark-text-muted uppercase tracking-wider">{t('pension.contributionPeriods.dateSection')}</span>
+              <span className="text-xs font-semibold text-gray-500 dark:text-dark-text-muted ">{t('pension.contributionPeriods.dateSection')}</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
@@ -328,7 +328,7 @@ const ContributionPeriod: React.FC<Props> = ({
                     key={label}
                     type="button"
                     onClick={() => handleQuickDuration(months)}
-                    className="px-2.5 py-1 text-xs font-medium rounded-md border border-gray-200 dark:border-dark-border text-gray-600 dark:text-dark-text-muted hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 dark:hover:bg-blue-900/20 dark:hover:text-blue-300 transition-all active:scale-95"
+                    className="px-2.5 py-1 text-xs font-medium rounded-md border border-gray-200 dark:border-dark-border text-gray-600 dark:text-dark-text-muted hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 dark:hover:bg-blue-900/20 dark:hover:text-blue-300 transition-colors active:scale-95"
                     data-testid={`quick-duration-${label}-${index}`}
                   >
                     {label}
@@ -361,7 +361,7 @@ const ContributionPeriod: React.FC<Props> = ({
             <div className="space-y-4">
               <div className="flex items-center gap-2 mb-1">
                 <TrendingUp className="w-3.5 h-3.5 text-gray-400" />
-                <span className="text-xs font-semibold text-gray-500 dark:text-dark-text-muted uppercase tracking-wider">{t('pension.contributionPeriods.employmentDetails')}</span>
+                <span className="text-xs font-semibold text-gray-500 dark:text-dark-text-muted ">{t('pension.contributionPeriods.employmentDetails')}</span>
               </div>
               <div>
                 <label className="flex items-center gap-1.5 text-sm font-medium text-gray-700 dark:text-dark-text mb-1.5">
@@ -395,7 +395,7 @@ const ContributionPeriod: React.FC<Props> = ({
                       </div>
                       <div className="mt-1 h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
                         <div
-                          className={`h-full rounded-full transition-all duration-500 ${
+                          className={`h-full rounded-full transition-colors duration-500 ${
                             salaryContext.ratio >= 2 ? 'bg-emerald-500' :
                             salaryContext.ratio >= 1.2 ? 'bg-blue-500' :
                             salaryContext.ratio >= 0.8 ? 'bg-gray-400' :
@@ -429,7 +429,7 @@ const ContributionPeriod: React.FC<Props> = ({
                     const isSelected = (period.workingCondition || 'normal') === value;
                     return (
                       <button key={value} type="button" onClick={() => handleChange('workingCondition', value)}
-                        className={`flex items-center justify-between px-3 py-2.5 rounded-lg border text-sm transition-all text-left ${isSelected ? 'border-blue-400 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 shadow-sm ring-1 ring-blue-200 dark:ring-blue-800' : 'border-gray-200 dark:border-dark-border text-gray-600 dark:text-dark-text-muted hover:border-gray-300 hover:bg-gray-50 dark:hover:bg-dark-bg-tertiary'}`}
+                        className={`flex items-center justify-between px-3 py-2.5 rounded-lg border text-sm transition-colors text-left ${isSelected ? 'border-blue-400 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 shadow-sm ring-1 ring-blue-200 dark:ring-blue-800' : 'border-gray-200 dark:border-dark-border text-gray-600 dark:text-dark-text-muted hover:border-gray-300 hover:bg-gray-50 dark:hover:bg-dark-bg-tertiary'}`}
                         data-testid={`working-condition-${value}-${index}`}>
                         <span className="font-medium truncate">{t(`pension.contributionPeriods.workingCondition.${value}Short`)}</span>
                         {bonus && <span className={`ml-1 text-xs font-bold flex-shrink-0 ${isSelected ? 'text-blue-600 dark:text-blue-300' : 'text-gray-400'}`}>{bonus}</span>}
@@ -452,7 +452,7 @@ const ContributionPeriod: React.FC<Props> = ({
             <div className="flex items-center gap-2 pt-2 border-t border-gray-100 dark:border-dark-border">
               <div className="flex-1 h-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-amber-400 rounded-full transition-all duration-500"
+                  className="h-full bg-amber-400 rounded-full transition-colors duration-500"
                   style={{ width: `${completeness}%` }}
                 />
               </div>

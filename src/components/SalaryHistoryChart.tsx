@@ -183,7 +183,7 @@ const SalaryHistoryChart: React.FC<Props> = ({ contributionPeriods }) => {
         label: t('pension.salaryHistory.yourSalary'),
         data: chartData.map(d => d.userSalary),
         borderColor: palette.primary,
-        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+        backgroundColor: palette.primary + '1a',
         fill: false,
         tension: 0.3,
         pointRadius: 4,
@@ -191,14 +191,14 @@ const SalaryHistoryChart: React.FC<Props> = ({ contributionPeriods }) => {
         pointBackgroundColor: chartData.map(d => {
           if (d.userSalary === null) return 'transparent';
           return d.userSalary >= d.nationalAverage
-            ? 'rgba(34, 197, 94, 1)' // green-500
-            : 'rgba(239, 68, 68, 1)'; // red-500
+            ? palette.positive
+            : palette.negative;
         }),
         pointBorderColor: chartData.map(d => {
           if (d.userSalary === null) return 'transparent';
           return d.userSalary >= d.nationalAverage
-            ? 'rgba(34, 197, 94, 1)'
-            : 'rgba(239, 68, 68, 1)';
+            ? palette.positive
+            : palette.negative;
         }),
         spanGaps: true,
       },
@@ -206,7 +206,7 @@ const SalaryHistoryChart: React.FC<Props> = ({ contributionPeriods }) => {
         label: t('pension.salaryHistory.nationalAverage'),
         data: chartData.map(d => d.nationalAverage),
         borderColor: palette.comparison,
-        backgroundColor: 'rgba(156, 163, 175, 0.1)',
+        backgroundColor: palette.comparison + '1a',
         borderDash: [5, 5],
         fill: false,
         tension: 0.3,

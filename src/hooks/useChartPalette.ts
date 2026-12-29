@@ -1,18 +1,33 @@
-import { useContext } from 'react';
-import ThemeContext from '../contexts/ThemeContext';
+import { useMemo, useSyncExternalStore } from 'react';
 
-export function useChartPalette() {
-  const dark = useContext(ThemeContext)?.resolvedTheme === 'dark';
-  const ink = dark ? '#c1d0df' : '#47596d';
-  const grid = dark ? '#354759' : '#e5ebf1';
+// Canvas needs resolved colors. Observe the class that also tracks system mode.
+function subscribe(refresh: () => void) {
+  const observer = new MutationObserver(refresh);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+  return () => observer.disconnect();
+}
+
+const currentTheme = () => document.documentElement.classList.contains('dark');
+
+function readPalette() {
+  const styles = getComputedStyle(document.documentElement);
+  const token = (name: string) => styles.getPropertyValue('--pui-' + name).trim();
+  const series = Array.from({ length: 5 }, (_, i) => token('series-' + i));
+  const ink = token('ink-secondary');
+  const grid = token('line');
   return {
     ink,
-    primary: dark ? '#81b4ff' : '#3266cc',
-    total: dark ? '#56dfc2' : '#08796d',
-    comparison: dark ? '#becada' : '#718096',
+    series,
+    primary: series[1],
+    total: series[0],
+    comparison: token('muted'),
+    positive: token('positive'),
+    negative: token('destructive'),
     tooltip: {
-      backgroundColor: '#0b2137',
-      borderColor: '#39536c',
+      backgroundColor: token('paper'),
+      titleColor: token('ink'),
+      bodyColor: ink,
+      borderColor: grid,
       borderWidth: 1,
       padding: 12,
       cornerRadius: 9,
@@ -23,4 +38,9 @@ export function useChartPalette() {
     x: { border: { display: false }, grid: { display: false } },
     y: { border: { display: false }, grid: { color: grid, drawTicks: false } },
   };
+}
+
+export function useChartPalette() {
+  const dark = useSyncExternalStore(subscribe, currentTheme);
+  return useMemo(readPalette, [dark]);
 }

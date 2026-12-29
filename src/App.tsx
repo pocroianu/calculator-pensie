@@ -9,9 +9,8 @@ import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
 import { ModalLoadingFallback } from './components/LoadingSpinner';
 import { ToastProvider } from './contexts/ToastContext';
 import { ToastContainer } from './components/Toast';
-import { ThemeProvider } from './contexts/ThemeContext';
+import { AppShell, Header, Footer, Button, ThemeProvider, ThemeToggle, SegmentedControl, useTheme } from '@pocroianu/ui';
 import { AnalyticsProvider } from './contexts/AnalyticsContext';
-import ThemeToggle from './components/ThemeToggle';
 import { getNextLanguage } from './i18n/config';
 import PWAInstallPrompt from './components/PWAInstallPrompt';
 import OfflineIndicator from './components/OfflineIndicator';
@@ -22,6 +21,45 @@ import { getSharedDataFromUrl, ShareableData } from './utils/socialSharing';
 // Lazy load heavy modal components
 const VPRAdmin = lazy(() => import('./components/VPRAdmin'));
 const KeyboardShortcutsHelp = lazy(() => import('./components/KeyboardShortcutsHelp'));
+
+function ThemeSync() {
+  const { theme } = useTheme();
+  React.useLayoutEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const sync = () => {
+      const root = document.documentElement;
+      root.dataset.theme = theme;
+      root.classList.toggle('dark', theme === 'dark' || (theme === 'system' && media.matches));
+      document.querySelector('meta[name="theme-color"]')?.setAttribute(
+        'content', getComputedStyle(root).getPropertyValue('--pui-bg').trim()
+      );
+    };
+    sync();
+    media.addEventListener('change', sync);
+    return () => media.removeEventListener('change', sync);
+  }, [theme]);
+  return null;
+}
+
+// The built-in toggle currently supplies English labels only.
+function ThemePicker() {
+  const { t, i18n } = useTranslation();
+  const { theme, setTheme } = useTheme();
+  return (
+    <div role="group" aria-label={t('theme.selectTheme')} className="theme-picker">
+      {i18n.resolvedLanguage === 'en' ? <ThemeToggle /> : (
+        <SegmentedControl
+          label={t('theme.themeOptions')}
+          value={theme}
+          onChange={setTheme}
+          options={(['light', 'dark', 'system'] as const).map(value => ({
+            value, label: t('theme.' + value),
+          }))}
+        />
+      )}
+    </div>
+  );
+}
 
 function App() {
   const { t, i18n } = useTranslation();
@@ -91,9 +129,54 @@ function App() {
 
   return (
     <AnalyticsProvider>
-      <ThemeProvider>
+      <ThemeProvider storageKey="calculator-pensie-theme">
+        <ThemeSync />
         <ToastProvider>
-          <div className="planner min-h-screen bg-[#f7f9fb] text-slate-950 dark:bg-dark-bg dark:text-dark-text transition-colors">
+          <AppShell
+            className="planner"
+            header={
+              <Header className="masthead print:hidden" brand={
+                <div className="flex items-center gap-3">
+                  <span className="brand-mark"><Landmark size={21} aria-hidden="true" /></span>
+                  <span className="font-semibold tracking-tight">{t('pension.stats.pensionEstimate.pillar')}</span>
+                  <span className="country">România</span>
+                </div>
+              } actions={
+                <nav
+                  className="quick-tools flex items-center gap-1"
+                  aria-label={t('nav.quickActions')}
+                >
+                  <ThemePicker />
+                  <Button variant="ghost" size="icon"
+                    onClick={() => helpPanelRef.current?.openHelpPanel()}
+                    aria-label={t('help.openHelp')}
+                    data-testid="open-help-panel"
+                  >
+                    <HelpCircle className="h-4 w-4" aria-hidden="true" />
+                    <span className="sr-only">{t('help.openHelp')}</span>
+                  </Button>
+                  <Button variant="ghost" size="icon"
+                    onClick={() => setIsShortcutsModalOpen(true)}
+                    aria-label={t('keyboard.title')}
+                    data-testid="open-shortcuts-modal"
+                  >
+                    <Keyboard className="h-4 w-4" aria-hidden="true" />
+                    <span className="sr-only">{t('keyboard.title')}</span>
+                  </Button>
+                  <Button variant="ghost" size="icon"
+                    onClick={() => setIsVPRAdminOpen(true)}
+                    aria-label={t('vprAdmin.openAdmin')}
+                    data-testid="open-vpr-admin"
+                  >
+                    <Settings className="h-4 w-4" aria-hidden="true" />
+                    <span className="sr-only">{t('vprAdmin.openAdmin')}</span>
+                  </Button>
+                  <LanguageSwitcher />
+                </nav>
+              } />
+            }
+            footer={<Footer><LegalDisclaimer onAccept={() => setHasAcceptedLegal(true)} /></Footer>}
+          >
             {/* Toast Notifications */}
             <ToastContainer />
 
@@ -102,49 +185,6 @@ function App() {
             <PWAInstallPrompt enabled={hasAcceptedLegal} />
             <PWAUpdateNotification />
 
-            <header className="masthead relative z-40 print:hidden">
-              <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-                <div className="flex items-center gap-3">
-                  <span className="brand-mark"><Landmark size={21} aria-hidden="true" /></span>
-                  <span className="font-semibold tracking-tight">{t('pension.stats.pensionEstimate.pillar')}</span>
-                  <span className="country">România</span>
-                </div>
-                <nav
-                  className="quick-tools flex items-center gap-1"
-                  aria-label={t('nav.quickActions')}
-                >
-                  <ThemeToggle variant="dropdown" />
-                  <button
-                    onClick={() => helpPanelRef.current?.openHelpPanel()}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50 hover:text-blue-700 dark:border-dark-border dark:bg-dark-bg-secondary dark:text-dark-text dark:hover:bg-dark-bg-tertiary"
-                    aria-label={t('help.openHelp')}
-                    data-testid="open-help-panel"
-                  >
-                    <HelpCircle className="h-4 w-4" aria-hidden="true" />
-                    <span className="sr-only">{t('help.openHelp')}</span>
-                  </button>
-                  <button
-                    onClick={() => setIsShortcutsModalOpen(true)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50 dark:border-dark-border dark:bg-dark-bg-secondary dark:text-dark-text dark:hover:bg-dark-bg-tertiary"
-                    aria-label={t('keyboard.title')}
-                    data-testid="open-shortcuts-modal"
-                  >
-                    <Keyboard className="h-4 w-4" aria-hidden="true" />
-                    <span className="sr-only">{t('keyboard.title')}</span>
-                  </button>
-                  <button
-                    onClick={() => setIsVPRAdminOpen(true)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50 dark:border-dark-border dark:bg-dark-bg-secondary dark:text-dark-text dark:hover:bg-dark-bg-tertiary"
-                    aria-label={t('vprAdmin.openAdmin')}
-                    data-testid="open-vpr-admin"
-                  >
-                    <Settings className="h-4 w-4" aria-hidden="true" />
-                    <span className="sr-only">{t('vprAdmin.openAdmin')}</span>
-                  </button>
-                  <LanguageSwitcher />
-                </nav>
-              </div>
-            </header>
 
             {/* VPR Admin Panel - Lazy loaded */}
             {isVPRAdminOpen && (
@@ -154,9 +194,9 @@ function App() {
             )}
 
             {/* Main Content Area */}
-            <main id="main-content" className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+            <div id="main-content" className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
               <PensionCalculator ref={pensionCalculatorRef} />
-            </main>
+            </div>
 
             {/* Help Panel with FAQ and Guided Tour - Complementary Region */}
             <aside aria-label={t('help.title')}>
@@ -182,11 +222,7 @@ function App() {
               />
             )}
 
-            {/* Legal Disclaimer with Footer */}
-            <footer>
-              <LegalDisclaimer onAccept={() => setHasAcceptedLegal(true)} />
-            </footer>
-          </div>
+          </AppShell>
         </ToastProvider>
       </ThemeProvider>
     </AnalyticsProvider>

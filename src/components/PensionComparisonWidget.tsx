@@ -1,3 +1,4 @@
+import { Badge, Card, CardContent, Separator } from '@pocroianu/ui';
 import React, { useState, useMemo } from 'react';
 import { BarChart2, TrendingUp, TrendingDown, Minus, ChevronDown, ChevronUp, Users, Award } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -34,50 +35,32 @@ const PensionComparisonWidget: React.FC<Props> = ({ monthlyPension }) => {
     switch (percentileCategory) {
       case 'excellent':
         return {
-          bgColor: 'bg-green-50',
-          borderColor: 'border-green-200',
           textColor: 'text-green-700',
-          badgeColor: 'bg-green-100 text-green-800',
           icon: <Award className="w-5 h-5 text-green-500" />,
         };
       case 'good':
         return {
-          bgColor: 'bg-blue-50',
-          borderColor: 'border-blue-200',
           textColor: 'text-blue-700',
-          badgeColor: 'bg-blue-100 text-blue-800',
           icon: <TrendingUp className="w-5 h-5 text-blue-500" />,
         };
       case 'above_average':
         return {
-          bgColor: 'bg-teal-50',
-          borderColor: 'border-teal-200',
           textColor: 'text-teal-700',
-          badgeColor: 'bg-teal-100 text-teal-800',
           icon: <TrendingUp className="w-5 h-5 text-teal-500" />,
         };
       case 'average':
         return {
-          bgColor: 'bg-gray-50',
-          borderColor: 'border-gray-200',
           textColor: 'text-gray-700',
-          badgeColor: 'bg-gray-100 text-gray-800',
           icon: <Minus className="w-5 h-5 text-gray-500" />,
         };
       case 'below_average':
         return {
-          bgColor: 'bg-orange-50',
-          borderColor: 'border-orange-200',
           textColor: 'text-orange-700',
-          badgeColor: 'bg-orange-100 text-orange-800',
           icon: <TrendingDown className="w-5 h-5 text-orange-500" />,
         };
       case 'low':
         return {
-          bgColor: 'bg-red-50',
-          borderColor: 'border-red-200',
           textColor: 'text-red-700',
-          badgeColor: 'bg-red-100 text-red-800',
           icon: <TrendingDown className="w-5 h-5 text-red-500" />,
         };
     }
@@ -94,10 +77,10 @@ const PensionComparisonWidget: React.FC<Props> = ({ monthlyPension }) => {
   const getBarWidth = (value: number) => (value / maxValue) * 100;
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden" data-testid="pension-comparison-widget">
+    <Card density="compact" data-testid="pension-comparison-widget">
       {/* Header */}
       <div
-        className="p-4 border-b border-gray-200 bg-gray-50 cursor-pointer"
+        className="cursor-pointer"
         role="button"
         tabIndex={0}
         aria-expanded={isExpanded}
@@ -115,9 +98,9 @@ const PensionComparisonWidget: React.FC<Props> = ({ monthlyPension }) => {
             <h3 className="font-medium text-gray-900">
               {t('pension.comparison.title')}
             </h3>
-            <span className={`text-xs px-2 py-0.5 rounded-full ${styles.badgeColor}`}>
+            <Badge tone="accent">
               {t(`pension.comparison.category.${percentileCategory}`)}
-            </span>
+            </Badge>
           </div>
           {isExpanded ? (
             <ChevronUp className="w-5 h-5 text-gray-400" />
@@ -128,9 +111,10 @@ const PensionComparisonWidget: React.FC<Props> = ({ monthlyPension }) => {
       </div>
 
       {isExpanded && (
-        <div className="p-6 space-y-6">
+        <CardContent>
+          <Separator />
           {/* Percentile Ranking Card */}
-          <div className={`p-4 rounded-xl ${styles.bgColor} border ${styles.borderColor}`}>
+          <div>
             <div className="flex items-center gap-3">
               {styles.icon}
               <div className="flex-1">
@@ -171,7 +155,7 @@ const PensionComparisonWidget: React.FC<Props> = ({ monthlyPension }) => {
               </div>
               <div className="w-full bg-gray-100 rounded-full h-3">
                 <div
-                  className="bg-blue-500 h-3 rounded-full transition-all duration-500"
+                  className="bg-[var(--pui-series-0)] h-3 rounded-full transition-colors duration-500"
                   style={{ width: `${getBarWidth(monthlyPension)}%` }}
                 />
               </div>
@@ -229,7 +213,7 @@ const PensionComparisonWidget: React.FC<Props> = ({ monthlyPension }) => {
               </div>
               <div className="w-full bg-gray-100 rounded-full h-3">
                 <div
-                  className="bg-orange-300 h-3 rounded-full"
+                  className="bg-[var(--pui-series-2)] h-3 rounded-full"
                   style={{ width: `${getBarWidth(benchmarks.minimumPension)}%` }}
                 />
               </div>
@@ -258,7 +242,7 @@ const PensionComparisonWidget: React.FC<Props> = ({ monthlyPension }) => {
 
           {/* Summary Stats Grid */}
           <div className="grid grid-cols-2 gap-4 pt-4 border-t border-gray-200">
-            <div className="text-center p-3 bg-gray-50 rounded-lg">
+            <div className="text-center">
               <div className="text-xs text-gray-500 mb-1">
                 {t('pension.comparison.vsAverageLabel')}
               </div>
@@ -269,7 +253,7 @@ const PensionComparisonWidget: React.FC<Props> = ({ monthlyPension }) => {
                 {formatPercentage(comparison.comparison.vsAverage.percentDifference)}
               </div>
             </div>
-            <div className="text-center p-3 bg-gray-50 rounded-lg">
+            <div className="text-center">
               <div className="text-xs text-gray-500 mb-1">
                 {t('pension.comparison.vsMinimumLabel')}
               </div>
@@ -286,9 +270,9 @@ const PensionComparisonWidget: React.FC<Props> = ({ monthlyPension }) => {
           <div className="text-xs text-gray-400 text-center pt-2">
             {t('pension.comparison.sourceNote', { year: benchmarks.year })}
           </div>
-        </div>
+        </CardContent>
       )}
-    </div>
+    </Card>
   );
 };
 

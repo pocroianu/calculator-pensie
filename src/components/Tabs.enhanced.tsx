@@ -204,7 +204,7 @@ const Tabs: React.FC<TabsProps> = ({ tabs, activeTab, onChange, children }) => {
                        bg-gray-900 dark:bg-gray-800 text-white px-4 py-2 rounded-lg
                        shadow-lg text-sm"
           >
-            💡 Tip: Use Ctrl+1, Ctrl+2, Ctrl+3 to switch tabs quickly
+            Tip: Use Ctrl+1, Ctrl+2, Ctrl+3 to switch tabs quickly
           </motion.div>
         )}
       </AnimatePresence>
@@ -240,7 +240,7 @@ const Tabs: React.FC<TabsProps> = ({ tabs, activeTab, onChange, children }) => {
                   className={`
                     flex items-center gap-2 px-4 py-3 min-h-[44px]
                     font-medium text-sm rounded-t-lg
-                    transition-all duration-200 ease-in-out
+                    transition-colors duration-200 ease-in-out
                     relative overflow-hidden
                     ${
                       isActive
@@ -328,8 +328,11 @@ const Tabs: React.FC<TabsProps> = ({ tabs, activeTab, onChange, children }) => {
             className="absolute bottom-0 h-0.5 bg-gradient-to-r from-blue-500 to-blue-600
                        dark:from-blue-400 dark:to-blue-500 rounded-full"
             style={{
-              left: smoothLeft,
-              width: smoothWidth,
+              left: 0,
+              width: 1,
+              transformOrigin: 'left',
+              x: smoothLeft,
+              scaleX: smoothWidth,
             }}
             aria-hidden="true"
           />
