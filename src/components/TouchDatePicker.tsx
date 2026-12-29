@@ -22,10 +22,7 @@ interface MonthYear {
 }
 
 const DAYS_OF_WEEK = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
-const MONTHS = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December'
-];
+
 
 const TouchDatePicker: Preact.FC<TouchDatePickerProps> = ({
   value,
@@ -39,7 +36,8 @@ const TouchDatePicker: Preact.FC<TouchDatePickerProps> = ({
   className = '',
   'data-testid': testId
 }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const ro = i18n.language.startsWith("ro");
   const isTouch = useIsTouchDevice();
   const { lightTap } = useHapticFeedback();
   const [isOpen, setIsOpen] = useState(false);
@@ -61,6 +59,13 @@ const TouchDatePicker: Preact.FC<TouchDatePickerProps> = ({
   // Parse min/max dates
   const minDate = useMemo(() => min ? new Date(min) : null, [min]);
   const maxDate = useMemo(() => max ? new Date(max) : null, [max]);
+
+  const lastYear = Math.max(viewDate.year, maxDate?.getFullYear() ?? new Date().getFullYear());
+  const firstYear = Math.min(viewDate.year, minDate?.getFullYear() ?? lastYear - 120);
+  const months = useMemo(() => {
+    const format = new Intl.DateTimeFormat(i18n.language, { month: 'long' });
+    return Array.from({ length: 12 }, (_, i) => format.format(new Date(2000, i, 1)));
+  }, [i18n.language]);
 
   // Generate calendar days for the current month
   const calendarDays = useMemo(() => {
@@ -217,6 +222,7 @@ const TouchDatePicker: Preact.FC<TouchDatePickerProps> = ({
         type="button"
         onClick={() => {
           lightTap();
+          setViewDate(initialDate);
           setIsOpen(true);
         }}
         id={id}
@@ -238,7 +244,7 @@ const TouchDatePicker: Preact.FC<TouchDatePickerProps> = ({
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black bg-opacity-50">
           <div
             ref={modalRef}
-            className="bg-white w-full sm:w-auto sm:min-w-[320px] rounded-t-2xl sm:rounded-2xl shadow-xl max-h-[80vh] overflow-hidden animate-slide-up"
+            className="bg-white w-full sm:w-auto sm:min-w-[320px] rounded-t-2xl sm:rounded-2xl shadow-xl max-h-[90dvh] overflow-y-auto animate-slide-up"
           >
             {/* Header */}
             <div className="flex items-center justify-between p-4 border-b border-gray-200">
@@ -268,11 +274,18 @@ const TouchDatePicker: Preact.FC<TouchDatePickerProps> = ({
               >
                 <ChevronLeft className="w-6 h-6" />
               </button>
-              <div className="text-center">
-                <div className="text-lg font-semibold text-gray-900">
-                  {MONTHS[viewDate.month]}
-                </div>
-                <div className="text-sm text-gray-500">{viewDate.year}</div>
+              <div className="flex items-center gap-1 min-w-0">
+                <select aria-label={ro ? 'Luna' : 'Month'} data-testid="calendar-month"
+                  className="min-w-0 bg-white text-gray-900 py-2" value={viewDate.month}
+                  onChange={e => setViewDate({ ...viewDate, month: Number(e.currentTarget.value) })}>
+                  {months.map((name, month) => <option key={month} value={month}>{name}</option>)}
+                </select>
+                <select aria-label={ro ? 'Anul' : 'Year'} data-testid="calendar-year"
+                  className="bg-white text-gray-900 py-2" value={viewDate.year}
+                  onChange={e => setViewDate({ ...viewDate, year: Number(e.currentTarget.value) })}>
+                  {Array.from({ length: lastYear - firstYear + 1 }, (_, i) =>
+                    <option key={lastYear-i} value={lastYear-i}>{lastYear-i}</option>)}
+                </select>
               </div>
               <button
                 onClick={goToNextMonth}
@@ -321,6 +334,7 @@ const TouchDatePicker: Preact.FC<TouchDatePickerProps> = ({
                   return (
                     <button
                       key={index}
+                      data-testid={`calendar-day-${day}`}
                       onClick={() => handleSelectDate(day)}
                       disabled={!selectable}
                       className={`

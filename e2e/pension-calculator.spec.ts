@@ -1,48 +1,37 @@
-import { test, expect, Page } from '@playwright/test';
+import { test, expect, Page, Locator } from '@playwright/test';
 
-/**
- * Comprehensive E2E tests for the Romanian Pension Calculator
- * Testing critical user paths from data entry to calculation display
- */
-
-/**
- * Helper function to dismiss the legal disclaimer modal if it appears
- */
-async function dismissLegalDisclaimer(page: Page) {
-  // Check if the legal disclaimer modal is visible
-  const modal = page.locator('[data-testid="legal-disclaimer-modal"]');
-  const modalVisible = await modal.isVisible().catch(() => false);
-
-  if (modalVisible) {
-    // Look for an accept/understand button in the modal
-    const acceptButton = page.locator('[data-testid="legal-disclaimer-modal"]').locator('button').filter({ hasText: /Accept|Understand|OK|Acceptă|Am înțeles|Continue|Continuă|I Understand/i });
-    if (await acceptButton.count() > 0) {
-      await acceptButton.first().click();
-      await page.waitForTimeout(500);
-    }
-  }
+async function expectDate(field: Locator, iso: string) {
+  if (await field.evaluate(el => el.tagName === 'INPUT')) await expect(field).toHaveValue(iso);
+  else await expect(field).toContainText(iso.split('-').reverse().join('/'));
 }
 
-/**
- * Setup function to prepare the page for tests by:
- * 1. Setting localStorage to skip legal disclaimer
- * 2. Navigating to the page
- */
+async function setDate(page: Page, field: Locator, iso: string) {
+  if (await field.evaluate(el => el.tagName === 'INPUT')) {
+    await field.focus();
+    await field.fill(iso);
+    await field.blur();
+    await expect(field).toHaveValue(iso);
+    return;
+  }
+  const [year, month, day] = iso.split('-');
+  await field.click();
+  await page.getByTestId('calendar-year').selectOption(year);
+  await page.getByTestId('calendar-month').selectOption(String(Number(month) - 1));
+  await page.getByTestId('calendar-day-' + Number(day)).click();
+  await expectDate(field, iso);
+}
+
 async function setupPage(page: Page) {
-  // Navigate to the page first
-  await page.goto('/');
+  await page.addInitScript(() => localStorage.setItem('legal_disclaimer_accepted', '1.0'));
+  await page.goto('./');
+  await expect(page.getByTestId('birth-date-input')).toBeVisible();
+}
 
-  // Set localStorage to skip the legal disclaimer
-  await page.evaluate(() => {
-    localStorage.setItem('legal_disclaimer_accepted', '1.0');
-  });
-
-  // Reload to apply localStorage
-  await page.reload();
-  await page.waitForLoadState('networkidle');
-
-  // Also dismiss modal if it still appears
-  await dismissLegalDisclaimer(page);
+async function selectGroupII(page: Page, index: number) {
+  const button = page.getByTestId(`working-condition-groupII-${index}`);
+  await button.click();
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTestId(`working-condition-normal-${index}`)).toHaveAttribute('aria-pressed', 'false');
 }
 
 test.describe('Pension Calculator - Complete User Workflows', () => {
@@ -65,8 +54,8 @@ test.describe('Pension Calculator - Complete User Workflows', () => {
       const retirementYearInput = page.locator('[data-testid="retirement-year-input"]');
 
       // Clear and enter new birth date
-      await birthDateInput.fill('1990-05-15');
-      await expect(birthDateInput).toHaveValue('1990-05-15');
+      await setDate(page, birthDateInput, '1990-05-15');
+      await expectDate(birthDateInput, '1990-05-15');
 
       // Clear and enter new retirement year
       await retirementYearInput.fill('2055');
@@ -75,7 +64,7 @@ test.describe('Pension Calculator - Complete User Workflows', () => {
 
     test('should complete full pension calculation workflow', async ({ page }) => {
       // Step 1: Enter personal information
-      await page.locator('[data-testid="birth-date-input"]').fill('1985-03-20');
+      await setDate(page, page.locator('[data-testid="birth-date-input"]'), '1985-03-20');
       await page.locator('[data-testid="retirement-year-input"]').fill('2050');
 
       // Step 2: Add a contribution period
@@ -85,8 +74,8 @@ test.describe('Pension Calculator - Complete User Workflows', () => {
       // Step 3: Fill in contribution period details
       const lastPeriodIndex = await page.locator('[data-testid^="contribution-period-"]').count() - 1;
 
-      await page.locator(`[data-testid="start-date-input-${lastPeriodIndex}"]`).fill('2010-01-01');
-      await page.locator(`[data-testid="end-date-input-${lastPeriodIndex}"]`).fill('2024-12-31');
+      await setDate(page, page.locator(`[data-testid="start-date-input-${lastPeriodIndex}"]`), '2010-01-01');
+      await setDate(page, page.locator(`[data-testid="end-date-input-${lastPeriodIndex}"]`), '2024-12-31');
       await page.locator(`[data-testid="salary-input-${lastPeriodIndex}"]`).fill('8000');
 
       // Step 4: Verify calculation results are displayed
@@ -99,7 +88,7 @@ test.describe('Pension Calculator - Complete User Workflows', () => {
 
     test('should show pension amount after valid input', async ({ page }) => {
       // Enter valid data for calculation
-      await page.locator('[data-testid="birth-date-input"]').fill('1980-06-15');
+      await setDate(page, page.locator('[data-testid="birth-date-input"]'), '1980-06-15');
       await page.locator('[data-testid="retirement-year-input"]').fill('2045');
 
       // Add contribution period
@@ -107,8 +96,8 @@ test.describe('Pension Calculator - Complete User Workflows', () => {
       await page.waitForTimeout(300);
 
       const lastPeriodIndex = await page.locator('[data-testid^="contribution-period-"]').count() - 1;
-      await page.locator(`[data-testid="start-date-input-${lastPeriodIndex}"]`).fill('2005-01-01');
-      await page.locator(`[data-testid="end-date-input-${lastPeriodIndex}"]`).fill('2024-12-31');
+      await setDate(page, page.locator(`[data-testid="start-date-input-${lastPeriodIndex}"]`), '2005-01-01');
+      await setDate(page, page.locator(`[data-testid="end-date-input-${lastPeriodIndex}"]`), '2024-12-31');
       await page.locator(`[data-testid="salary-input-${lastPeriodIndex}"]`).fill('6500');
 
       // Wait for calculation to update
@@ -146,9 +135,12 @@ test.describe('Pension Calculator - Complete User Workflows', () => {
 
       const initialCount = await page.locator('[data-testid^="contribution-period-"]').count();
 
-      // Remove the period by clicking the X button
-      await page.locator('[data-testid^="contribution-period-"]').last().locator('button[aria-label="Remove period"]').click();
-      await page.waitForTimeout(300);
+      const index = initialCount - 1;
+      await page.getByTestId(`remove-period-${index}`).click();
+      if (await page.getByTestId(`confirm-remove-${index}`).isVisible()) {
+        await page.getByTestId(`confirm-remove-${index}`).click();
+      }
+      await expect(page.getByTestId(`contribution-period-${index}`)).toHaveCount(0);
 
       // Verify period count decreased
       const finalCount = await page.locator('[data-testid^="contribution-period-"]').count();
@@ -215,15 +207,7 @@ test.describe('Pension Calculator - Complete User Workflows', () => {
 
       const periodIndex = (await page.locator('[data-testid^="contribution-period-"]').count()) - 1;
 
-      // Select Group II working condition
-      await page.locator(`[data-testid="working-condition-select-${periodIndex}"]`).selectOption('groupII');
-
-      // Verify selection was made
-      await expect(page.locator(`[data-testid="working-condition-select-${periodIndex}"]`)).toHaveValue('groupII');
-
-      // Check for bonus message
-      // Working condition has been applied, the select has the groupII value
-      // Verification already done above with the select value
+      await selectGroupII(page, periodIndex);
     });
 
     test('should handle non-contributive periods', async ({ page }) => {
@@ -234,9 +218,9 @@ test.describe('Pension Calculator - Complete User Workflows', () => {
       const periodIndex = (await page.locator('[data-testid^="contribution-period-"]').count()) - 1;
 
       // Select non-contributive type (university)
-      const nonContributiveSelect = page.locator(`[data-testid="period-content-${periodIndex}"]`).locator('select').first();
-      await nonContributiveSelect.selectOption('university');
-      await page.waitForTimeout(300);
+      const university = page.getByTestId(`type-university-${periodIndex}`);
+      await university.click();
+      await expect(university).toHaveAttribute('aria-pressed', 'true');
 
       // Verify salary input is no longer visible (hidden for non-contributive)
       const salaryInput = page.locator(`[data-testid="salary-input-${periodIndex}"]`);
@@ -251,7 +235,14 @@ test.describe('Pension Calculator - Complete User Workflows', () => {
       futureDate.setFullYear(futureDate.getFullYear() + 1);
       const futureDateStr = futureDate.toISOString().split('T')[0];
 
-      await page.locator('[data-testid="birth-date-input"]').fill(futureDateStr);
+      const birth = page.getByTestId('birth-date-input');
+      if (await birth.evaluate(el => el.tagName === 'BUTTON')) {
+        await birth.click();
+        await expect(page.getByTestId('calendar-year')).toBeVisible();
+        await expect(page.getByTestId('calendar-year').locator(`option[value="${futureDate.getFullYear()}"]`)).toHaveCount(0);
+        return;
+      }
+      await birth.fill(futureDateStr);
       await page.waitForTimeout(300);
 
       // Check for error message
@@ -267,8 +258,8 @@ test.describe('Pension Calculator - Complete User Workflows', () => {
       const periodIndex = (await page.locator('[data-testid^="contribution-period-"]').count()) - 1;
 
       // Fill dates but leave salary empty
-      await page.locator(`[data-testid="start-date-input-${periodIndex}"]`).fill('2020-01-01');
-      await page.locator(`[data-testid="end-date-input-${periodIndex}"]`).fill('2024-12-31');
+      await setDate(page, page.locator(`[data-testid="start-date-input-${periodIndex}"]`), '2020-01-01');
+      await setDate(page, page.locator(`[data-testid="end-date-input-${periodIndex}"]`), '2024-12-31');
       await page.waitForTimeout(300);
 
       // Salary validation should show an error indicator
@@ -284,8 +275,8 @@ test.describe('Pension Calculator - Complete User Workflows', () => {
       const periodIndex = (await page.locator('[data-testid^="contribution-period-"]').count()) - 1;
 
       // Set end date before start date
-      await page.locator(`[data-testid="start-date-input-${periodIndex}"]`).fill('2024-01-01');
-      await page.locator(`[data-testid="end-date-input-${periodIndex}"]`).fill('2020-01-01');
+      await setDate(page, page.locator(`[data-testid="start-date-input-${periodIndex}"]`), '2024-01-01');
+      await setDate(page, page.locator(`[data-testid="end-date-input-${periodIndex}"]`), '2020-01-01');
       await page.waitForTimeout(300);
 
       // Check for date range error
@@ -298,16 +289,16 @@ test.describe('Pension Calculator - Complete User Workflows', () => {
       await page.locator('[data-testid="add-period-button"]').click();
       await page.waitForTimeout(300);
       const firstPeriodIndex = (await page.locator('[data-testid^="contribution-period-"]').count()) - 1;
-      await page.locator(`[data-testid="start-date-input-${firstPeriodIndex}"]`).fill('2020-01-01');
-      await page.locator(`[data-testid="end-date-input-${firstPeriodIndex}"]`).fill('2023-12-31');
+      await setDate(page, page.locator(`[data-testid="start-date-input-${firstPeriodIndex}"]`), '2020-01-01');
+      await setDate(page, page.locator(`[data-testid="end-date-input-${firstPeriodIndex}"]`), '2023-12-31');
       await page.locator(`[data-testid="salary-input-${firstPeriodIndex}"]`).fill('5000');
 
       // Add second overlapping period
       await page.locator('[data-testid="add-period-button"]').click();
       await page.waitForTimeout(300);
       const secondPeriodIndex = (await page.locator('[data-testid^="contribution-period-"]').count()) - 1;
-      await page.locator(`[data-testid="start-date-input-${secondPeriodIndex}"]`).fill('2022-01-01');
-      await page.locator(`[data-testid="end-date-input-${secondPeriodIndex}"]`).fill('2024-12-31');
+      await setDate(page, page.locator(`[data-testid="start-date-input-${secondPeriodIndex}"]`), '2022-01-01');
+      await setDate(page, page.locator(`[data-testid="end-date-input-${secondPeriodIndex}"]`), '2024-12-31');
       await page.locator(`[data-testid="salary-input-${secondPeriodIndex}"]`).fill('6000');
       await page.waitForTimeout(500);
 
@@ -359,16 +350,18 @@ test.describe('Pension Calculator - Complete User Workflows', () => {
   test.describe('Data Persistence and Import/Export', () => {
     test('should persist form data in localStorage', async ({ page }) => {
       // Enter some data
-      await page.locator('[data-testid="birth-date-input"]').fill('1992-08-10');
+      await setDate(page, page.locator('[data-testid="birth-date-input"]'), '1992-08-10');
       await page.locator('[data-testid="retirement-year-input"]').fill('2057');
-      await page.waitForTimeout(1000); // Wait for debounced save
+      await expect.poll(() => page.evaluate(() =>
+        JSON.parse(localStorage.getItem('pension_calculator_inputs') ?? '{}')
+      )).toMatchObject({ birthDate: '1992-08-10', retirementYear: 2057 });
 
       // Reload the page
       await page.reload();
-      await page.waitForLoadState('networkidle');
+      await expect(page.getByTestId('birth-date-input')).toBeVisible();
 
       // Verify data persisted
-      await expect(page.locator('[data-testid="birth-date-input"]')).toHaveValue('1992-08-10');
+      await expectDate(page.locator('[data-testid="birth-date-input"]'), '1992-08-10');
       await expect(page.locator('[data-testid="retirement-year-input"]')).toHaveValue('2057');
     });
 
@@ -410,7 +403,7 @@ test.describe('Pension Calculator - Complete User Workflows', () => {
   test.describe('Charts and Visualizations', () => {
     test('should display pension charts when data is provided', async ({ page }) => {
       // Enter valid data to generate charts
-      await page.locator('[data-testid="birth-date-input"]').fill('1985-04-15');
+      await setDate(page, page.locator('[data-testid="birth-date-input"]'), '1985-04-15');
       await page.locator('[data-testid="retirement-year-input"]').fill('2050');
 
       // Add a contribution period
@@ -418,8 +411,8 @@ test.describe('Pension Calculator - Complete User Workflows', () => {
       await page.waitForTimeout(300);
 
       const periodIndex = (await page.locator('[data-testid^="contribution-period-"]').count()) - 1;
-      await page.locator(`[data-testid="start-date-input-${periodIndex}"]`).fill('2010-01-01');
-      await page.locator(`[data-testid="end-date-input-${periodIndex}"]`).fill('2024-12-31');
+      await setDate(page, page.locator(`[data-testid="start-date-input-${periodIndex}"]`), '2010-01-01');
+      await setDate(page, page.locator(`[data-testid="end-date-input-${periodIndex}"]`), '2024-12-31');
       await page.locator(`[data-testid="salary-input-${periodIndex}"]`).fill('7500');
       await page.waitForTimeout(600);
 
@@ -475,7 +468,7 @@ test.describe('End-to-End User Journey', () => {
     await setupPage(page);
 
     // Step 1: Enter personal information
-    await page.locator('[data-testid="birth-date-input"]').fill('1975-11-25');
+    await setDate(page, page.locator('[data-testid="birth-date-input"]'), '1975-11-25');
     await page.locator('[data-testid="retirement-year-input"]').fill('2040');
 
     // Step 2: Add first employment period (regular employment)
@@ -483,8 +476,8 @@ test.describe('End-to-End User Journey', () => {
     await page.waitForTimeout(300);
 
     let periodIndex = (await page.locator('[data-testid^="contribution-period-"]').count()) - 1;
-    await page.locator(`[data-testid="start-date-input-${periodIndex}"]`).fill('2000-01-01');
-    await page.locator(`[data-testid="end-date-input-${periodIndex}"]`).fill('2010-12-31');
+    await setDate(page, page.locator(`[data-testid="start-date-input-${periodIndex}"]`), '2000-01-01');
+    await setDate(page, page.locator(`[data-testid="end-date-input-${periodIndex}"]`), '2010-12-31');
     await page.locator(`[data-testid="salary-input-${periodIndex}"]`).fill('4500');
 
     // Step 3: Add second employment period with Group II conditions
@@ -492,10 +485,10 @@ test.describe('End-to-End User Journey', () => {
     await page.waitForTimeout(300);
 
     periodIndex = (await page.locator('[data-testid^="contribution-period-"]').count()) - 1;
-    await page.locator(`[data-testid="start-date-input-${periodIndex}"]`).fill('2011-01-01');
-    await page.locator(`[data-testid="end-date-input-${periodIndex}"]`).fill('2024-12-31');
+    await setDate(page, page.locator(`[data-testid="start-date-input-${periodIndex}"]`), '2011-01-01');
+    await setDate(page, page.locator(`[data-testid="end-date-input-${periodIndex}"]`), '2024-12-31');
     await page.locator(`[data-testid="salary-input-${periodIndex}"]`).fill('9000');
-    await page.locator(`[data-testid="working-condition-select-${periodIndex}"]`).selectOption('groupII');
+    await selectGroupII(page, periodIndex);
 
     // Wait for calculations
     await page.waitForTimeout(600);
@@ -521,6 +514,6 @@ test.describe('End-to-End User Journey', () => {
     }
 
     // Final verification - page should still be functional
-    await expect(page.locator('[data-testid="birth-date-input"]')).toHaveValue('1975-11-25');
+    await expectDate(page.locator('[data-testid="birth-date-input"]'), '1975-11-25');
   });
 });

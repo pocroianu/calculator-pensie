@@ -19,7 +19,7 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
-    "@pocroianu/ui": "git+https://github.com/pocroianu/ui.git#9e4445b2a2eb2779961afc5a7cbb62b1103499bf",
+    "@pocroianu/ui": "git+https://github.com/pocroianu/ui.git#318ce3882cfd25bae9db95b4b38446da0ed8a862",
     "chart.js": "^4.4.7",
     "date-fns": "^4.1.0",
     "i18next": "^27.2.17",

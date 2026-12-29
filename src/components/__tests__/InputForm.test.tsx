@@ -6,6 +6,7 @@ import { ToastProvider } from '../../contexts/ToastContext';
 jest.mock('../../i18n/useTranslation', () => ({
   useTranslation: () => ({
     t: (key: string) => key,
+    i18n: { language: 'en' },
   }),
 }));
 

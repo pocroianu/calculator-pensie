@@ -33,3 +33,8 @@ jobs:
 
       - name: Check TypeScript compilation
         run: npm run build
+
+      - name: Check pension workflows in desktop and mobile Chrome
+        env:
+          PLAYWRIGHT_CHROME_CHANNEL: chrome
+        run: npm run test:e2e -- --project=chromium --project="Mobile Chrome" --reporter=list --workers=2

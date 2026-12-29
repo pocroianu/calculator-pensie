@@ -178,7 +178,7 @@ const ContributionPeriod: Preact.FC<Props> = ({
         <div className="absolute inset-0 bg-red-500 rounded-xl flex items-center justify-end px-6 z-10 animate-fade-in">
           <div className="flex items-center gap-4">
             <button onClick={handleCancelDelete} className="touch-target px-4 py-3 bg-white text-red-600 rounded-lg font-medium active:bg-gray-100">{t('common.cancel')}</button>
-            <button onClick={handleConfirmDelete} className="touch-target px-4 py-3 bg-red-700 text-white rounded-lg font-medium flex items-center gap-2 active:bg-red-800">
+            <button data-testid={`confirm-remove-${index}`} onClick={handleConfirmDelete} className="touch-target px-4 py-3 bg-red-700 text-white rounded-lg font-medium flex items-center gap-2 active:bg-red-800">
               <Trash2 className="w-5 h-5" />{t('common.delete')}
             </button>
           </div>
@@ -248,7 +248,7 @@ const ContributionPeriod: Preact.FC<Props> = ({
             {isCollapsed ? <ChevronDown className="h-5 w-5" /> : <ChevronUp className="h-5 w-5" />}
           </button>
           <button onClick={(e) => { e.stopPropagation(); if (isTouch) { lightTap(); setShowDeleteConfirm(true); } else onRemove(); }} type="button"
-            aria-label={t('pension.contributionPeriods.removePeriod')}
+            data-testid={`remove-period-${index}`} aria-label={t('pension.contributionPeriods.removePeriod')}
             className="touch-target-small flex items-center justify-center text-gray-300 hover:text-red-500 dark:text-dark-text-muted dark:hover:text-red-400 rounded-full flex-shrink-0 transition-colors">
             <X className="h-4 w-4" />
           </button>
@@ -274,7 +274,7 @@ const ContributionPeriod: Preact.FC<Props> = ({
             <div className="flex flex-wrap gap-1.5" data-testid={`period-type-selector-${index}`}>
               <button type="button" onClick={() => handleChange('nonContributiveType', '')}
                 className={`flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-medium transition-colors ${!period.nonContributiveType ? 'border-blue-400 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 shadow-sm ring-1 ring-blue-200 dark:ring-blue-800' : 'border-gray-200 dark:border-dark-border text-gray-500 dark:text-dark-text-muted hover:border-gray-300 hover:bg-gray-50 dark:hover:bg-dark-bg-tertiary'}`}
-                data-testid={`type-employment-${index}`}>
+                aria-pressed={!period.nonContributiveType} data-testid={`type-employment-${index}`}>
                 <Briefcase className="w-3.5 h-3.5 flex-shrink-0" /><span>{t('pension.contributionPeriods.typeEmployment')}</span>
               </button>
               {(['military', 'university', 'childCare', 'medical'] as const).map((type) => {
@@ -284,7 +284,7 @@ const ContributionPeriod: Preact.FC<Props> = ({
                 return (
                   <button key={type} type="button" onClick={() => handleChange('nonContributiveType', type)}
                     className={`flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-medium transition-colors ${isSelected ? 'border-blue-400 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 shadow-sm ring-1 ring-blue-200 dark:ring-blue-800' : 'border-gray-200 dark:border-dark-border text-gray-500 dark:text-dark-text-muted hover:border-gray-300 hover:bg-gray-50 dark:hover:bg-dark-bg-tertiary'}`}
-                    data-testid={`type-${type}-${index}`}>
+                    aria-pressed={isSelected} data-testid={`type-${type}-${index}`}>
                     <Icon className="w-3.5 h-3.5 flex-shrink-0" /><span>{t(`pension.contributionPeriods.nonContributivePeriod.${type}`)}</span>
                   </button>
                 );
@@ -430,7 +430,7 @@ const ContributionPeriod: Preact.FC<Props> = ({
                     return (
                       <button key={value} type="button" onClick={() => handleChange('workingCondition', value)}
                         className={`flex items-center justify-between px-3 py-2.5 rounded-lg border text-sm transition-colors text-left ${isSelected ? 'border-blue-400 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 shadow-sm ring-1 ring-blue-200 dark:ring-blue-800' : 'border-gray-200 dark:border-dark-border text-gray-600 dark:text-dark-text-muted hover:border-gray-300 hover:bg-gray-50 dark:hover:bg-dark-bg-tertiary'}`}
-                        data-testid={`working-condition-${value}-${index}`}>
+                        aria-pressed={isSelected} data-testid={`working-condition-${value}-${index}`}>
                         <span className="font-medium truncate">{t(`pension.contributionPeriods.workingCondition.${value}Short`)}</span>
                         {bonus && <span className={`ml-1 text-xs font-bold flex-shrink-0 ${isSelected ? 'text-blue-600 dark:text-blue-300' : 'text-gray-400'}`}>{bonus}</span>}
                       </button>
