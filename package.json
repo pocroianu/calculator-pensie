@@ -19,7 +19,7 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
-    "@pocroianu/ui": "github:pocroianu/ui",
+    "@pocroianu/ui": "git+https://github.com/pocroianu/ui.git#36e1d34af96fe2c570aa482b79c29f77a14c3fbe",
     "@radix-ui/react-tooltip": "^1.1.6",
     "chart.js": "^4.4.7",
     "date-fns": "^4.1.0",
@@ -71,6 +71,9 @@
     "vitest": "^5.1.2"
   },
   "overrides": {
-    "parse5": "8.1.1"
+    "parse5": "8.1.1",
+    "@joshwooding/vite-plugin-react-docgen-typescript": {
+      "glob": "^14.0.6"
+    }
   }
 }
