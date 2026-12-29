@@ -246,7 +246,7 @@ const PensionStats: React.FC<Props> = ({
               <>
                 <div id="monthly-pension-label">{t('pension.stats.pensionEstimate.monthlyPension')}</div>
                 <div className="estimate-amount" aria-labelledby="monthly-pension-label" role="status">
-                  <AnimatedNumber value={pensionDetails.monthlyPension} format={formatCurrency} />
+                  <AnimatedNumber instant value={pensionDetails.monthlyPension} format={formatCurrency} />
                 </div>
               </>
             ) : (
@@ -279,11 +279,11 @@ const PensionStats: React.FC<Props> = ({
         </div>
         <MetricStrip className="estimate-metrics">
           <StatCard label={t('pension.stats.pointsBreakdown.totalPoints')}
-            value={<>{hasCalculationError ? '—' : <AnimatedNumber value={pensionDetails.totalPoints} format={points => formatPoints(points) + ' pts'} />}</>} />
+            value={<>{hasCalculationError ? '—' : <AnimatedNumber instant value={pensionDetails.totalPoints} format={points => formatPoints(points) + ' pts'} />}</>} />
           <StatCard label={t('pension.stats.pensionEstimate.standardAge')}
-            value={<><AnimatedNumber value={standardAge} format={age => String(Math.round(age))} /> <small>{t('pension.stats.timeline.years')}</small></>} />
+            value={<><AnimatedNumber instant value={standardAge} format={age => String(Math.round(age))} /> <small>{t('pension.stats.timeline.years')}</small></>} />
           <StatCard label={t('pension.stats.pensionEstimate.rate')}
-            value={typeof replacement === 'number' ? <AnimatedNumber value={replacement} format={formatPercentage} /> : replacement} />
+            value={typeof replacement === 'number' ? <AnimatedNumber instant value={replacement} format={formatPercentage} /> : replacement} />
         </MetricStrip>
         <div className="estimate-note">
           <span>{t('pension.stats.pensionEstimate.formula')}</span>

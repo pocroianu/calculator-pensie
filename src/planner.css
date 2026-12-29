@@ -51,7 +51,7 @@ html, body { overflow-x: clip }
   outline: 3px solid var(--pui-focus);
   outline-offset: 2px;
 }
-.planner button { transition: background-color .16s, color .16s, box-shadow .16s }
+.planner button:not(.pui-btn) { transition: background-color .16s, color .16s, box-shadow .16s }
 .planner button:active:not(:disabled) { filter: brightness(.92) }
 .masthead { background: var(--paper); border-bottom: 1px solid var(--rule) }
 .brand-mark {

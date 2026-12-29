@@ -399,7 +399,7 @@ const InputForm = forwardRef<InputFormRef, InputFormProps>(({
                 />
                 {/* Progress fill */}
                 <div
-                  className={`h-full rounded-full transition-colors duration-500 ease-out ${
+                  className={`h-full rounded-full motion-safe:transition-colors motion-safe:duration-150 ${
                     totalYears >= completeYears
                       ? 'bg-green-500'
                       : totalYears >= minYears
@@ -408,7 +408,7 @@ const InputForm = forwardRef<InputFormRef, InputFormProps>(({
                   }`}
                   style={{ width: `${progressPercent}%` }}
                   role="progressbar"
-                  aria-valuenow={Math.round(totalYears)}
+                  aria-valuenow={Math.min(completeYears, Math.round(totalYears))}
                   aria-valuemin={0}
                   aria-valuemax={completeYears}
                   aria-label={t('pension.contributionPeriods.progressLabel')}
