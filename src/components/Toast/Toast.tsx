@@ -1,6 +1,6 @@
-import React, { useEffect, useState, useCallback } from 'react';
-import { useTranslation } from 'react-i18next';
-import { CheckCircle, XCircle, AlertTriangle, Info, X } from 'lucide-react';
+import Preact, { useEffect, useState, useCallback } from 'preact/compat';
+import { useTranslation } from '../../i18n/useTranslation';
+import { CheckCircle, XCircle, AlertTriangle, Info, X } from 'lucide-preact';
 import { Toast as ToastType, ToastType as ToastVariant } from '../../contexts/ToastContext';
 
 interface ToastProps {
@@ -8,7 +8,7 @@ interface ToastProps {
   onDismiss: (id: string) => void;
 }
 
-const TOAST_ICONS: Record<ToastVariant, React.ComponentType<{ className?: string }>> = {
+const TOAST_ICONS: Record<ToastVariant, typeof CheckCircle> = {
   success: CheckCircle,
   error: XCircle,
   warning: AlertTriangle,
@@ -36,7 +36,7 @@ const TOAST_STYLES: Record<ToastVariant, { container: string; icon: string }> = 
   },
 };
 
-const Toast: React.FC<ToastProps> = ({ toast, onDismiss }) => {
+const Toast: Preact.FC<ToastProps> = ({ toast, onDismiss }) => {
   const { t } = useTranslation();
   const [isExiting, setIsExiting] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -63,7 +63,7 @@ const Toast: React.FC<ToastProps> = ({ toast, onDismiss }) => {
 
   // Handle keyboard dismiss
   const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent) => {
+    (e: Preact.KeyboardEvent<HTMLElement>) => {
       if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         handleDismiss();

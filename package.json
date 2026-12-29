@@ -1,5 +1,5 @@
 {
-  "name": "vite-react-typescript-starter",
+  "name": "calculator-pensie",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -19,19 +19,14 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
-    "@pocroianu/ui": "git+https://github.com/pocroianu/ui.git#36e1d34af96fe2c570aa482b79c29f77a14c3fbe",
-    "@radix-ui/react-tooltip": "^1.1.6",
     "chart.js": "^4.4.7",
     "date-fns": "^4.1.0",
-    "framer-motion": "^12.30.0",
     "i18next": "^27.2.17",
     "i18next-browser-languagedetector": "^8.0.2",
     "jspdf": "^4.0.0",
-    "lucide-react": "^0.344.0",
-    "react": "^18.3.1",
-    "react-chartjs-2": "^5.3.0",
-    "react-dom": "^18.3.1",
-    "react-i18next": "^18.0.5"
+    "@pocroianu/blood-ui": "git+https://github.com/pocroianu/blood-ui.git#249c44341af3568fff0321b7e44d35acfe86630d",
+    "preact": "^10.26.0",
+    "lucide-preact": "0.344.0"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "^4.1.3",
@@ -41,20 +36,14 @@
     "@storybook/addon-docs": "^10.1.11",
     "@storybook/addon-onboarding": "^10.1.11",
     "@storybook/addon-vitest": "^10.1.11",
-    "@storybook/react-vite": "^10.1.11",
     "@testing-library/jest-dom": "^6.6.3",
-    "@testing-library/react": "^16.1.0",
     "@testing-library/user-event": "^14.5.2",
     "@types/jest": "^29.5.14",
-    "@types/react": "^18.3.5",
-    "@types/react-dom": "^18.3.0",
-    "@vitejs/plugin-react": "^4.7.0",
     "@vitest/browser-playwright": "^5.1.2",
     "@vitest/coverage-v8": "^5.1.2",
     "autoprefixer": "^10.4.18",
     "eslint": "^9.9.1",
     "eslint-plugin-react-hooks": "^5.1.0-rc.0",
-    "eslint-plugin-react-refresh": "^0.4.11",
     "eslint-plugin-storybook": "^10.1.11",
     "globals": "^15.9.0",
     "identity-obj-proxy": "^3.0.0",
@@ -68,12 +57,11 @@
     "typescript": "^5.5.3",
     "typescript-eslint": "^8.3.0",
     "vite": "^6.4.6",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "@storybook/preact-vite": "^10.1.11",
+    "@testing-library/preact": "^3.2.6"
   },
   "overrides": {
-    "parse5": "8.1.1",
-    "@joshwooding/vite-plugin-react-docgen-typescript": {
-      "glob": "^14.0.6"
-    }
+    "parse5": "8.1.1"
   }
 }

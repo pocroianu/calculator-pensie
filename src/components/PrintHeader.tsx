@@ -1,12 +1,12 @@
-import React from 'react';
-import { useTranslation } from 'react-i18next';
+import Preact from 'preact/compat';
+import { useTranslation } from '../i18n/useTranslation';
 
 /**
  * PrintHeader component that is only visible when printing.
  * Shows a print timestamp and disclaimer at the top/bottom of printed pages.
  * Hidden on screen via Tailwind's hidden class, shown via print:block CSS.
  */
-const PrintHeader: React.FC = () => {
+const PrintHeader: Preact.FC = () => {
   const { t } = useTranslation();
   const now = new Date();
   const formattedDate = now.toLocaleDateString(undefined, {

@@ -1,5 +1,5 @@
-import React from 'react';
-import { useTranslation } from 'react-i18next';
+import Preact from 'preact/compat';
+import { useTranslation } from '../i18n/useTranslation';
 import { PensionDetails, PensionInputs } from '../types/pensionTypes';
 import { formatCurrency, formatPoints, formatYears } from '../utils/formatters';
 import { RETIREMENT_AGE, COMPLETE_CONTRIBUTION_YEARS } from '../utils/pensionCalculations';
@@ -14,7 +14,7 @@ interface PrintSummaryProps {
  * Provides a concise, at-a-glance summary of all key pension calculation results
  * formatted for standard paper sizes (A4 and US Letter).
  */
-const PrintSummary: React.FC<PrintSummaryProps> = ({ pensionDetails, inputs }) => {
+const PrintSummary: Preact.FC<PrintSummaryProps> = ({ pensionDetails, inputs }) => {
   const { t } = useTranslation();
 
   const totalPeriods = inputs.contributionPeriods?.length || 0;

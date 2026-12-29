@@ -1,5 +1,5 @@
 import { useChartPalette } from '../hooks/useChartPalette';
-import React from 'react';
+import Preact from 'preact/compat';
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -13,12 +13,12 @@ import {
   ChartOptions,
   ChartData,
 } from 'chart.js';
-import { Line } from 'react-chartjs-2';
+import { Line } from './ChartCanvas';
 import { ContributionPeriod } from '../types/pensionTypes';
 import { getAverageSalaryForYear } from '../data/historicalSalaries';
 import { getWorkingConditionMultiplier } from '../utils/pensionCalculations';
-import { useTranslation } from 'react-i18next';
-import { TrendingUp } from 'lucide-react';
+import { useTranslation } from '../i18n/useTranslation';
+import { TrendingUp } from 'lucide-preact';
 
 // Register Chart.js components for Line chart
 ChartJS.register(
@@ -59,12 +59,12 @@ const TIER1_POINTS = 0.50; // Years 26-30
 const TIER2_POINTS = 0.75; // Years 31-35
 const TIER3_POINTS = 1.00; // Years 36+
 
-const CumulativePointsChart: React.FC<Props> = ({ contributionPeriods, birthDate }) => {
+const CumulativePointsChart: Preact.FC<Props> = ({ contributionPeriods, birthDate }) => {
   const { t } = useTranslation();
   const palette = useChartPalette();
 
   // Calculate cumulative points data by year
-  const chartData = React.useMemo(() => {
+  const chartData = Preact.useMemo(() => {
     // Get all periods with valid dates
     const validPeriods = contributionPeriods.filter(
       period => period.fromDate && period.toDate

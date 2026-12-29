@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/preact-vite';
 import Tooltip from './Tooltip';
-import React from 'react';
+import Preact from 'preact/compat';
 
 const meta = {
   title: 'Components/Tooltip',
@@ -83,8 +83,8 @@ export const WithCustomTrigger: Story = {
     side: 'top',
   },
   render: (args) =>
-    React.createElement(Tooltip, args,
-      React.createElement(
+    Preact.createElement(Tooltip, args,
+      Preact.createElement(
         'button',
         {
           className: 'px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors',

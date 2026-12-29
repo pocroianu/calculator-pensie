@@ -1,6 +1,6 @@
-import React, { useState, useCallback, useMemo, useRef, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Calendar, X } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import Preact, { useState, useCallback, useMemo, useRef, useEffect } from 'preact/compat';
+import { ChevronLeft, ChevronRight, Calendar, X } from 'lucide-preact';
+import { useTranslation } from '../i18n/useTranslation';
 import { useTouchGestures, useIsTouchDevice, useHapticFeedback } from '../hooks/useTouchGestures';
 
 interface TouchDatePickerProps {
@@ -27,7 +27,7 @@ const MONTHS = [
   'July', 'August', 'September', 'October', 'November', 'December'
 ];
 
-const TouchDatePicker: React.FC<TouchDatePickerProps> = ({
+const TouchDatePicker: Preact.FC<TouchDatePickerProps> = ({
   value,
   onChange,
   max,
@@ -196,7 +196,7 @@ const TouchDatePicker: React.FC<TouchDatePickerProps> = ({
       <input
         type="date"
         value={value}
-        onChange={(e) => onChange(e.target.value)}
+        onChange={(e) => onChange(e.currentTarget.value)}
         max={max}
         min={min}
         id={id}

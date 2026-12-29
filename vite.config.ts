@@ -1,6 +1,5 @@
 /// <reference types="vitest/config" />
 import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
 
 // https://vitejs.dev/config/
 import path from 'node:path';
@@ -29,10 +28,11 @@ const cspMetaPlugin = {
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
-  plugins: [react(), cspMetaPlugin],
+  plugins: [cspMetaPlugin],
+  esbuild: { jsx: 'automatic', jsxImportSource: 'preact' },
   base: '/calculator-pensie/',
   optimizeDeps: {
-    exclude: ['lucide-react']
+    exclude: ['lucide-preact']
   },
   build: {
     rollupOptions: {
@@ -41,10 +41,10 @@ export default defineConfig({
         manualChunks: {
           // Vendor chunks - heavy libraries
           'translations': ['ro', 'en', 'fr', 'es', 'de'].map(locale => './src/i18n/locales/' + locale + '.json'),
-          'vendor-ui': ['@pocroianu/ui', 'lucide-react'],
-          'vendor-react': ['react', 'react-dom'],
-          'vendor-i18n': ['react-i18next', 'i18next'],
-          'vendor-charts': ['chart.js', 'react-chartjs-2'],
+          'vendor-ui': ['@pocroianu/blood-ui/preact', 'lucide-preact'],
+          'vendor-preact': ['preact', 'preact/compat'],
+          'vendor-i18n': ['i18next'],
+          'vendor-charts': ['chart.js'],
           // Component chunks for lazy-loaded components
           'chunk-vpr-admin': ['./src/components/VPRAdmin.tsx'],
           'chunk-charts': ['./src/components/PensionCharts.tsx'],

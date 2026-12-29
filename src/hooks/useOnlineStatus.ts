@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'preact/compat';
 
 interface OnlineStatusState {
   /** Whether the browser is currently online */

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useCallback, useRef, useEffect } from 'react';
+import Preact, { createContext, useContext, useState, useCallback, useRef, useEffect } from 'preact/compat';
 
 export type ToastType = 'success' | 'error' | 'warning' | 'info';
 
@@ -36,7 +36,7 @@ const generateToastId = (): string => {
   return `toast-${toastIdCounter}-${Date.now()}`;
 };
 
-export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const ToastProvider: Preact.FC<{ children: Preact.ReactNode }> = ({ children }) => {
   const [toasts, setToasts] = useState<Toast[]>([]);
   const timeoutsRef = useRef<Map<string, NodeJS.Timeout>>(new Map());
 

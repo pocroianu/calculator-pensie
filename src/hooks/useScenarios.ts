@@ -4,7 +4,7 @@
  * Custom hook for managing what-if scenarios with localStorage persistence.
  */
 
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo } from 'preact/compat';
 import { useLocalStorage } from './useLocalStorage';
 import {
   ScenarioStorage,

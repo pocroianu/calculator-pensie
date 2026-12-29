@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { RefreshCw, X } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import Preact, { useState, useEffect } from 'preact/compat';
+import { RefreshCw, X } from 'lucide-preact';
+import { useTranslation } from '../i18n/useTranslation';
 
 /**
  * PWA Update Notification Component
@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
  * Shows a banner when a new version of the app is available
  * and offers the user the option to reload and update.
  */
-const PWAUpdateNotification: React.FC = () => {
+const PWAUpdateNotification: Preact.FC = () => {
   const { t } = useTranslation();
   const [showUpdate, setShowUpdate] = useState(false);
   const [waitingWorker, setWaitingWorker] = useState<ServiceWorker | null>(null);

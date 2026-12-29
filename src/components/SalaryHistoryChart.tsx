@@ -1,5 +1,5 @@
 import { useChartPalette } from '../hooks/useChartPalette';
-import React from 'react';
+import Preact from 'preact/compat';
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -13,12 +13,12 @@ import {
   ChartOptions,
   ChartData,
 } from 'chart.js';
-import { Line } from 'react-chartjs-2';
+import { Line } from './ChartCanvas';
 import { ContributionPeriod } from '../types/pensionTypes';
 import { getAverageSalaryForYear } from '../data/historicalSalaries';
 import { formatCurrency } from '../utils/formatters';
-import { useTranslation } from 'react-i18next';
-import { TrendingUp, TrendingDown } from 'lucide-react';
+import { useTranslation } from '../i18n/useTranslation';
+import { TrendingUp, TrendingDown } from 'lucide-preact';
 
 // Register Chart.js components for Line chart
 ChartJS.register(
@@ -42,12 +42,12 @@ interface YearlyData {
   nationalAverage: number;
 }
 
-const SalaryHistoryChart: React.FC<Props> = ({ contributionPeriods }) => {
+const SalaryHistoryChart: Preact.FC<Props> = ({ contributionPeriods }) => {
   const { t } = useTranslation();
   const palette = useChartPalette();
 
   // Calculate yearly salary data from contribution periods
-  const chartData = React.useMemo(() => {
+  const chartData = Preact.useMemo(() => {
     // Get all years from contribution periods that have salary data
     const yearlyUserSalaries: Map<number, { totalSalary: number; monthCount: number }> = new Map();
 
@@ -119,7 +119,7 @@ const SalaryHistoryChart: React.FC<Props> = ({ contributionPeriods }) => {
   }, [contributionPeriods]);
 
   // Calculate statistics for display
-  const statistics = React.useMemo(() => {
+  const statistics = Preact.useMemo(() => {
     if (!chartData || chartData.length === 0) {
       return null;
     }

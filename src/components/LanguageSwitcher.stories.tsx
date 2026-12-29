@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/preact-vite';
 import LanguageSwitcher from './LanguageSwitcher';
 
 const meta = {

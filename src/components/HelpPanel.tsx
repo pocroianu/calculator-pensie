@@ -1,6 +1,6 @@
-import React, { useState, useEffect, forwardRef, useImperativeHandle, lazy, Suspense } from 'react';
-import { useTranslation } from 'react-i18next';
-import { HelpCircle, X, Compass, BookOpen } from 'lucide-react';
+import { useState, useEffect, forwardRef, useImperativeHandle, lazy, Suspense } from 'preact/compat';
+import { useTranslation } from '../i18n/useTranslation';
+import { HelpCircle, X, Compass, BookOpen } from 'lucide-preact';
 import FAQ from './FAQ';
 import { ModalLoadingFallback } from './LoadingSpinner';
 

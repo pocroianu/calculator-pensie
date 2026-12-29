@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { AlertTriangle, TrendingDown, Lightbulb, ChevronDown, ChevronUp, Calendar, Clock, CheckCircle } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import Preact, { useState } from 'preact/compat';
+import { AlertTriangle, TrendingDown, Lightbulb, ChevronDown, ChevronUp, Calendar, Clock, CheckCircle } from 'lucide-preact';
+import { useTranslation } from '../i18n/useTranslation';
 import { GapAnalysisResult, ContributionGap, GapFillStrategy } from '../types/pensionTypes';
 import { formatCurrency, formatPoints } from '../utils/formatters';
 import { format } from 'date-fns';
@@ -10,7 +10,7 @@ interface Props {
   hasGaps: boolean;
 }
 
-const ContributionGapAnalysis: React.FC<Props> = ({ gapAnalysis, hasGaps }) => {
+const ContributionGapAnalysis: Preact.FC<Props> = ({ gapAnalysis, hasGaps }) => {
   const { t } = useTranslation();
   const [isExpanded, setIsExpanded] = useState(true);
   const [showStrategies, setShowStrategies] = useState(false);
@@ -178,7 +178,7 @@ interface GapCardProps {
   formatGapDuration: (years: number, months: number) => string;
 }
 
-const GapCard: React.FC<GapCardProps> = ({ gap, index, t, formatGapDuration }) => {
+const GapCard: Preact.FC<GapCardProps> = ({ gap, index, t, formatGapDuration }) => {
   const startDate = new Date(gap.startDate);
   const endDate = new Date(gap.endDate);
 
@@ -219,7 +219,7 @@ interface StrategyCardProps {
   getFeasibilityLabel: (feasibility: GapFillStrategy['feasibility']) => string;
 }
 
-const StrategyCard: React.FC<StrategyCardProps> = ({
+const StrategyCard: Preact.FC<StrategyCardProps> = ({
   strategy,
   t,
   getFeasibilityColor,

@@ -1,4 +1,4 @@
-import { WorkingCondition } from '../utils/pensionCalculations';
+import { WorkingCondition } from './pensionTypes';
 
 export interface WorkingPeriod {
   condition: WorkingCondition;

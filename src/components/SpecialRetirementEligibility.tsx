@@ -1,6 +1,6 @@
-import React, { useState, useMemo } from 'react';
-import { Shield, ChevronDown, ChevronUp, AlertCircle, CheckCircle, Clock, Award } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import Preact, { useState, useMemo } from 'preact/compat';
+import { Shield, ChevronDown, ChevronUp, AlertCircle, CheckCircle, Clock, Award } from 'lucide-preact';
+import { useTranslation } from '../i18n/useTranslation';
 import { ContributionPeriod, SpecialRetirementAnalysis } from '../types/pensionTypes';
 import { calculateSpecialRetirementEligibility, RETIREMENT_AGE } from '../utils/pensionCalculations';
 import { formatYears } from '../utils/formatters';
@@ -11,7 +11,7 @@ interface Props {
   totalContributiveYears: number;
 }
 
-const SpecialRetirementEligibility: React.FC<Props> = ({
+const SpecialRetirementEligibility: Preact.FC<Props> = ({
   contributionPeriods,
   birthDate,
   totalContributiveYears

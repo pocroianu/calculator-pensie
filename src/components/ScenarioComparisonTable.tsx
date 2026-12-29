@@ -4,9 +4,9 @@
  * Displays a side-by-side comparison of multiple scenarios in a table format.
  */
 
-import React from 'react';
-import { useTranslation } from 'react-i18next';
-import { TrendingUp, TrendingDown, Minus, Target } from 'lucide-react';
+import Preact from 'preact/compat';
+import { useTranslation } from '../i18n/useTranslation';
+import { TrendingUp, TrendingDown, Minus, Target } from 'lucide-preact';
 import { WhatIfScenario, ScenarioComparisonResult } from '../types/pensionTypes';
 import { formatCurrency, formatPoints, formatPercentage } from '../utils/formatters';
 
@@ -19,7 +19,7 @@ interface ScenarioComparisonTableProps {
   comparisons: ScenarioComparisonResult[];
 }
 
-const ScenarioComparisonTable: React.FC<ScenarioComparisonTableProps> = ({
+const ScenarioComparisonTable: Preact.FC<ScenarioComparisonTableProps> = ({
   baseline,
   scenarios,
   comparisons,

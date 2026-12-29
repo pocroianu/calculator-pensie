@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState, useCallback, useRef } from 'react';
+import Preact, { createContext, useContext, useEffect, useState, useCallback, useRef } from 'preact/compat';
 import {
   getAnalyticsConfig,
   getAnalyticsPreferences,
@@ -101,7 +101,7 @@ function removeAnalyticsScript(): void {
   }
 }
 
-export const AnalyticsProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const AnalyticsProvider: Preact.FC<{ children: Preact.ReactNode }> = ({ children }) => {
   const [config] = useState<AnalyticsConfig>(() => getAnalyticsConfig());
   const [preferences, setPreferences] = useState<AnalyticsPreferences>(() => getAnalyticsPreferences());
   const [isEnabled, setIsEnabled] = useState<boolean>(() => isAnalyticsEnabled());

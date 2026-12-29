@@ -1,5 +1,5 @@
-import React from 'react';
-import { Loader2 } from 'lucide-react';
+import Preact from 'preact/compat';
+import { Loader2 } from 'lucide-preact';
 
 interface LoadingSpinnerProps {
   size?: 'sm' | 'md' | 'lg';
@@ -13,7 +13,7 @@ const sizeClasses = {
   lg: 'w-8 h-8',
 };
 
-const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
+const LoadingSpinner: Preact.FC<LoadingSpinnerProps> = ({
   size = 'md',
   message,
   className = '',
@@ -36,7 +36,7 @@ const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
 };
 
 // Modal-specific loading fallback
-export const ModalLoadingFallback: React.FC<{ message?: string }> = ({
+export const ModalLoadingFallback: Preact.FC<{ message?: string }> = ({
   message = 'Loading...',
 }) => {
   return (
@@ -49,7 +49,7 @@ export const ModalLoadingFallback: React.FC<{ message?: string }> = ({
 };
 
 // Panel-specific loading fallback
-export const PanelLoadingFallback: React.FC<{ message?: string }> = ({
+export const PanelLoadingFallback: Preact.FC<{ message?: string }> = ({
   message = 'Loading...',
 }) => {
   return (
@@ -60,7 +60,7 @@ export const PanelLoadingFallback: React.FC<{ message?: string }> = ({
 };
 
 // Chart-specific loading fallback
-export const ChartLoadingFallback: React.FC = () => {
+export const ChartLoadingFallback: Preact.FC = () => {
   return (
     <div className="bg-white dark:bg-dark-bg-secondary rounded-xl border border-gray-200 dark:border-dark-border shadow-sm overflow-hidden">
       <div className="p-4 border-b border-gray-200 dark:border-dark-border bg-gray-50 dark:bg-dark-bg">

@@ -1,3 +1,4 @@
+import type Preact from 'preact/compat';
 /**
  * Accessibility Utilities
  *
@@ -279,7 +280,7 @@ export const SR_ONLY_CLASS = 'sr-only';
  * CSS styles for visually hidden content
  * Use this when you can't use the sr-only class
  */
-export const srOnlyStyles: React.CSSProperties = {
+export const srOnlyStyles: Preact.CSSProperties = {
   position: 'absolute',
   width: '1px',
   height: '1px',

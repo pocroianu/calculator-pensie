@@ -1,4 +1,4 @@
-import React from 'react';
+import Preact from 'preact/compat';
 import { getShortcutById, getShortcutDisplayString } from '../config/keyboardShortcuts';
 
 interface ShortcutHintProps {
@@ -11,7 +11,7 @@ interface ShortcutHintProps {
  * A small badge component that displays a keyboard shortcut hint
  * Can be used inline with buttons or in tooltips
  */
-const ShortcutHint: React.FC<ShortcutHintProps> = ({
+const ShortcutHint: Preact.FC<ShortcutHintProps> = ({
   shortcutId,
   className = '',
   inline = false

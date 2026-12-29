@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'preact/compat';
 
 /**
  * Custom hook that returns a debounced version of the provided value.

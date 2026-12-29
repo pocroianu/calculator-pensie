@@ -5,8 +5,8 @@
  * view details, restore, or delete.
  */
 
-import React from 'react';
-import { useTranslation } from 'react-i18next';
+import Preact from 'preact/compat';
+import { useTranslation } from '../i18n/useTranslation';
 import {
   Clock,
   Trash2,
@@ -15,7 +15,7 @@ import {
   TrendingUp,
   TrendingDown,
   Minus,
-} from 'lucide-react';
+} from 'lucide-preact';
 import { CalculationSnapshot } from '../types/calculationHistory';
 import { getRelativeTime } from '../utils/calculationHistory';
 
@@ -33,7 +33,7 @@ interface HistoryItemCardProps {
   isExpanded?: boolean;
 }
 
-const HistoryItemCard: React.FC<HistoryItemCardProps> = ({
+const HistoryItemCard: Preact.FC<HistoryItemCardProps> = ({
   snapshot,
   previousSnapshot,
   onRestore,

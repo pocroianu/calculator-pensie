@@ -1,6 +1,6 @@
-import React, { useState, useCallback } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Share2, Check } from 'lucide-react';
+import Preact, { useState, useCallback } from 'preact/compat';
+import { useTranslation } from '../i18n/useTranslation';
+import { Share2, Check } from 'lucide-preact';
 import { useToast } from '../contexts/ToastContext';
 import { useAnalytics } from '../hooks/useAnalytics';
 import { PensionDetails } from '../types/pensionTypes';
@@ -22,7 +22,7 @@ interface ShareButtonProps {
   className?: string;
 }
 
-const ShareButton: React.FC<ShareButtonProps> = ({
+const ShareButton: Preact.FC<ShareButtonProps> = ({
   monthlyPension,
   yearlyPension,
   pensionDetails,

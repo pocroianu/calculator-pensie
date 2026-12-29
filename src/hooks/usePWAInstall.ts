@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'preact/compat';
 
 interface BeforeInstallPromptEvent extends Event {
   readonly platforms: string[];

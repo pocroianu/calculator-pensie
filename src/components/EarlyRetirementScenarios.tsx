@@ -1,6 +1,6 @@
-import React, { useState, useMemo } from 'react';
-import { Calendar, TrendingDown, AlertCircle, ChevronDown, ChevronUp, Clock } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import Preact, { useState, useMemo } from 'preact/compat';
+import { Calendar, TrendingDown, AlertCircle, ChevronDown, ChevronUp, Clock } from 'lucide-preact';
+import { useTranslation } from '../i18n/useTranslation';
 import { EarlyRetirementAnalysis } from '../types/pensionTypes';
 import { calculateEarlyRetirementScenarios } from '../utils/pensionCalculations';
 import { formatCurrency, formatPercentage } from '../utils/formatters';
@@ -11,7 +11,7 @@ interface Props {
   totalContributiveYears: number;
 }
 
-const EarlyRetirementScenarios: React.FC<Props> = ({
+const EarlyRetirementScenarios: Preact.FC<Props> = ({
   monthlyPension,
   currentAge,
   totalContributiveYears

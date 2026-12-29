@@ -5,7 +5,7 @@
  * allowing users to quickly add common period types.
  */
 
-import React, { useState, useMemo } from 'react';
+import Preact, { useState, useMemo } from 'preact/compat';
 import {
   FileText,
   Briefcase,
@@ -20,8 +20,8 @@ import {
   Stethoscope,
   AlertTriangle,
   Zap,
-} from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+} from 'lucide-preact';
+import { useTranslation } from '../i18n/useTranslation';
 import { PeriodTemplate, TemplateCategory } from '../types/periodTemplates';
 import { usePeriodTemplates } from '../hooks/usePeriodTemplates';
 import { ContributionPeriod } from '../types/pensionTypes';
@@ -33,7 +33,7 @@ interface PeriodTemplatesPanelProps {
   onOpenSaveModal: () => void;
 }
 
-const PeriodTemplatesPanel: React.FC<PeriodTemplatesPanelProps> = ({
+const PeriodTemplatesPanel: Preact.FC<PeriodTemplatesPanelProps> = ({
   onApplyTemplate,
   onOpenSaveModal,
 }) => {
@@ -136,7 +136,7 @@ const PeriodTemplatesPanel: React.FC<PeriodTemplatesPanelProps> = ({
   };
 
   // Handle deleting a custom template
-  const handleDeleteTemplate = (e: React.MouseEvent, templateId: string) => {
+  const handleDeleteTemplate = (e: Preact.MouseEvent<HTMLElement>, templateId: string) => {
     e.stopPropagation();
     lightTap();
     deleteTemplate(templateId);

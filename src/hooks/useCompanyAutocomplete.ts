@@ -12,7 +12,7 @@
  * - Configurable result limit
  */
 
-import { useMemo, useCallback } from 'react';
+import { useMemo, useCallback } from 'preact/compat';
 import { useDebounce } from './useDebounce';
 import { searchEmployers } from '../data/romanianEmployers';
 import { ContributionPeriod } from '../types/pensionTypes';

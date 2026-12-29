@@ -1,6 +1,6 @@
-import React, { useCallback, forwardRef, useImperativeHandle, useRef, useState, lazy, Suspense } from 'react';
-import { useTranslation } from 'react-i18next';
-import { FileJson, History } from 'lucide-react';
+import { useCallback, forwardRef, useImperativeHandle, useRef, useState, lazy, Suspense } from 'preact/compat';
+import { useTranslation } from '../i18n/useTranslation';
+import { FileJson, History } from 'lucide-preact';
 import PensionStats from './PensionStats';
 import InputForm, { InputFormRef } from './InputForm';
 import ErrorBoundary from './ErrorBoundary';
@@ -194,7 +194,7 @@ const PensionCalculator = forwardRef<PensionCalculatorRef, PensionCalculatorProp
             monthlyPension={monthlyPension}
             yearlyPension={yearlyPension}
             pensionDetails={pensionDetails}
-            vprValue={vprInfo?.currentValue}
+            vprValue={vprInfo?.value}
             onRestore={handleHistoryRestore}
           />
         </Suspense>

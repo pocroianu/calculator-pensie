@@ -145,12 +145,13 @@ export async function sendMessageToSW(
     return null;
   }
 
+  const controller = navigator.serviceWorker.controller;
   return new Promise((resolve) => {
     const messageChannel = new MessageChannel();
     messageChannel.port1.onmessage = (event) => {
       resolve(event.data);
     };
-    navigator.serviceWorker.controller.postMessage(message, [messageChannel.port2]);
+    controller.postMessage(message, [messageChannel.port2]);
   });
 }
 

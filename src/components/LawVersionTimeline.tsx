@@ -1,6 +1,6 @@
-import React from 'react';
-import { Scale, Check, ChevronRight } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import Preact from 'preact/compat';
+import { Scale, Check, ChevronRight } from 'lucide-preact';
+import { useTranslation } from '../i18n/useTranslation';
 import { LawVersion, LawVersionId } from '../types/lawVersionTypes';
 
 interface LawVersionTimelineProps {
@@ -13,7 +13,7 @@ interface LawVersionTimelineProps {
  * Visual timeline showing the progression of Romanian pension law versions.
  * Each law is displayed as a node on the timeline with its effective dates and key info.
  */
-const LawVersionTimeline: React.FC<LawVersionTimelineProps> = ({
+const LawVersionTimeline: Preact.FC<LawVersionTimelineProps> = ({
   versions,
   selectedVersionId,
   onSelectVersion,

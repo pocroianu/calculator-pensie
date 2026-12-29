@@ -5,9 +5,9 @@
  * Shows details of the snapshot being restored and warns about data replacement.
  */
 
-import React, { useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
-import { X, RotateCcw, AlertTriangle, Calendar, Briefcase } from 'lucide-react';
+import Preact, { useEffect } from 'preact/compat';
+import { useTranslation } from '../i18n/useTranslation';
+import { X, RotateCcw, AlertTriangle, Calendar, Briefcase } from 'lucide-preact';
 import { CalculationSnapshot } from '../types/calculationHistory';
 import { formatSnapshotDate } from '../utils/calculationHistory';
 
@@ -18,7 +18,7 @@ interface RestoreConfirmDialogProps {
   onCancel: () => void;
 }
 
-const RestoreConfirmDialog: React.FC<RestoreConfirmDialogProps> = ({
+const RestoreConfirmDialog: Preact.FC<RestoreConfirmDialogProps> = ({
   isOpen,
   snapshot,
   onConfirm,

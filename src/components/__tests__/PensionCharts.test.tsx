@@ -1,8 +1,8 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/preact';
 import PensionCharts from '../PensionCharts';
 import { ContributionPeriod, WorkingCondition, NonContributivePeriodType } from '../../types/pensionTypes';
 
-jest.mock('react-i18next', () => ({
+jest.mock('../../i18n/useTranslation', () => ({
   useTranslation: () => ({
     t: (key: string) => ({
       'pension.contributionAnalysis.title': 'Contribution Analysis',
@@ -21,7 +21,7 @@ jest.mock('chart.js', () => ({
 }));
 
 // Mock react-chartjs-2 Pie and Line components
-jest.mock('react-chartjs-2', () => ({
+jest.mock('../ChartCanvas', () => ({
   Pie: jest.fn(({ data, options }) => (
     <div data-testid="mock-pie-chart" data-chart-data={JSON.stringify(data)} data-chart-options={JSON.stringify(options)}>
       <div data-testid="chart-labels">{data.labels?.join(',')}</div>

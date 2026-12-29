@@ -1,7 +1,7 @@
-import React, { useState, useCallback, useRef, useEffect, lazy, Suspense } from 'react';
+import Preact, { useState, useCallback, useRef, useEffect, lazy, Suspense } from 'preact/compat';
 import PensionCalculator from './components/PensionCalculator';
-import { Landmark, HelpCircle, Keyboard, Settings } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import { Landmark, HelpCircle, Keyboard, Settings } from 'lucide-preact';
+import { useTranslation } from './i18n/useTranslation';
 import LanguageSwitcher from './components/LanguageSwitcher';
 import LegalDisclaimer from './components/LegalDisclaimer';
 import HelpPanel from './components/HelpPanel';
@@ -9,7 +9,7 @@ import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
 import { ModalLoadingFallback } from './components/LoadingSpinner';
 import { ToastProvider } from './contexts/ToastContext';
 import { ToastContainer } from './components/Toast';
-import { AppShell, Header, Footer, Button, ThemeProvider, ThemeToggle, SegmentedControl, useTheme } from '@pocroianu/ui';
+import { AppShell, Header, Footer, Button, ThemeProvider, ThemeToggle, SegmentedControl, useTheme } from '@pocroianu/blood-ui/preact';
 import { AnalyticsProvider } from './contexts/AnalyticsContext';
 import { getNextLanguage } from './i18n/config';
 import PWAInstallPrompt from './components/PWAInstallPrompt';
@@ -24,7 +24,7 @@ const KeyboardShortcutsHelp = lazy(() => import('./components/KeyboardShortcutsH
 
 function ThemeSync() {
   const { theme } = useTheme();
-  React.useLayoutEffect(() => {
+  Preact.useLayoutEffect(() => {
     const media = window.matchMedia('(prefers-color-scheme: dark)');
     const sync = () => {
       const root = document.documentElement;

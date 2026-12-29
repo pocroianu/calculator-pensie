@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/preact-vite';
 import ShortcutHint from './ShortcutHint';
-import React from 'react';
+import Preact from 'preact/compat';
 
 const meta = {
   title: 'Components/ShortcutHint',
@@ -51,10 +51,10 @@ export const WithButton: Story = {
     inline: false,
   },
   render: (args) =>
-    React.createElement(
+    Preact.createElement(
       'div',
       { className: 'flex items-center gap-2' },
-      React.createElement(
+      Preact.createElement(
         'button',
         {
           className:
@@ -62,7 +62,7 @@ export const WithButton: Story = {
         },
         'Toggle Language'
       ),
-      React.createElement(ShortcutHint, args)
+      Preact.createElement(ShortcutHint, args)
     ),
   parameters: {
     docs: {

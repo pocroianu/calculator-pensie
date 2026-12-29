@@ -1,11 +1,11 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Languages, ChevronDown } from 'lucide-react';
+import Preact, { useState, useRef, useEffect } from 'preact/compat';
+import { useTranslation } from '../i18n/useTranslation';
+import { Languages, ChevronDown } from 'lucide-preact';
 import ShortcutHint from './ShortcutHint';
 import { useAnalytics } from '../hooks/useAnalytics';
 import { SUPPORTED_LANGUAGES, type SupportedLanguage } from '../i18n/config';
 
-const LanguageSwitcher: React.FC = () => {
+const LanguageSwitcher: Preact.FC = () => {
   const { i18n, t } = useTranslation();
   const { trackLanguageChange } = useAnalytics();
   const [isOpen, setIsOpen] = useState(false);

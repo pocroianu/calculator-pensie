@@ -1,6 +1,6 @@
-import React, { useCallback } from 'react';
-import { Printer } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import Preact, { useCallback } from 'preact/compat';
+import { Printer } from 'lucide-preact';
+import { useTranslation } from '../i18n/useTranslation';
 
 interface PrintButtonProps {
   className?: string;
@@ -11,7 +11,7 @@ interface PrintButtonProps {
  * The print stylesheet in index.css handles formatting for A4 paper.
  * This button is hidden when printing via the .print-button CSS class.
  */
-const PrintButton: React.FC<PrintButtonProps> = ({ className = '' }) => {
+const PrintButton: Preact.FC<PrintButtonProps> = ({ className = '' }) => {
   const { t } = useTranslation();
 
   const handlePrint = useCallback(() => {

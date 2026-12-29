@@ -1,6 +1,6 @@
-import React, { useState, useRef, useCallback, forwardRef, useImperativeHandle } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Download, Upload, X, FileJson, AlertTriangle, FileText, FileSpreadsheet } from 'lucide-react';
+import Preact, { useState, useRef, useCallback, forwardRef, useImperativeHandle } from 'preact/compat';
+import { useTranslation } from '../i18n/useTranslation';
+import { Download, Upload, X, FileJson, AlertTriangle, FileText, FileSpreadsheet } from 'lucide-preact';
 import { PensionInputs, ContributionPeriod } from '../types/pensionTypes';
 import { exportToJson, importFromJsonFile, ImportResult } from '../utils/importExport';
 import { exportToPdf, PdfExportData } from '../utils/pdfExport';
@@ -126,8 +126,8 @@ const ImportExportPanel = forwardRef<ImportExportPanelRef, ImportExportPanelProp
   }, [showToast, trackImportError]);
 
   // Handle file input change
-  const handleFileInputChange = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
+  const handleFileInputChange = useCallback((event: Preact.ChangeEvent<HTMLInputElement>) => {
+    const file = event.currentTarget.files?.[0];
     if (file) {
       handleFileSelect(file);
     }
@@ -138,21 +138,21 @@ const ImportExportPanel = forwardRef<ImportExportPanelRef, ImportExportPanelProp
   }, [handleFileSelect]);
 
   // Handle drag and drop
-  const handleDragOver = useCallback((event: React.DragEvent) => {
+  const handleDragOver = useCallback((event: Preact.DragEvent<HTMLElement>) => {
     event.preventDefault();
     setIsDragging(true);
   }, []);
 
-  const handleDragLeave = useCallback((event: React.DragEvent) => {
+  const handleDragLeave = useCallback((event: Preact.DragEvent<HTMLElement>) => {
     event.preventDefault();
     setIsDragging(false);
   }, []);
 
-  const handleDrop = useCallback((event: React.DragEvent) => {
+  const handleDrop = useCallback((event: Preact.DragEvent<HTMLElement>) => {
     event.preventDefault();
     setIsDragging(false);
 
-    const file = event.dataTransfer.files?.[0];
+    const file = event.dataTransfer?.files?.[0];
     if (file) {
       handleFileSelect(file);
     }

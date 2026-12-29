@@ -1,10 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { AlertCircle, CheckCircle, Clock, TrendingUp, Briefcase, Activity, Compass } from 'lucide-react';
+import Preact, { useEffect, useRef, useState } from 'preact/compat';
+import { AlertCircle, CheckCircle, Clock, TrendingUp, Briefcase, Activity, Compass } from 'lucide-preact';
 import { PensionDetails, ContributionPeriod, PensionInputs } from '../types/pensionTypes';
 import { RETIREMENT_AGE, MINIMUM_CONTRIBUTION_YEARS, COMPLETE_CONTRIBUTION_YEARS, getWorkingConditionMultiplier, getWorkingConditionBonusPercentage } from '../utils/pensionCalculations';
 import { calculateHistoricalContributionPoints } from '../data/historicalSalaries';
 import { format } from 'date-fns';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../i18n/useTranslation';
 import { formatCurrency, formatPoints, formatYears, formatPercentage } from '../utils/formatters';
 import { useGapAnalysis } from '../hooks/useGapAnalysis';
 import ContributionGapAnalysis from './ContributionGapAnalysis';
@@ -23,7 +23,7 @@ import PrintSummary from './PrintSummary';
 import {
   AnimatedNumber, Badge, BreakdownBar, BreakdownList, BreakdownRow, Card, CardContent,
   CardHeader, CardTitle, MetricStrip, StatCard, Tabs, TabsContent, TabsList, TabsTrigger,
-} from '@pocroianu/ui';
+} from '@pocroianu/blood-ui/preact';
 import { debouncedAnnounce, getProgressDescription } from '../utils/accessibility';
 
 interface Props {
@@ -49,7 +49,7 @@ const getInitialTab = (): ResultsTab => {
   return 'overview';
 };
 
-const PensionStats: React.FC<Props> = ({
+const PensionStats: Preact.FC<Props> = ({
   pensionDetails,
   standardAge = RETIREMENT_AGE,
   inputs

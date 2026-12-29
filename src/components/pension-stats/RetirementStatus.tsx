@@ -1,12 +1,12 @@
-import React from 'react';
-import { Clock } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import Preact from 'preact/compat';
+import { Clock } from 'lucide-preact';
+import { useTranslation } from '../../i18n/useTranslation';
 
 interface Props {
   yearsUntilRetirement: number;
 }
 
-const RetirementStatus: React.FC<Props> = ({ yearsUntilRetirement }) => {
+const RetirementStatus: Preact.FC<Props> = ({ yearsUntilRetirement }) => {
   const { t } = useTranslation();
 
   return (

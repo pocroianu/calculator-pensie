@@ -1,4 +1,4 @@
-import { useEffect, useCallback, useRef } from 'react';
+import { useEffect, useCallback, useRef } from 'preact/compat';
 import {
   KEYBOARD_SHORTCUTS,
   matchesShortcut

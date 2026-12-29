@@ -1,6 +1,6 @@
-import React from 'react';
-import { Clock } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import Preact from 'preact/compat';
+import { Clock } from 'lucide-preact';
+import { useTranslation } from '../../i18n/useTranslation';
 import { COMPLETE_CONTRIBUTION_YEARS } from '../../utils/pensionCalculations';
 
 interface Props {
@@ -9,7 +9,7 @@ interface Props {
   totalContributiveYears: number;
 }
 
-const Timeline: React.FC<Props> = ({ currentAge, retirementAge, totalContributiveYears }) => {
+const Timeline: Preact.FC<Props> = ({ currentAge, retirementAge, totalContributiveYears }) => {
   const { t } = useTranslation();
 
   return (

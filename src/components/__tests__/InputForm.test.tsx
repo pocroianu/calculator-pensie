@@ -1,9 +1,9 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/preact';
 import InputForm from '../InputForm';
 import { PensionInputs, WorkingCondition } from '../../types/pensionTypes';
 import { ToastProvider } from '../../contexts/ToastContext';
 
-jest.mock('react-i18next', () => ({
+jest.mock('../../i18n/useTranslation', () => ({
   useTranslation: () => ({
     t: (key: string) => key,
   }),

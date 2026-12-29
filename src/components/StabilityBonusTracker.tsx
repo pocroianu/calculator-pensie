@@ -1,6 +1,6 @@
-import React, { useMemo } from 'react';
-import { Award, TrendingUp, Target, CheckCircle, ChevronRight } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import Preact, { useMemo } from 'preact/compat';
+import { Award, TrendingUp, Target, CheckCircle, ChevronRight } from 'lucide-preact';
+import { useTranslation } from '../i18n/useTranslation';
 import { ContributionPeriod } from '../types/pensionTypes';
 import {
   TIER1_START,
@@ -36,7 +36,7 @@ interface TierInfo {
   isLocked: boolean;
 }
 
-const StabilityBonusTracker: React.FC<Props> = ({
+const StabilityBonusTracker: Preact.FC<Props> = ({
   contributionPeriods,
   birthDate,
   totalContributiveYears,

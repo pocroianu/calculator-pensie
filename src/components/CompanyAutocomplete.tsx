@@ -14,9 +14,9 @@
  * - Touch-friendly
  */
 
-import React, { useState, useRef, useCallback, useEffect, useMemo } from 'react';
-import { Building2, Clock, Search } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import Preact, { useState, useRef, useCallback, useEffect, useMemo } from 'preact/compat';
+import { Building2, Clock, Search } from 'lucide-preact';
+import { useTranslation } from '../i18n/useTranslation';
 import { useCompanyAutocomplete, CompanySuggestion } from '../hooks/useCompanyAutocomplete';
 import { ContributionPeriod } from '../types/pensionTypes';
 
@@ -85,7 +85,7 @@ function SourceBadge({ source }: { source: 'history' | 'popular' }) {
   );
 }
 
-const CompanyAutocomplete: React.FC<CompanyAutocompleteProps> = ({
+const CompanyAutocomplete: Preact.FC<CompanyAutocompleteProps> = ({
   value,
   onChange,
   currentPeriods = [],
@@ -153,8 +153,8 @@ const CompanyAutocomplete: React.FC<CompanyAutocompleteProps> = ({
   );
 
   const handleInputChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      onChange(e.target.value);
+    (e: Preact.ChangeEvent<HTMLInputElement>) => {
+      onChange(e.currentTarget.value);
       setIsOpen(true);
     },
     [onChange]
@@ -167,7 +167,7 @@ const CompanyAutocomplete: React.FC<CompanyAutocompleteProps> = ({
   }, [value]);
 
   const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent<HTMLInputElement>) => {
+    (e: Preact.KeyboardEvent<HTMLInputElement>) => {
       if (!shouldShowDropdown) {
         // If dropdown is closed but we have suggestions, open on ArrowDown
         if (e.key === 'ArrowDown' && hasSuggestions && value.trim().length > 0) {

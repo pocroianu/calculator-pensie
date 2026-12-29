@@ -1,14 +1,14 @@
-import { useMemo, useState, useCallback, forwardRef, useImperativeHandle, useRef } from 'react';
-import { CalendarDays, Plus, Clock, AlertCircle, AlertTriangle, ChevronUp, ChevronDown, Smartphone, FileText, Briefcase, CheckCircle2, ArrowRight } from 'lucide-react';
+import { useMemo, useState, useCallback, forwardRef, useImperativeHandle, useRef } from 'preact/compat';
+import { CalendarDays, Plus, Clock, AlertCircle, AlertTriangle, ChevronUp, ChevronDown, Smartphone, FileText, Briefcase, CheckCircle2, ArrowRight } from 'lucide-preact';
 import { PensionInputs, ContributionPeriod as ContributionPeriodType } from '../types/pensionTypes';
 import ContributionPeriod from './ContributionPeriod';
 import PeriodTemplatesPanel from './PeriodTemplatesPanel';
 import SaveTemplateModal from './SaveTemplateModal';
-import { Button, Card, CardHeader, CardTitle, CardContent, Tooltip } from '@pocroianu/ui';
+import { Button, Card, CardHeader, CardTitle, CardContent, Tooltip } from '@pocroianu/blood-ui/preact';
 import ShortcutHint from './ShortcutHint';
 import TouchDatePicker from './TouchDatePicker';
 import { RETIREMENT_AGE } from '../utils/pensionCalculations';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../i18n/useTranslation';
 import {
   validatePensionForm,
   isValidRetirementYear,
@@ -277,7 +277,7 @@ const InputForm = forwardRef<InputFormRef, InputFormProps>(({
                 pattern="[0-9]*"
                 data-testid="retirement-year-input"
                 value={inputs.retirementYear}
-                onChange={(e) => onChange('retirementYear', Number(e.target.value))}
+                onChange={(e) => onChange('retirementYear', Number(e.currentTarget.value))}
                 min={new Date().getFullYear()}
                 aria-describedby={retirementYearError ? 'retirement-year-error' : 'retirement-year-hint'}
                 aria-invalid={!!retirementYearError}
@@ -305,7 +305,7 @@ const InputForm = forwardRef<InputFormRef, InputFormProps>(({
                   max={lastYear}
                   value={Math.min(lastYear, Math.max(firstYear, inputs.retirementYear || firstYear))}
                   aria-label={t('pension.personalInfo.plannedRetirementYear')}
-                  onChange={event => onChange('retirementYear', Number(event.target.value))}
+                  onChange={event => onChange('retirementYear', Number(event.currentTarget.value))}
                 />
                 <div className="flex justify-between" aria-hidden="true">
                   <span>{firstYear}</span><span>{lastYear}</span>

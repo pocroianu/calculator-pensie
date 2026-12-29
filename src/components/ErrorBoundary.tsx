@@ -1,6 +1,6 @@
-import React, { Component, ErrorInfo, ReactNode } from 'react';
-import { AlertTriangle, RefreshCw, Home } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import Preact, { Component, ErrorInfo, ReactNode } from 'preact/compat';
+import { AlertTriangle, RefreshCw, Home } from 'lucide-preact';
+import { useTranslation } from '../i18n/useTranslation';
 
 interface Props {
   children: ReactNode;
@@ -55,7 +55,7 @@ interface ErrorFallbackProps {
   description?: string;
 }
 
-const ErrorFallbackUI: React.FC<ErrorFallbackProps> = ({
+const ErrorFallbackUI: Preact.FC<ErrorFallbackProps> = ({
   error,
   onReset,
   onReload,

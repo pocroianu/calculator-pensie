@@ -1,4 +1,4 @@
-import { Button, EmptyState } from '@pocroianu/ui';
+import { Button, EmptyState } from '@pocroianu/blood-ui/preact';
 /**
  * Calculation History Panel Component
  *
@@ -6,15 +6,15 @@ import { Button, EmptyState } from '@pocroianu/ui';
  * Allows users to save current calculations and browse past versions.
  */
 
-import React, { useState, useCallback, useMemo } from 'react';
-import { useTranslation } from 'react-i18next';
+import Preact, { useState, useCallback, useMemo } from 'preact/compat';
+import { useTranslation } from '../i18n/useTranslation';
 import {
   History,
   Save,
   Trash2,
   X,
   AlertCircle,
-} from 'lucide-react';
+} from 'lucide-preact';
 import { useCalculationHistory } from '../hooks/useCalculationHistory';
 import { useToast } from '../contexts/ToastContext';
 import { CalculationSnapshot, CreateSnapshotInput } from '../types/calculationHistory';
@@ -41,7 +41,7 @@ interface CalculationHistoryPanelProps {
   onRestore: (inputs: PensionInputs) => void;
 }
 
-const CalculationHistoryPanel: React.FC<CalculationHistoryPanelProps> = ({
+const CalculationHistoryPanel: Preact.FC<CalculationHistoryPanelProps> = ({
   isOpen,
   onClose,
   currentInputs,
@@ -135,7 +135,7 @@ const CalculationHistoryPanel: React.FC<CalculationHistoryPanelProps> = ({
   }, [clearHistory, showToast]);
 
   // Close on escape key
-  React.useEffect(() => {
+  Preact.useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) {
         onClose();
@@ -201,7 +201,7 @@ const CalculationHistoryPanel: React.FC<CalculationHistoryPanelProps> = ({
                     <input
                       type="text"
                       value={snapshotName}
-                      onChange={(e) => setSnapshotName(e.target.value)}
+                      onChange={(e) => setSnapshotName(e.currentTarget.value)}
                       placeholder={t('history.namePlaceholder')}
                       className="w-full px-3 py-2 border border-gray-300 dark:border-dark-border rounded-lg bg-white dark:bg-dark-bg-tertiary text-gray-900 dark:text-dark-text focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                       data-testid="snapshot-name-input"
@@ -215,7 +215,7 @@ const CalculationHistoryPanel: React.FC<CalculationHistoryPanelProps> = ({
                     </label>
                     <textarea
                       value={snapshotNotes}
-                      onChange={(e) => setSnapshotNotes(e.target.value)}
+                      onChange={(e) => setSnapshotNotes(e.currentTarget.value)}
                       placeholder={t('history.notesPlaceholder')}
                       rows={2}
                       className="w-full px-3 py-2 border border-gray-300 dark:border-dark-border rounded-lg bg-white dark:bg-dark-bg-tertiary text-gray-900 dark:text-dark-text focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none"

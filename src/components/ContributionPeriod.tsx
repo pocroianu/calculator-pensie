@@ -1,7 +1,7 @@
-import React, { useMemo, useCallback, useState } from 'react';
-import { X, AlertCircle, ChevronDown, ChevronUp, Trash2, Briefcase, GraduationCap, Shield, Heart, Stethoscope, Calendar, Clock, TrendingUp, Zap } from 'lucide-react';
+import Preact, { useMemo, useCallback, useState } from 'preact/compat';
+import { X, AlertCircle, ChevronDown, ChevronUp, Trash2, Briefcase, GraduationCap, Shield, Heart, Stethoscope, Calendar, Clock, TrendingUp, Zap } from 'lucide-preact';
 import { ContributionPeriod as ContributionPeriodType } from '../types/pensionTypes';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../i18n/useTranslation';
 import { ValidationError } from '../utils/validation';
 import Tooltip from './Tooltip';
 import TouchDatePicker from './TouchDatePicker';
@@ -71,7 +71,7 @@ const DURATION_PRESETS = [
   { label: '10y', months: 120 },
 ];
 
-const ContributionPeriod: React.FC<Props> = ({
+const ContributionPeriod: Preact.FC<Props> = ({
   period, index, onUpdate, onRemove, errors = [], isCollapsed = false, onToggleCollapse, allPeriods = [],
 }) => {
   const { t } = useTranslation();
@@ -278,7 +278,7 @@ const ContributionPeriod: React.FC<Props> = ({
                 <Briefcase className="w-3.5 h-3.5 flex-shrink-0" /><span>{t('pension.contributionPeriods.typeEmployment')}</span>
               </button>
               {(['military', 'university', 'childCare', 'medical'] as const).map((type) => {
-                const icons: Record<string, React.ElementType> = { military: Shield, university: GraduationCap, childCare: Heart, medical: Stethoscope };
+                const icons: Record<string, Preact.ElementType> = { military: Shield, university: GraduationCap, childCare: Heart, medical: Stethoscope };
                 const Icon = icons[type];
                 const isSelected = period.nonContributiveType === type;
                 return (
@@ -377,7 +377,7 @@ const ContributionPeriod: React.FC<Props> = ({
                 </label>
                 <div className="relative">
                   <input type="number" value={period.monthlyGrossSalary || ''}
-                    onChange={(e) => handleChange('monthlyGrossSalary', Number(e.target.value))}
+                    onChange={(e) => handleChange('monthlyGrossSalary', Number(e.currentTarget.value))}
                     min={0} required inputMode="numeric" pattern="[0-9]*" placeholder="0"
                     data-testid={`salary-input-${index}`}
                     className={`w-full pl-4 pr-14 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 touch-input dark:bg-dark-bg dark:text-dark-text ${isSalaryInvalid || hasFieldError('salary') ? 'border-red-300 bg-red-50 dark:bg-red-900/20' : 'border-gray-300 dark:border-dark-border'}`} />

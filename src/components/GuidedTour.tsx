@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { useTranslation } from 'react-i18next';
-import { X, ChevronLeft, ChevronRight, Compass } from 'lucide-react';
+import Preact, { useState, useEffect, useCallback } from 'preact/compat';
+import { useTranslation } from '../i18n/useTranslation';
+import { X, ChevronLeft, ChevronRight, Compass } from 'lucide-preact';
 
 const TOUR_COMPLETED_KEY = 'guided_tour_completed';
 
@@ -61,7 +61,7 @@ interface GuidedTourProps {
   onComplete?: () => void;
 }
 
-const GuidedTour: React.FC<GuidedTourProps> = ({ isOpen, onClose, onComplete }) => {
+const GuidedTour: Preact.FC<GuidedTourProps> = ({ isOpen, onClose, onComplete }) => {
   const { t } = useTranslation();
   const [currentStep, setCurrentStep] = useState(0);
   const [targetRect, setTargetRect] = useState<DOMRect | null>(null);
@@ -130,7 +130,7 @@ const GuidedTour: React.FC<GuidedTourProps> = ({ isOpen, onClose, onComplete }) 
   const isLastStep = currentStep === tourSteps.length - 1;
 
   // Calculate tooltip position
-  const getTooltipStyle = (): React.CSSProperties => {
+  const getTooltipStyle = (): Preact.CSSProperties => {
     if (isCenter || !targetRect) {
       return {
         position: 'fixed',

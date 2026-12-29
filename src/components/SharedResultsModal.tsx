@@ -1,6 +1,6 @@
-import React, { useCallback } from 'react';
-import { useTranslation } from 'react-i18next';
-import { X, Share2, Calculator, Clock, Coins, TrendingUp, Calendar, AlertTriangle } from 'lucide-react';
+import Preact, { useCallback } from 'preact/compat';
+import { useTranslation } from '../i18n/useTranslation';
+import { X, Share2, Calculator, Clock, Coins, TrendingUp, Calendar, AlertTriangle } from 'lucide-preact';
 import { ShareableData, clearShareParamFromUrl, formatShareTimestamp } from '../utils/socialSharing';
 import { formatCurrency, formatNumber } from '../utils/formatters';
 
@@ -10,7 +10,7 @@ interface SharedResultsModalProps {
   sharedData: ShareableData;
 }
 
-const SharedResultsModal: React.FC<SharedResultsModalProps> = ({
+const SharedResultsModal: Preact.FC<SharedResultsModalProps> = ({
   isOpen,
   onClose,
   sharedData
@@ -22,7 +22,7 @@ const SharedResultsModal: React.FC<SharedResultsModalProps> = ({
     onClose();
   }, [onClose]);
 
-  const handleBackdropClick = useCallback((e: React.MouseEvent) => {
+  const handleBackdropClick = useCallback((e: Preact.MouseEvent<HTMLElement>) => {
     if (e.target === e.currentTarget) {
       handleClose();
     }

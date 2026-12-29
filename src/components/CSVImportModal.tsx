@@ -1,6 +1,6 @@
-import React, { useState, useCallback, useRef, useMemo } from 'react';
-import { useTranslation } from 'react-i18next';
-import { X, Upload, FileSpreadsheet, AlertTriangle, Check, ChevronDown, Info } from 'lucide-react';
+import Preact, { useState, useCallback, useRef, useMemo } from 'preact/compat';
+import { useTranslation } from '../i18n/useTranslation';
+import { X, Upload, FileSpreadsheet, AlertTriangle, Check, ChevronDown, Info } from 'lucide-preact';
 import { ContributionPeriod } from '../types/pensionTypes';
 import {
   CSVColumnMapping,
@@ -21,7 +21,7 @@ interface CSVImportModalProps {
 
 type ImportStep = 'upload' | 'mapping' | 'preview' | 'result';
 
-const CSVImportModal: React.FC<CSVImportModalProps> = ({ isOpen, onClose, onImport }) => {
+const CSVImportModal: Preact.FC<CSVImportModalProps> = ({ isOpen, onClose, onImport }) => {
   const { t } = useTranslation();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -98,27 +98,27 @@ const CSVImportModal: React.FC<CSVImportModalProps> = ({ isOpen, onClose, onImpo
   }, [t]);
 
   // Handle drag and drop
-  const handleDragOver = useCallback((e: React.DragEvent) => {
+  const handleDragOver = useCallback((e: Preact.DragEvent<HTMLElement>) => {
     e.preventDefault();
     setIsDragging(true);
   }, []);
 
-  const handleDragLeave = useCallback((e: React.DragEvent) => {
+  const handleDragLeave = useCallback((e: Preact.DragEvent<HTMLElement>) => {
     e.preventDefault();
     setIsDragging(false);
   }, []);
 
-  const handleDrop = useCallback((e: React.DragEvent) => {
+  const handleDrop = useCallback((e: Preact.DragEvent<HTMLElement>) => {
     e.preventDefault();
     setIsDragging(false);
-    const file = e.dataTransfer.files?.[0];
+    const file = e.dataTransfer?.files?.[0];
     if (file) {
       handleFileSelect(file);
     }
   }, [handleFileSelect]);
 
-  const handleFileInputChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+  const handleFileInputChange = useCallback((e: Preact.ChangeEvent<HTMLInputElement>) => {
+    const file = e.currentTarget.files?.[0];
     if (file) {
       handleFileSelect(file);
     }
@@ -181,7 +181,7 @@ const CSVImportModal: React.FC<CSVImportModalProps> = ({ isOpen, onClose, onImpo
         <div className="relative">
           <select
             value={value || ''}
-            onChange={(e) => handleMappingChange(field, e.target.value || null)}
+            onChange={(e) => handleMappingChange(field, e.currentTarget.value || null)}
             className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 appearance-none cursor-pointer focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
             data-testid={`csv-mapping-${field}`}
           >

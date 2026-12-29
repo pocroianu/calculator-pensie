@@ -1,6 +1,6 @@
-import React from 'react';
-import { WifiOff, Wifi } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import Preact from 'preact/compat';
+import { WifiOff, Wifi } from 'lucide-preact';
+import { useTranslation } from '../i18n/useTranslation';
 import { useOnlineStatus } from '../hooks/useOnlineStatus';
 
 /**
@@ -10,7 +10,7 @@ import { useOnlineStatus } from '../hooks/useOnlineStatus';
  * "back online" notification when connectivity is restored.
  * Follows existing accessibility and design patterns.
  */
-const OfflineIndicator: React.FC = () => {
+const OfflineIndicator: Preact.FC = () => {
   const { t } = useTranslation();
   const { isOnline, justChanged } = useOnlineStatus();
 

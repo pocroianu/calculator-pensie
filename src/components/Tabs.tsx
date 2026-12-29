@@ -1,10 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import Preact, { useEffect, useRef, useState } from 'preact/compat';
+import { useTranslation } from '../i18n/useTranslation';
 
 export interface Tab {
   id: string;
   label: string;
-  icon?: React.ReactNode;
+  icon?: Preact.ReactNode;
   count?: number; // Optional badge count
 }
 
@@ -12,10 +12,10 @@ interface TabsProps {
   tabs: Tab[];
   activeTab: string;
   onChange: (tabId: string) => void;
-  children: React.ReactNode;
+  children: Preact.ReactNode;
 }
 
-const Tabs: React.FC<TabsProps> = ({ tabs, activeTab, onChange, children }) => {
+const Tabs: Preact.FC<TabsProps> = ({ tabs, activeTab, onChange, children }) => {
   const { t } = useTranslation();
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const activeTabRef = useRef<string>(activeTab);
@@ -136,7 +136,7 @@ const Tabs: React.FC<TabsProps> = ({ tabs, activeTab, onChange, children }) => {
               return (
                 <button
                   key={tab.id}
-                  ref={(el) => (tabRefs.current[tab.id] = el)}
+                  ref={(el) => { tabRefs.current[tab.id] = el; }}
                   role="tab"
                   aria-selected={isActive}
                   aria-controls={`tabpanel-${tab.id}`}

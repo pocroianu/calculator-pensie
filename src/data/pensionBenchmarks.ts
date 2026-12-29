@@ -99,7 +99,7 @@ export const getPensionBenchmarks = (): PensionBenchmarks => ({
  * @returns The estimated percentile (0-100)
  */
 export const calculatePercentileRanking = (monthlyPension: number): number => {
-  const distribution = PENSION_DISTRIBUTION_2024;
+  const distribution: Record<number, number> = PENSION_DISTRIBUTION_2024;
   const percentiles = Object.keys(distribution)
     .map(Number)
     .sort((a, b) => a - b);

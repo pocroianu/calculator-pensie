@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/preact-vite';
 import Tabs from './Tabs.enhanced';
-import { BarChart3, TrendingUp, Calendar } from 'lucide-react';
+import { BarChart3, TrendingUp, Calendar } from 'lucide-preact';
 
 const meta: Meta<typeof Tabs> = {
   title: 'Components/Tabs',

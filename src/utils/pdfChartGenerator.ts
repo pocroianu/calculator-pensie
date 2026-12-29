@@ -697,9 +697,9 @@ export function generateAllChartImages(
   t: TranslateFunction
 ): PdfChartImages {
   return {
-    cumulativePointsChart: generateCumulativePointsChart(contributionPeriods, birthDate, t),
-    contributionTypePieChart: generateContributionTypePieChart(contributionPeriods, t),
-    periodTypePieChart: generatePeriodTypePieChart(contributionPeriods, t),
-    salaryHistoryChart: generateSalaryHistoryChart(contributionPeriods, t),
+    cumulativePointsChart: generateCumulativePointsChart(contributionPeriods, birthDate, t) ?? undefined,
+    contributionTypePieChart: generateContributionTypePieChart(contributionPeriods, t) ?? undefined,
+    periodTypePieChart: generatePeriodTypePieChart(contributionPeriods, t) ?? undefined,
+    salaryHistoryChart: generateSalaryHistoryChart(contributionPeriods, t) ?? undefined,
   };
 }

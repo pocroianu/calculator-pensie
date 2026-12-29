@@ -1,7 +1,7 @@
-import React from 'react';
-import { Sun, Moon, Monitor } from 'lucide-react';
+import Preact from 'preact/compat';
+import { Sun, Moon, Monitor } from 'lucide-preact';
 import { useTheme, Theme } from '../contexts/ThemeContext';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../i18n/useTranslation';
 import { useAnalytics } from '../hooks/useAnalytics';
 
 interface ThemeToggleProps {
@@ -15,15 +15,15 @@ interface ThemeToggleProps {
  * Theme toggle component that allows users to switch between light, dark, and system themes.
  * Supports both simple toggle (light/dark) and dropdown (light/dark/system) variants.
  */
-const ThemeToggle: React.FC<ThemeToggleProps> = ({ variant = 'toggle', className = '' }) => {
+const ThemeToggle: Preact.FC<ThemeToggleProps> = ({ variant = 'toggle', className = '' }) => {
   const { theme, resolvedTheme, setTheme, toggleTheme } = useTheme();
   const { t } = useTranslation();
   const { trackThemeChange } = useAnalytics();
-  const [isDropdownOpen, setIsDropdownOpen] = React.useState(false);
-  const dropdownRef = React.useRef<HTMLDivElement>(null);
+  const [isDropdownOpen, setIsDropdownOpen] = Preact.useState(false);
+  const dropdownRef = Preact.useRef<HTMLDivElement>(null);
 
   // Close dropdown when clicking outside
-  React.useEffect(() => {
+  Preact.useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setIsDropdownOpen(false);
@@ -37,7 +37,7 @@ const ThemeToggle: React.FC<ThemeToggleProps> = ({ variant = 'toggle', className
   }, [isDropdownOpen]);
 
   // Close dropdown on escape
-  React.useEffect(() => {
+  Preact.useEffect(() => {
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setIsDropdownOpen(false);
@@ -61,7 +61,7 @@ const ThemeToggle: React.FC<ThemeToggleProps> = ({ variant = 'toggle', className
     );
   };
 
-  const themeOptions: { value: Theme; icon: React.ReactNode; label: string }[] = [
+  const themeOptions: { value: Theme; icon: Preact.ReactNode; label: string }[] = [
     {
       value: 'light',
       icon: <Sun className="w-4 h-4" aria-hidden="true" />,

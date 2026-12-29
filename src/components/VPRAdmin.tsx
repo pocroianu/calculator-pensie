@@ -1,6 +1,6 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Settings, Plus, Trash2, Download, Upload, RefreshCw, AlertCircle, Check, X, History, Calendar, Info } from 'lucide-react';
+import Preact, { useState, useRef, useEffect } from 'preact/compat';
+import { useTranslation } from '../i18n/useTranslation';
+import { Settings, Plus, Trash2, Download, Upload, RefreshCw, AlertCircle, Check, X, History, Calendar, Info } from 'lucide-preact';
 import { useVPRConfig } from '../hooks/useVPRConfig';
 import { VPRValue } from '../config/vprConfig';
 import { formatCurrencyWithDecimals } from '../utils/formatters';
@@ -11,7 +11,7 @@ interface VPRAdminProps {
   onClose: () => void;
 }
 
-const VPRAdmin: React.FC<VPRAdminProps> = ({ isOpen, onClose }) => {
+const VPRAdmin: Preact.FC<VPRAdminProps> = ({ isOpen, onClose }) => {
   const { t } = useTranslation();
   const {
     config,
@@ -127,8 +127,8 @@ const VPRAdmin: React.FC<VPRAdminProps> = ({ isOpen, onClose }) => {
     setTimeout(() => setSuccessMessage(null), 3000);
   };
 
-  const handleImport = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
+  const handleImport = (event: Preact.ChangeEvent<HTMLInputElement>) => {
+    const file = event.currentTarget.files?.[0];
     if (!file) return;
 
     const reader = new FileReader();
@@ -266,7 +266,7 @@ const VPRAdmin: React.FC<VPRAdminProps> = ({ isOpen, onClose }) => {
                     <input
                       type="number"
                       value={editYear}
-                      onChange={(e) => setEditYear(parseInt(e.target.value))}
+                      onChange={(e) => setEditYear(parseInt(e.currentTarget.value))}
                       className="w-full px-3 py-2 border border-gray-300 dark:border-dark-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-dark-bg dark:text-dark-text"
                       min={2000}
                       max={2100}
@@ -280,7 +280,7 @@ const VPRAdmin: React.FC<VPRAdminProps> = ({ isOpen, onClose }) => {
                     <input
                       type="number"
                       value={editValue}
-                      onChange={(e) => setEditValue(e.target.value)}
+                      onChange={(e) => setEditValue(e.currentTarget.value)}
                       className="w-full px-3 py-2 border border-gray-300 dark:border-dark-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-dark-bg dark:text-dark-text"
                       step="0.01"
                       min="0"
@@ -295,7 +295,7 @@ const VPRAdmin: React.FC<VPRAdminProps> = ({ isOpen, onClose }) => {
                   <input
                     type="date"
                     value={editDate}
-                    onChange={(e) => setEditDate(e.target.value)}
+                    onChange={(e) => setEditDate(e.currentTarget.value)}
                     className="w-full px-3 py-2 border border-gray-300 dark:border-dark-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-dark-bg dark:text-dark-text"
                     data-testid="vpr-date-input"
                   />
@@ -307,7 +307,7 @@ const VPRAdmin: React.FC<VPRAdminProps> = ({ isOpen, onClose }) => {
                   <input
                     type="text"
                     value={editDescription}
-                    onChange={(e) => setEditDescription(e.target.value)}
+                    onChange={(e) => setEditDescription(e.currentTarget.value)}
                     className="w-full px-3 py-2 border border-gray-300 dark:border-dark-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-dark-bg dark:text-dark-text"
                     placeholder={t('vprAdmin.descriptionPlaceholder')}
                   />
@@ -385,7 +385,7 @@ const VPRAdmin: React.FC<VPRAdminProps> = ({ isOpen, onClose }) => {
                       <input
                         type="number"
                         value={editYear}
-                        onChange={(e) => setEditYear(parseInt(e.target.value))}
+                        onChange={(e) => setEditYear(parseInt(e.currentTarget.value))}
                         className="w-full px-3 py-2 border border-gray-300 dark:border-dark-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-dark-bg dark:text-dark-text"
                         min={2000}
                         max={2100}
@@ -398,7 +398,7 @@ const VPRAdmin: React.FC<VPRAdminProps> = ({ isOpen, onClose }) => {
                       <input
                         type="number"
                         value={editValue}
-                        onChange={(e) => setEditValue(e.target.value)}
+                        onChange={(e) => setEditValue(e.currentTarget.value)}
                         className="w-full px-3 py-2 border border-gray-300 dark:border-dark-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-dark-bg dark:text-dark-text"
                         step="0.01"
                         min="0"
@@ -412,7 +412,7 @@ const VPRAdmin: React.FC<VPRAdminProps> = ({ isOpen, onClose }) => {
                     <input
                       type="date"
                       value={editDate}
-                      onChange={(e) => setEditDate(e.target.value)}
+                      onChange={(e) => setEditDate(e.currentTarget.value)}
                       className="w-full px-3 py-2 border border-gray-300 dark:border-dark-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-dark-bg dark:text-dark-text"
                     />
                   </div>
@@ -423,7 +423,7 @@ const VPRAdmin: React.FC<VPRAdminProps> = ({ isOpen, onClose }) => {
                     <input
                       type="text"
                       value={editDescription}
-                      onChange={(e) => setEditDescription(e.target.value)}
+                      onChange={(e) => setEditDescription(e.currentTarget.value)}
                       className="w-full px-3 py-2 border border-gray-300 dark:border-dark-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-dark-bg dark:text-dark-text"
                     />
                   </div>

@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/preact-vite';
 import LoadingSpinner, {
   ModalLoadingFallback,
   PanelLoadingFallback,
   ChartLoadingFallback,
 } from './LoadingSpinner';
-import React from 'react';
+import Preact from 'preact/compat';
 
 const meta = {
   title: 'Components/LoadingSpinner',
@@ -68,10 +68,10 @@ export const LargeWithMessage: Story = {
 };
 
 export const PanelFallback: StoryObj = {
-  render: () => React.createElement(
+  render: () => Preact.createElement(
     'div',
     { className: 'w-96 border border-gray-200 rounded-lg' },
-    React.createElement(PanelLoadingFallback, { message: 'Loading panel content...' })
+    Preact.createElement(PanelLoadingFallback, { message: 'Loading panel content...' })
   ),
   parameters: {
     docs: {
@@ -83,10 +83,10 @@ export const PanelFallback: StoryObj = {
 };
 
 export const ChartFallback: StoryObj = {
-  render: () => React.createElement(
+  render: () => Preact.createElement(
     'div',
     { className: 'w-[600px]' },
-    React.createElement(ChartLoadingFallback)
+    Preact.createElement(ChartLoadingFallback, null)
   ),
   parameters: {
     docs: {
@@ -99,10 +99,10 @@ export const ChartFallback: StoryObj = {
 };
 
 export const ModalFallback: StoryObj = {
-  render: () => React.createElement(
+  render: () => Preact.createElement(
     'div',
     { className: 'relative w-full h-64' },
-    React.createElement(ModalLoadingFallback, { message: 'Loading modal...' })
+    Preact.createElement(ModalLoadingFallback, { message: 'Loading modal...' })
   ),
   parameters: {
     layout: 'fullscreen',

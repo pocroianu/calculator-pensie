@@ -1,4 +1,4 @@
-import { SegmentedControl } from '@pocroianu/ui';
+import { SegmentedControl } from '@pocroianu/blood-ui/preact';
 /**
  * What-If Scenario Panel Component
  *
@@ -6,8 +6,8 @@ import { SegmentedControl } from '@pocroianu/ui';
  * Allows users to explore different assumptions about their pension.
  */
 
-import React, { useState, useMemo } from 'react';
-import { useTranslation } from 'react-i18next';
+import Preact, { useState, useMemo } from 'preact/compat';
+import { useTranslation } from '../i18n/useTranslation';
 import {
   Plus,
   Layers,
@@ -17,7 +17,7 @@ import {
   Lightbulb,
   AlertCircle,
   X,
-} from 'lucide-react';
+} from 'lucide-preact';
 import { useScenarios, UseScenariosProps } from '../hooks/useScenarios';
 import { ScenarioModification, WorkingCondition, SCENARIO_CONFIG } from '../types/pensionTypes';
 import ScenarioCard from './ScenarioCard';
@@ -30,7 +30,7 @@ interface WhatIfScenarioPanelProps extends UseScenariosProps {
 
 type ViewMode = 'cards' | 'table';
 
-const WhatIfScenarioPanel: React.FC<WhatIfScenarioPanelProps> = ({
+const WhatIfScenarioPanel: Preact.FC<WhatIfScenarioPanelProps> = ({
   currentInputs,
   pensionDetails,
   monthlyPension,
@@ -317,7 +317,7 @@ const WhatIfScenarioPanel: React.FC<WhatIfScenarioPanelProps> = ({
                 <input
                   type="text"
                   value={newScenarioName}
-                  onChange={(e) => setNewScenarioName(e.target.value)}
+                  onChange={(e) => setNewScenarioName(e.currentTarget.value)}
                   placeholder={t('scenarios.createForm.namePlaceholder')}
                   className="w-full px-3 py-2 border border-gray-300 dark:border-dark-border rounded-lg bg-white dark:bg-dark-bg-secondary text-gray-900 dark:text-dark-text focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
                 />
@@ -332,7 +332,7 @@ const WhatIfScenarioPanel: React.FC<WhatIfScenarioPanelProps> = ({
                 <input
                   type="text"
                   value={newScenarioDescription}
-                  onChange={(e) => setNewScenarioDescription(e.target.value)}
+                  onChange={(e) => setNewScenarioDescription(e.currentTarget.value)}
                   placeholder={t('scenarios.createForm.descriptionPlaceholder')}
                   className="w-full px-3 py-2 border border-gray-300 dark:border-dark-border rounded-lg bg-white dark:bg-dark-bg-secondary text-gray-900 dark:text-dark-text focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
                 />
@@ -359,7 +359,7 @@ const WhatIfScenarioPanel: React.FC<WhatIfScenarioPanelProps> = ({
                     </label>
                     <select
                       value={selectedModType}
-                      onChange={(e) => setSelectedModType(e.target.value as ScenarioModification['type'])}
+                      onChange={(e) => setSelectedModType(e.currentTarget.value as ScenarioModification['type'])}
                       className="w-full px-3 py-2 border border-gray-300 dark:border-dark-border rounded-lg bg-white dark:bg-dark-bg-tertiary text-gray-900 dark:text-dark-text text-sm"
                     >
                       <option value="salaryChange">{t('scenarios.modTypes.salaryChange')}</option>
@@ -379,7 +379,7 @@ const WhatIfScenarioPanel: React.FC<WhatIfScenarioPanelProps> = ({
                         <input
                           type="number"
                           value={salaryChangePercent}
-                          onChange={(e) => setSalaryChangePercent(parseInt(e.target.value) || 0)}
+                          onChange={(e) => setSalaryChangePercent(parseInt(e.currentTarget.value) || 0)}
                           className="w-full px-3 py-2 border border-gray-300 dark:border-dark-border rounded-lg bg-white dark:bg-dark-bg-tertiary text-gray-900 dark:text-dark-text text-sm"
                         />
                         <span className="ml-1 text-gray-500">%</span>
@@ -395,7 +395,7 @@ const WhatIfScenarioPanel: React.FC<WhatIfScenarioPanelProps> = ({
                       <input
                         type="number"
                         value={additionalYears}
-                        onChange={(e) => setAdditionalYears(parseInt(e.target.value) || 0)}
+                        onChange={(e) => setAdditionalYears(parseInt(e.currentTarget.value) || 0)}
                         min={1}
                         max={20}
                         className="w-full px-3 py-2 border border-gray-300 dark:border-dark-border rounded-lg bg-white dark:bg-dark-bg-tertiary text-gray-900 dark:text-dark-text text-sm"
@@ -410,7 +410,7 @@ const WhatIfScenarioPanel: React.FC<WhatIfScenarioPanelProps> = ({
                       </label>
                       <select
                         value={newWorkingCondition}
-                        onChange={(e) => setNewWorkingCondition(e.target.value as WorkingCondition)}
+                        onChange={(e) => setNewWorkingCondition(e.currentTarget.value as WorkingCondition)}
                         className="w-full px-3 py-2 border border-gray-300 dark:border-dark-border rounded-lg bg-white dark:bg-dark-bg-tertiary text-gray-900 dark:text-dark-text text-sm"
                       >
                         <option value="normal">{t('pension.contributionPeriods.workingCondition.normal')}</option>
@@ -429,7 +429,7 @@ const WhatIfScenarioPanel: React.FC<WhatIfScenarioPanelProps> = ({
                       <input
                         type="number"
                         value={targetRetirementAge}
-                        onChange={(e) => setTargetRetirementAge(parseInt(e.target.value) || 65)}
+                        onChange={(e) => setTargetRetirementAge(parseInt(e.currentTarget.value) || 65)}
                         min={55}
                         max={70}
                         className="w-full px-3 py-2 border border-gray-300 dark:border-dark-border rounded-lg bg-white dark:bg-dark-bg-tertiary text-gray-900 dark:text-dark-text text-sm"

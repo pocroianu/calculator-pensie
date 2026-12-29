@@ -1,10 +1,10 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/preact';
 import PensionStats from '../PensionStats';
 import { PensionDetails, PensionInputs, ContributionPeriod, WorkingCondition } from '../../types/pensionTypes';
 import { RETIREMENT_AGE, MINIMUM_CONTRIBUTION_YEARS, COMPLETE_CONTRIBUTION_YEARS } from '../../utils/pensionCalculations';
 
-// Mock react-i18next
-jest.mock('react-i18next', () => ({
+// Mock the translation hook
+jest.mock('../../i18n/useTranslation', () => ({
   useTranslation: () => ({
     t: (key: string, params?: Record<string, unknown>) => {
       // Return mock translations with interpolated params

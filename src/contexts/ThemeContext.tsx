@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import Preact, { createContext, useContext, useEffect, useState, useCallback } from 'preact/compat';
 
 export type Theme = 'light' | 'dark' | 'system';
 
@@ -50,7 +50,7 @@ const applyThemeClass = (resolvedTheme: 'light' | 'dark') => {
   }
 };
 
-export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const ThemeProvider: Preact.FC<{ children: Preact.ReactNode }> = ({ children }) => {
   const [theme, setThemeState] = useState<Theme>(() => getStoredTheme());
   const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>(() => {
     const stored = getStoredTheme();

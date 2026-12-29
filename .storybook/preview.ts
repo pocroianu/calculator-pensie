@@ -1,7 +1,7 @@
-import type { Preview } from '@storybook/react-vite';
-import React from 'react';
-import { I18nextProvider } from 'react-i18next';
-import i18n from '../src/i18n/config';
+import '@pocroianu/blood-ui/styles.css';
+import type { Preview } from '@storybook/preact-vite';
+import Preact from 'preact/compat';
+import '../src/i18n/config';
 import { ThemeProvider } from '../src/contexts/ThemeContext';
 import { AnalyticsProvider } from '../src/contexts/AnalyticsContext';
 import { ToastProvider } from '../src/contexts/ToastContext';
@@ -25,22 +25,18 @@ const preview: Preview = {
   },
   decorators: [
     (Story) => {
-      return React.createElement(
-        I18nextProvider,
-        { i18n },
-        React.createElement(
+      return Preact.createElement(
           ThemeProvider,
           null,
-          React.createElement(
+          Preact.createElement(
             AnalyticsProvider,
             null,
-            React.createElement(
+            Preact.createElement(
               ToastProvider,
               null,
-              React.createElement(Story)
+              Preact.createElement(Story, null)
             )
           )
-        )
       );
     },
   ],

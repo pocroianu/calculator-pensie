@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import Preact, { useMemo, useState } from 'preact/compat';
 import {
   Lightbulb,
   Target,
@@ -10,8 +10,8 @@ import {
   ChevronUp,
   Star,
   Zap,
-} from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+} from 'lucide-preact';
+import { useTranslation } from '../i18n/useTranslation';
 import { PensionDetails, PensionInputs } from '../types/pensionTypes';
 import {
   generateContributionRecommendations,
@@ -78,7 +78,7 @@ const getPriorityStyles = (priority: RecommendationPriority) => {
 /**
  * Single recommendation card component
  */
-const RecommendationCard: React.FC<{
+const RecommendationCard: Preact.FC<{
   recommendation: ContributionRecommendation;
 }> = ({ recommendation }) => {
   const { t } = useTranslation();
@@ -190,7 +190,7 @@ const RecommendationCard: React.FC<{
  * Analyzes user's contribution history and provides personalized
  * recommendations to maximize their pension.
  */
-const ContributionRecommendations: React.FC<Props> = ({ inputs, pensionDetails }) => {
+const ContributionRecommendations: Preact.FC<Props> = ({ inputs, pensionDetails }) => {
   const { t } = useTranslation();
   const [isExpanded, setIsExpanded] = useState(true);
   const [showAll, setShowAll] = useState(false);

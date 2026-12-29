@@ -4,8 +4,8 @@
  * Displays a single what-if scenario with its details and comparison to baseline.
  */
 
-import React, { useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import Preact, { useState } from 'preact/compat';
+import { useTranslation } from '../i18n/useTranslation';
 import {
   Trash2,
   Edit2,
@@ -15,7 +15,7 @@ import {
   TrendingDown,
   Minus,
   Target,
-} from 'lucide-react';
+} from 'lucide-preact';
 import { WhatIfScenario, ScenarioComparisonResult } from '../types/pensionTypes';
 import { formatCurrency, formatPoints, formatPercentage } from '../utils/formatters';
 
@@ -32,7 +32,7 @@ interface ScenarioCardProps {
   onEdit?: (scenario: WhatIfScenario) => void;
 }
 
-const ScenarioCard: React.FC<ScenarioCardProps> = ({
+const ScenarioCard: Preact.FC<ScenarioCardProps> = ({
   scenario,
   comparison,
   isBaseline = false,

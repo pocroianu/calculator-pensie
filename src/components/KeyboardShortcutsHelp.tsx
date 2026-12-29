@@ -1,6 +1,6 @@
-import React, { useEffect, useRef } from 'react';
-import { useTranslation } from 'react-i18next';
-import { X, Keyboard, Navigation, Zap, Settings } from 'lucide-react';
+import Preact, { useEffect, useRef } from 'preact/compat';
+import { useTranslation } from '../i18n/useTranslation';
+import { X, Keyboard, Navigation, Zap, Settings } from 'lucide-preact';
 import {
   getShortcutDisplayString,
   getShortcutsByCategory,
@@ -13,7 +13,7 @@ interface KeyboardShortcutsHelpProps {
   onClose: () => void;
 }
 
-const ShortcutItem: React.FC<{ shortcut: KeyboardShortcut }> = ({ shortcut }) => {
+const ShortcutItem: Preact.FC<{ shortcut: KeyboardShortcut }> = ({ shortcut }) => {
   const { t } = useTranslation();
   const displayString = getShortcutDisplayString(shortcut);
 
@@ -29,9 +29,9 @@ const ShortcutItem: React.FC<{ shortcut: KeyboardShortcut }> = ({ shortcut }) =>
   );
 };
 
-const CategorySection: React.FC<{
+const CategorySection: Preact.FC<{
   title: string;
-  icon: React.ReactNode;
+  icon: Preact.ReactNode;
   shortcuts: KeyboardShortcut[];
 }> = ({ title, icon, shortcuts }) => {
   if (shortcuts.length === 0) return null;
@@ -53,7 +53,7 @@ const CategorySection: React.FC<{
   );
 };
 
-const KeyboardShortcutsHelp: React.FC<KeyboardShortcutsHelpProps> = ({
+const KeyboardShortcutsHelp: Preact.FC<KeyboardShortcutsHelpProps> = ({
   isOpen,
   onClose
 }) => {

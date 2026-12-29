@@ -1,11 +1,11 @@
-import React from 'react';
-import { ValidationStatus } from './types';
+import Preact from 'preact/compat';
+
 
 interface Props {
-  status: ValidationStatus;
+  status: { color: string; icon: Preact.ReactNode; message: string };
 }
 
-const StatusCard: React.FC<Props> = ({ status }) => {
+const StatusCard: Preact.FC<Props> = ({ status }) => {
   return (
     <div className={`p-4 rounded-xl border ${status.color}`}>
       <div className="flex items-start gap-3">

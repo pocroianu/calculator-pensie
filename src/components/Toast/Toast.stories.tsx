@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/preact-vite';
 import { fn } from 'storybook/test';
 import Toast from './Toast';
 import { Toast as ToastType } from '../../contexts/ToastContext';
-import React from 'react';
+import Preact from 'preact/compat';
 
 const meta = {
   title: 'Components/Toast',
@@ -70,22 +70,22 @@ export const Info: Story = {
 
 export const AllVariants: StoryObj = {
   render: () =>
-    React.createElement(
+    Preact.createElement(
       'div',
       { className: 'space-y-3 w-96' },
-      React.createElement(Toast, {
+      Preact.createElement(Toast, {
         toast: createToast('success', 'Data saved successfully', 'success-1'),
         onDismiss: fn(),
       }),
-      React.createElement(Toast, {
+      Preact.createElement(Toast, {
         toast: createToast('error', 'An error occurred while saving', 'error-1'),
         onDismiss: fn(),
       }),
-      React.createElement(Toast, {
+      Preact.createElement(Toast, {
         toast: createToast('warning', 'Your session is about to expire', 'warning-1'),
         onDismiss: fn(),
       }),
-      React.createElement(Toast, {
+      Preact.createElement(Toast, {
         toast: createToast('info', 'New updates are available', 'info-1'),
         onDismiss: fn(),
       })

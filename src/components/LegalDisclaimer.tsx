@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Scale, X, Shield, FileText, AlertCircle, CheckCircle } from 'lucide-react';
+import Preact, { useState, useEffect, useRef, useCallback } from 'preact/compat';
+import { useTranslation } from '../i18n/useTranslation';
+import { Scale, X, Shield, FileText, AlertCircle, CheckCircle } from 'lucide-preact';
 import { createFocusTrap, announceToScreenReader } from '../utils/accessibility';
 
 const DISCLAIMER_ACCEPTED_KEY = 'legal_disclaimer_accepted';
@@ -10,7 +10,7 @@ interface LegalDisclaimerProps {
   onAccept?: () => void;
 }
 
-const LegalDisclaimer: React.FC<LegalDisclaimerProps> = ({ onAccept }) => {
+const LegalDisclaimer: Preact.FC<LegalDisclaimerProps> = ({ onAccept }) => {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [showOnStartup, setShowOnStartup] = useState(false);
@@ -75,7 +75,7 @@ const LegalDisclaimer: React.FC<LegalDisclaimerProps> = ({ onAccept }) => {
   }, [showOnStartup, t]);
 
   // Handle backdrop click
-  const handleBackdropClick = useCallback((e: React.MouseEvent) => {
+  const handleBackdropClick = useCallback((e: Preact.MouseEvent<HTMLElement>) => {
     if (e.target === e.currentTarget && !showOnStartup) {
       handleClose();
     }

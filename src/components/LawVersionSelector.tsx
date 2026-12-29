@@ -1,6 +1,6 @@
-import React, { useState, useMemo } from 'react';
-import { Scale, ChevronDown, ChevronUp, AlertTriangle, Check, ArrowRight, Calendar, Info } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import Preact, { useState, useMemo } from 'preact/compat';
+import { Scale, ChevronDown, ChevronUp, AlertTriangle, Check, ArrowRight, Calendar, Info } from 'lucide-preact';
+import { useTranslation } from '../i18n/useTranslation';
 import { LawVersion, LawVersionId } from '../types/lawVersionTypes';
 import { compareLawVersions } from '../config/lawVersionsConfig';
 import Tooltip from './Tooltip';
@@ -14,7 +14,7 @@ interface LawVersionSelectorProps {
   onResetToActive: () => void;
 }
 
-const LawVersionSelector: React.FC<LawVersionSelectorProps> = ({
+const LawVersionSelector: Preact.FC<LawVersionSelectorProps> = ({
   versions,
   selectedVersionId,
   activeVersionId,

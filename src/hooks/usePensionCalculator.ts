@@ -1,5 +1,5 @@
-import { useState, useEffect, useMemo, useCallback } from 'react';
-import { PensionInputs } from '../types/pensionTypes';
+import { useState, useEffect, useMemo, useCallback } from 'preact/compat';
+import { PensionInputs, PensionDetails } from '../types/pensionTypes';
 import {
   calculateMonthlyPension,
   calculateMonthlyPensionWithLawVersion,
@@ -23,11 +23,7 @@ const STORAGE_KEY = 'inputs';
  */
 const SAVE_DEBOUNCE_DELAY = 500;
 
-export interface PensionDetails {
-  contributionPoints: number;
-  stabilityPoints: number;
-  totalPoints: number;
-}
+export type { PensionDetails } from '../types/pensionTypes';
 
 /**
  * Default initial values for the pension calculator
@@ -73,7 +69,9 @@ export const usePensionCalculator = () => {
   const [pensionDetails, setPensionDetails] = useState<PensionDetails>({
     contributionPoints: 0,
     stabilityPoints: 0,
-    totalPoints: 0
+    totalPoints: 0,
+    nonContributivePoints: 0,
+    monthlyPension: 0,
   });
 
   // Track VPR changes to trigger recalculation

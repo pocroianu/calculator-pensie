@@ -1,7 +1,7 @@
-import { Switch } from '@pocroianu/ui';
-import React, { useState, useMemo } from 'react';
-import { TrendingDown, AlertCircle, ChevronDown, ChevronUp, DollarSign } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import { Switch } from '@pocroianu/blood-ui/preact';
+import Preact, { useState, useMemo } from 'preact/compat';
+import { TrendingDown, AlertCircle, ChevronDown, ChevronUp, DollarSign } from 'lucide-preact';
+import { useTranslation } from '../i18n/useTranslation';
 import { formatCurrency, formatNumber } from '../utils/formatters';
 import {
   calculateInflationAdjustment,
@@ -20,7 +20,7 @@ interface Props {
   yearsUntilRetirement?: number;
 }
 
-const InflationAdjustment: React.FC<Props> = ({
+const InflationAdjustment: Preact.FC<Props> = ({
   monthlyPension,
   yearsUntilRetirement = 0,
 }) => {
@@ -55,16 +55,16 @@ const InflationAdjustment: React.FC<Props> = ({
     setSelectedPreset(preset.label);
   };
 
-  const handleCustomRateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = parseFloat(e.target.value);
+  const handleCustomRateChange = (e: Preact.ChangeEvent<HTMLInputElement>) => {
+    const value = parseFloat(e.currentTarget.value);
     if (!isNaN(value)) {
       setInflationRate(Math.max(MIN_INFLATION_RATE, Math.min(MAX_INFLATION_RATE, value)));
       setSelectedPreset('custom');
     }
   };
 
-  const handleProjectionYearsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = parseInt(e.target.value, 10);
+  const handleProjectionYearsChange = (e: Preact.ChangeEvent<HTMLInputElement>) => {
+    const value = parseInt(e.currentTarget.value, 10);
     if (!isNaN(value)) {
       setProjectionYears(Math.max(MIN_PROJECTION_YEARS, Math.min(MAX_PROJECTION_YEARS, value)));
     }

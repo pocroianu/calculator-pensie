@@ -1,18 +1,18 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/preact-vite';
 import { fn } from 'storybook/test';
-import React from 'react';
+import Preact from 'preact/compat';
 import ErrorBoundary from './ErrorBoundary';
 
 // A component that throws an error for testing
-const ErrorThrowingComponent: React.FC<{ shouldThrow: boolean }> = ({ shouldThrow }) => {
+const ErrorThrowingComponent: Preact.FC<{ shouldThrow: boolean }> = ({ shouldThrow }) => {
   if (shouldThrow) {
     throw new Error('Test error: Something went wrong in the component');
   }
-  return React.createElement(
+  return Preact.createElement(
     'div',
     { className: 'p-6 bg-green-50 rounded-lg border border-green-200 text-center' },
-    React.createElement('p', { className: 'text-green-800 font-medium' }, 'Component rendered successfully!'),
-    React.createElement('p', { className: 'text-sm text-green-600 mt-1' }, 'No errors occurred.')
+    Preact.createElement('p', { className: 'text-green-800 font-medium' }, 'Component rendered successfully!'),
+    Preact.createElement('p', { className: 'text-sm text-green-600 mt-1' }, 'No errors occurred.')
   );
 };
 
@@ -42,7 +42,7 @@ type Story = StoryObj<typeof meta>;
 export const WithError: Story = {
   args: {
     onReset: fn(),
-    children: React.createElement(ErrorThrowingComponent, { shouldThrow: true }),
+    children: Preact.createElement(ErrorThrowingComponent, { shouldThrow: true }),
   },
   parameters: {
     docs: {
@@ -59,7 +59,7 @@ export const WithCustomTitle: Story = {
     onReset: fn(),
     title: 'Calculation Error',
     description: 'We encountered a problem while calculating your pension. Please try again.',
-    children: React.createElement(ErrorThrowingComponent, { shouldThrow: true }),
+    children: Preact.createElement(ErrorThrowingComponent, { shouldThrow: true }),
   },
   parameters: {
     docs: {
@@ -72,7 +72,7 @@ export const WithCustomTitle: Story = {
 
 export const NoError: Story = {
   args: {
-    children: React.createElement(ErrorThrowingComponent, { shouldThrow: false }),
+    children: Preact.createElement(ErrorThrowingComponent, { shouldThrow: false }),
   },
   parameters: {
     docs: {
@@ -86,16 +86,16 @@ export const NoError: Story = {
 
 export const WithCustomFallback: Story = {
   args: {
-    fallback: React.createElement(
+    fallback: Preact.createElement(
       'div',
       { className: 'p-8 bg-yellow-50 rounded-lg border border-yellow-200 text-center max-w-md' },
-      React.createElement('p', { className: 'text-yellow-800 font-semibold text-lg' }, 'Custom Error UI'),
-      React.createElement(
+      Preact.createElement('p', { className: 'text-yellow-800 font-semibold text-lg' }, 'Custom Error UI'),
+      Preact.createElement(
         'p',
         { className: 'text-yellow-600 mt-2 text-sm' },
         'This is a completely custom fallback UI provided to the ErrorBoundary.'
       ),
-      React.createElement(
+      Preact.createElement(
         'button',
         {
           className: 'mt-4 px-4 py-2 bg-yellow-600 text-white rounded-md hover:bg-yellow-700 transition-colors',
@@ -104,7 +104,7 @@ export const WithCustomFallback: Story = {
         'Reload Application'
       )
     ),
-    children: React.createElement(ErrorThrowingComponent, { shouldThrow: true }),
+    children: Preact.createElement(ErrorThrowingComponent, { shouldThrow: true }),
   },
   parameters: {
     docs: {

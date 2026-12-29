@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { ChevronDown, ChevronUp, HelpCircle } from 'lucide-react';
+import Preact, { useState } from 'preact/compat';
+import { useTranslation } from '../i18n/useTranslation';
+import { ChevronDown, ChevronUp, HelpCircle } from 'lucide-preact';
 
 interface FAQItemProps {
   questionKey: string;
@@ -9,7 +9,7 @@ interface FAQItemProps {
   onToggle: () => void;
 }
 
-const FAQItem: React.FC<FAQItemProps> = ({ questionKey, answerKey, isOpen, onToggle }) => {
+const FAQItem: Preact.FC<FAQItemProps> = ({ questionKey, answerKey, isOpen, onToggle }) => {
   const { t } = useTranslation();
 
   return (
@@ -54,7 +54,7 @@ interface FAQProps {
   className?: string;
 }
 
-const FAQ: React.FC<FAQProps> = ({ className = '' }) => {
+const FAQ: Preact.FC<FAQProps> = ({ className = '' }) => {
   const { t } = useTranslation();
   const [openItems, setOpenItems] = useState<Set<string>>(new Set());
 

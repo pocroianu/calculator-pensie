@@ -5,9 +5,9 @@
  * Allows users to specify template name, description, and configure period settings.
  */
 
-import React, { useState, useEffect } from 'react';
-import { X, Save, Briefcase, GraduationCap, AlertCircle } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import Preact, { useState, useEffect } from 'preact/compat';
+import { X, Save, Briefcase, GraduationCap, AlertCircle } from 'lucide-preact';
+import { useTranslation } from '../i18n/useTranslation';
 import { CreateTemplateInput } from '../types/periodTemplates';
 import { WorkingCondition, NonContributivePeriodType } from '../types/pensionTypes';
 import { usePeriodTemplates } from '../hooks/usePeriodTemplates';
@@ -19,7 +19,7 @@ interface SaveTemplateModalProps {
   onClose: () => void;
 }
 
-const SaveTemplateModal: React.FC<SaveTemplateModalProps> = ({ isOpen, onClose }) => {
+const SaveTemplateModal: Preact.FC<SaveTemplateModalProps> = ({ isOpen, onClose }) => {
   const { t } = useTranslation();
   const { showToast } = useToast();
   const { lightTap, success: successVibrate } = useHapticFeedback();
@@ -81,7 +81,7 @@ const SaveTemplateModal: React.FC<SaveTemplateModalProps> = ({ isOpen, onClose }
   };
 
   // Handle form submission
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: Preact.FormEvent) => {
     e.preventDefault();
     lightTap();
 
@@ -148,7 +148,7 @@ const SaveTemplateModal: React.FC<SaveTemplateModalProps> = ({ isOpen, onClose }
                 type="text"
                 value={name}
                 onChange={(e) => {
-                  setName(e.target.value);
+                  setName(e.currentTarget.value);
                   setNameError('');
                 }}
                 placeholder={t('periodTemplates.form.namePlaceholder')}
@@ -174,7 +174,7 @@ const SaveTemplateModal: React.FC<SaveTemplateModalProps> = ({ isOpen, onClose }
               </label>
               <textarea
                 value={description}
-                onChange={(e) => setDescription(e.target.value)}
+                onChange={(e) => setDescription(e.currentTarget.value)}
                 placeholder={t('periodTemplates.form.descriptionPlaceholder')}
                 rows={2}
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 resize-none"
@@ -229,7 +229,7 @@ const SaveTemplateModal: React.FC<SaveTemplateModalProps> = ({ isOpen, onClose }
                   <input
                     type="text"
                     value={company}
-                    onChange={(e) => setCompany(e.target.value)}
+                    onChange={(e) => setCompany(e.currentTarget.value)}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     data-testid="template-company-input"
                   />
@@ -244,7 +244,7 @@ const SaveTemplateModal: React.FC<SaveTemplateModalProps> = ({ isOpen, onClose }
                   <input
                     type="number"
                     value={monthlyGrossSalary || ''}
-                    onChange={(e) => setMonthlyGrossSalary(Number(e.target.value))}
+                    onChange={(e) => setMonthlyGrossSalary(Number(e.currentTarget.value))}
                     min={0}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     data-testid="template-salary-input"
@@ -258,7 +258,7 @@ const SaveTemplateModal: React.FC<SaveTemplateModalProps> = ({ isOpen, onClose }
                   </label>
                   <select
                     value={workingCondition}
-                    onChange={(e) => setWorkingCondition(e.target.value as WorkingCondition)}
+                    onChange={(e) => setWorkingCondition(e.currentTarget.value as WorkingCondition)}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     data-testid="template-condition-select"
                   >
@@ -288,7 +288,7 @@ const SaveTemplateModal: React.FC<SaveTemplateModalProps> = ({ isOpen, onClose }
                 <select
                   value={nonContributiveType}
                   onChange={(e) =>
-                    setNonContributiveType(e.target.value as NonContributivePeriodType)
+                    setNonContributiveType(e.currentTarget.value as NonContributivePeriodType)
                   }
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   data-testid="template-noncontributive-select"

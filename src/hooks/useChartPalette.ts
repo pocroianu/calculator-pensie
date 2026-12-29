@@ -1,4 +1,4 @@
-import { useMemo, useSyncExternalStore } from 'react';
+import { useMemo, useSyncExternalStore } from 'preact/compat';
 
 // Canvas needs resolved colors. Observe the class that also tracks system mode.
 function subscribe(refresh: () => void) {

@@ -1,9 +1,9 @@
-import React, { useMemo } from 'react';
-import { Calendar, Briefcase, Clock, GraduationCap, Heart, Shield, Stethoscope } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import Preact, { useMemo } from 'preact/compat';
+import { Calendar, Briefcase, Clock, GraduationCap, Heart, Shield, Stethoscope } from 'lucide-preact';
+import { useTranslation } from '../i18n/useTranslation';
 import { ContributionPeriod } from '../types/pensionTypes';
 import { format, differenceInMonths } from 'date-fns';
-import * as Tooltip from '@radix-ui/react-tooltip';
+import { Hint } from './Tooltip';
 import { formatCurrency, formatYears } from '../utils/formatters';
 
 interface Props {
@@ -51,7 +51,7 @@ const getPeriodColor = (period: ContributionPeriod): { bg: string; border: strin
 };
 
 // Get icon for period type
-const getPeriodIcon = (period: ContributionPeriod): React.ReactNode => {
+const getPeriodIcon = (period: ContributionPeriod): Preact.ReactNode => {
   if (period.nonContributiveType) {
     switch (period.nonContributiveType) {
       case 'military':
@@ -69,7 +69,7 @@ const getPeriodIcon = (period: ContributionPeriod): React.ReactNode => {
   return <Briefcase className="w-4 h-4" />;
 };
 
-const PeriodSummaryTimeline: React.FC<Props> = ({ contributionPeriods }) => {
+const PeriodSummaryTimeline: Preact.FC<Props> = ({ contributionPeriods }) => {
   const { t } = useTranslation();
 
   // Process and sort periods chronologically
@@ -186,10 +186,15 @@ const PeriodSummaryTimeline: React.FC<Props> = ({ contributionPeriods }) => {
                 const colors = getPeriodColor(entry.period);
 
                 return (
-                  <Tooltip.Provider key={index}>
-                    <Tooltip.Root>
-                      <Tooltip.Trigger asChild>
-                        <div
+                  <Hint key={index} content={<>
+                          <div className="font-medium">
+                            {entry.period.nonContributiveType
+                              ? t(`pension.contributionPeriods.nonContributivePeriod.${entry.period.nonContributiveType}`)
+                              : entry.period.company || t('pension.contributionPeriods.employmentPeriod')}
+                          </div>
+                          <div>{format(entry.startDate, 'MMM yyyy')} - {format(entry.endDate, 'MMM yyyy')}</div>
+                          </>}>
+                    <button type="button" aria-label={entry.period.company || t('pension.contributionPeriods.employmentPeriod')}
                           className={`absolute h-full ${colors.dot} opacity-80 hover:opacity-100 transition-opacity cursor-pointer`}
                           style={{
                             left: `${offsetPercent}%`,
@@ -198,24 +203,7 @@ const PeriodSummaryTimeline: React.FC<Props> = ({ contributionPeriods }) => {
                           }}
                           data-testid={`timeline-bar-${index}`}
                         />
-                      </Tooltip.Trigger>
-                      <Tooltip.Portal>
-                        <Tooltip.Content
-                          side="top"
-                          className="bg-gray-900 text-white text-xs rounded px-2 py-1 max-w-xs z-50"
-                          sideOffset={5}
-                        >
-                          <div className="font-medium">
-                            {entry.period.nonContributiveType
-                              ? t(`pension.contributionPeriods.nonContributivePeriod.${entry.period.nonContributiveType}`)
-                              : entry.period.company || t('pension.contributionPeriods.employmentPeriod')}
-                          </div>
-                          <div>{format(entry.startDate, 'MMM yyyy')} - {format(entry.endDate, 'MMM yyyy')}</div>
-                          <Tooltip.Arrow className="fill-gray-900" />
-                        </Tooltip.Content>
-                      </Tooltip.Portal>
-                    </Tooltip.Root>
-                  </Tooltip.Provider>
+                  </Hint>
                 );
               })}
             </div>

@@ -1,6 +1,6 @@
-import React from 'react';
-import { Download, X } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import Preact from 'preact/compat';
+import { Download, X } from 'lucide-preact';
+import { useTranslation } from '../i18n/useTranslation';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 
 /**
@@ -14,12 +14,12 @@ interface PWAInstallPromptProps {
   enabled?: boolean;
 }
 
-const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ enabled = true }) => {
+const PWAInstallPrompt: Preact.FC<PWAInstallPromptProps> = ({ enabled = true }) => {
   const { t } = useTranslation();
   const { isInstallable, promptInstall, dismissInstall } = usePWAInstall();
-  const [isReadyToShow, setIsReadyToShow] = React.useState(false);
+  const [isReadyToShow, setIsReadyToShow] = Preact.useState(false);
 
-  React.useEffect(() => {
+  Preact.useEffect(() => {
     if (!enabled) {
       setIsReadyToShow(false);
       return;

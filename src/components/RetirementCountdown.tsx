@@ -1,6 +1,6 @@
-import React, { useMemo } from 'react';
-import { Timer, Target, Award, CalendarDays, TrendingUp, PartyPopper } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import Preact, { useMemo } from 'preact/compat';
+import { Timer, Target, Award, CalendarDays, TrendingUp, PartyPopper } from 'lucide-preact';
+import { useTranslation } from '../i18n/useTranslation';
 import { differenceInDays, differenceInMonths, differenceInYears, addYears } from 'date-fns';
 import { RETIREMENT_AGE } from '../utils/pensionCalculations';
 
@@ -19,12 +19,12 @@ interface CountdownTime {
 interface Milestone {
   yearsRemaining: number;
   label: string;
-  icon: React.ReactNode;
+  icon: Preact.ReactNode;
   color: string;
   reached: boolean;
 }
 
-const RetirementCountdown: React.FC<Props> = ({ birthDate }) => {
+const RetirementCountdown: Preact.FC<Props> = ({ birthDate }) => {
   const { t } = useTranslation();
 
   const countdown = useMemo((): CountdownTime | null => {

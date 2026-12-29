@@ -5,7 +5,7 @@
  * Uses memoization for performance optimization.
  */
 
-import { useMemo } from 'react';
+import { useMemo } from 'preact/compat';
 import { PensionInputs, GapAnalysisResult } from '../types/pensionTypes';
 import { analyzeContributionGaps } from '../utils/gapAnalysis';
 

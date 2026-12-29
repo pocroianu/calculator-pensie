@@ -1,13 +1,13 @@
-import React from 'react';
-import { CalendarDays } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import Preact from 'preact/compat';
+import { CalendarDays } from 'lucide-preact';
+import { useTranslation } from '../../i18n/useTranslation';
 
 interface Props {
   totalContributiveYears: number;
   totalContributiveDays: number;
 }
 
-const ContributionSummary: React.FC<Props> = ({ totalContributiveYears, totalContributiveDays }) => {
+const ContributionSummary: Preact.FC<Props> = ({ totalContributiveYears, totalContributiveDays }) => {
   const { t } = useTranslation();
 
   return (

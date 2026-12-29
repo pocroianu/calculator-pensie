@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import React from 'react';
+import type { Meta, StoryObj } from '@storybook/preact-vite';
+import Preact from 'preact/compat';
 import RetirementStatus from './RetirementStatus';
 
 const meta = {
@@ -23,10 +23,10 @@ const meta = {
   },
   decorators: [
     (Story) =>
-      React.createElement(
+      Preact.createElement(
         'div',
         { className: 'w-96' },
-        React.createElement(Story)
+        Preact.createElement(Story, null)
       ),
   ],
 } satisfies Meta<typeof RetirementStatus>;

@@ -1,8 +1,8 @@
-import React from 'react';
+import Preact from 'preact/compat';
 import { useToast } from '../../contexts/ToastContext';
 import Toast from './Toast';
 
-const ToastContainer: React.FC = () => {
+const ToastContainer: Preact.FC = () => {
   const { toasts, removeToast } = useToast();
 
   if (toasts.length === 0) {

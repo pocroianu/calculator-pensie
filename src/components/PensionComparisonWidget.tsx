@@ -1,7 +1,7 @@
-import { Badge, Card, CardContent, Separator } from '@pocroianu/ui';
-import React, { useState, useMemo } from 'react';
-import { BarChart2, TrendingUp, TrendingDown, Minus, ChevronDown, ChevronUp, Users, Award } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import { Badge, Card, CardContent, Separator } from '@pocroianu/blood-ui/preact';
+import Preact, { useState, useMemo } from 'preact/compat';
+import { BarChart2, TrendingUp, TrendingDown, Minus, ChevronDown, ChevronUp, Users, Award } from 'lucide-preact';
+import { useTranslation } from '../i18n/useTranslation';
 import { formatCurrency, formatPercentage } from '../utils/formatters';
 import {
   getPensionComparison,
@@ -13,7 +13,7 @@ interface Props {
   monthlyPension: number;
 }
 
-const PensionComparisonWidget: React.FC<Props> = ({ monthlyPension }) => {
+const PensionComparisonWidget: Preact.FC<Props> = ({ monthlyPension }) => {
   const { t } = useTranslation();
   const [isExpanded, setIsExpanded] = useState(true);
 

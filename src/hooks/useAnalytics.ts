@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback } from 'preact/compat';
 import { useAnalyticsContext } from '../contexts/AnalyticsContext';
 import { AnalyticsEvents, type AnalyticsEventType } from '../config/analyticsConfig';
 

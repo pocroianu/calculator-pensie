@@ -1,10 +1,10 @@
 import { useChartPalette } from '../hooks/useChartPalette';
-import React from 'react';
-import { Chart as ChartJS, ArcElement, Tooltip, Legend, Chart, TooltipItem } from 'chart.js';
-import { Pie } from 'react-chartjs-2';
+import Preact from 'preact/compat';
+import { Chart as ChartJS, ArcElement, Tooltip, Legend, type ChartOptions, TooltipItem } from 'chart.js';
+import { Pie } from './ChartCanvas';
 import { ContributionPeriod } from '../types/pensionTypes';
 import { formatYears } from '../utils/formatters';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../i18n/useTranslation';
 import SalaryHistoryChart from './SalaryHistoryChart';
 import CumulativePointsChart from './CumulativePointsChart';
 
@@ -16,12 +16,12 @@ interface Props {
   className?: string;
 }
 
-const PensionCharts: React.FC<Props> = ({ contributionPeriods, birthDate, className = '' }) => {
+const PensionCharts: Preact.FC<Props> = ({ contributionPeriods, birthDate, className = '' }) => {
   const { t } = useTranslation();
   const palette = useChartPalette();
 
   // Calculate data for contribution type pie chart
-  const contributionTypeData = React.useMemo(() => {
+  const contributionTypeData = Preact.useMemo(() => {
     const data = {
       normal: 0,
       special: 0,
@@ -60,7 +60,7 @@ const PensionCharts: React.FC<Props> = ({ contributionPeriods, birthDate, classN
   }, [contributionPeriods, palette]);
 
   // Calculate data for period type pie chart
-  const periodTypeData = React.useMemo(() => {
+  const periodTypeData = Preact.useMemo(() => {
     const periodData: Record<string, { years: number; label: string }> = {};
 
     contributionPeriods.forEach(period => {
@@ -114,7 +114,7 @@ const PensionCharts: React.FC<Props> = ({ contributionPeriods, birthDate, classN
     };
   }, [contributionPeriods, palette]);
 
-  const options = {
+  const options: ChartOptions<'pie'> = {
     responsive: true,
     animation: false as const,
     cutout: '62%',
@@ -132,22 +132,11 @@ const PensionCharts: React.FC<Props> = ({ contributionPeriods, birthDate, classN
             size: 11
           },
           // Wrap text if too long
-          generateLabels: function(chart: Chart<'pie'>) {
-            const datasets = chart.data.datasets;
-            if (datasets.length === 0) {
-              return [];
-            }
-
-            const {labels} = chart.data;
-            return labels.map((label: string, i: number) => ({
-              text: label.length > 25 ? label.substring(0, 25) + '...' : label,
+          generateLabels(chart) {
+            return ChartJS.overrides.pie.plugins.legend.labels.generateLabels(chart).map(item => ({
+              ...item,
+              text: item.text.length > 25 ? item.text.slice(0, 25) + '...' : item.text,
               fontColor: palette.ink,
-              fillStyle: datasets[0].backgroundColor[i],
-              strokeStyle: datasets[0].borderColor[i],
-              lineWidth: datasets[0].borderWidth,
-              hidden: false,
-              index: i,
-              datasetIndex: 0
             }));
           }
         },
@@ -157,7 +146,7 @@ const PensionCharts: React.FC<Props> = ({ contributionPeriods, birthDate, classN
         callbacks: {
           label: function(context: TooltipItem<'pie'>) {
             const label = context.label || '';
-            const value = context.raw || 0;
+            const value = context.parsed;
             return `${label}: ${formatYears(value)} years`;
           }
         }

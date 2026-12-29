@@ -425,7 +425,6 @@ const generateConditionRecommendations = (
  */
 const generateRetirementRecommendations = (
   inputs: PensionInputs,
-  pensionDetails: PensionDetails,
   totalContributiveYears: number
 ): ContributionRecommendation[] => {
   const recommendations: ContributionRecommendation[] = [];
@@ -512,7 +511,7 @@ export const generateContributionRecommendations = (
     ...generateStabilityRecommendations(totalContributiveYears),
     ...generateSalaryRecommendations(inputs.contributionPeriods),
     ...generateConditionRecommendations(inputs.contributionPeriods),
-    ...generateRetirementRecommendations(inputs, pensionDetails, totalContributiveYears),
+    ...generateRetirementRecommendations(inputs, totalContributiveYears),
   ];
 
   // Sort by priority: high first, then medium, then low

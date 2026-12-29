@@ -5,7 +5,7 @@
  * Provides CRUD operations and syncs with localStorage.
  */
 
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect } from 'preact/compat';
 import {
   PeriodTemplate,
   PeriodTemplateLibrary,

@@ -1,4 +1,4 @@
-import { useRef, useCallback, useEffect, useState } from 'react';
+import { useRef, useCallback, useEffect, useState } from 'preact/compat';
 
 export interface SwipeDirection {
   direction: 'left' | 'right' | 'up' | 'down' | null;

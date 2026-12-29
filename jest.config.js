@@ -2,9 +2,10 @@ export default {
   preset: 'ts-jest',
   testEnvironment: 'jsdom',
   setupFilesAfterEnv: ['<rootDir>/src/setupTests.ts'],
-  transformIgnorePatterns: ['/node_modules/(?!@pocroianu/ui/)'],
+  testEnvironmentOptions: { customExportConditions: ['node', 'node-addons'] },
+  transformIgnorePatterns: ['/node_modules/(?!@pocroianu/blood-ui/)'],
   moduleNameMapper: {
-    '^@pocroianu/ui$': '<rootDir>/node_modules/@pocroianu/ui/dist/index.js',
+    '^@pocroianu/blood-ui/preact$': '<rootDir>/node_modules/@pocroianu/blood-ui/preact/index.js',
     '\\.(css|less|scss|sass)$': 'identity-obj-proxy',
   },
   testMatch: [
