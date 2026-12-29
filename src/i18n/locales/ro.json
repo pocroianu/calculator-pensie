@@ -232,6 +232,7 @@
     }
   },
   "common": {
+    "viewData": "Vezi datele",
     "add": "Adaugă",
     "remove": "Șterge",
     "save": "Salvează",

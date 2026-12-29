@@ -1,36 +1,10 @@
-import { useChartPalette } from '../hooks/useChartPalette';
 import Preact from 'preact/compat';
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend,
-  Filler,
-  ChartOptions,
-  ChartData,
-} from 'chart.js';
-import { Line } from './ChartCanvas';
+import { LineChart } from '@pocroianu/ui/preact';
 import { ContributionPeriod } from '../types/pensionTypes';
 import { getAverageSalaryForYear } from '../data/historicalSalaries';
 import { formatCurrency } from '../utils/formatters';
 import { useTranslation } from '../i18n/useTranslation';
 import { TrendingUp, TrendingDown } from 'lucide-preact';
-
-// Register Chart.js components for Line chart
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend,
-  Filler
-);
 
 interface Props {
   contributionPeriods: ContributionPeriod[];
@@ -44,7 +18,6 @@ interface YearlyData {
 
 const SalaryHistoryChart: Preact.FC<Props> = ({ contributionPeriods }) => {
   const { t } = useTranslation();
-  const palette = useChartPalette();
 
   // Calculate yearly salary data from contribution periods
   const chartData = Preact.useMemo(() => {
@@ -175,144 +148,6 @@ const SalaryHistoryChart: Preact.FC<Props> = ({ contributionPeriods }) => {
     );
   }
 
-  // Prepare chart data
-  const lineChartData: ChartData<'line'> = {
-    labels: chartData.map(d => d.year.toString()),
-    datasets: [
-      {
-        label: t('pension.salaryHistory.yourSalary'),
-        data: chartData.map(d => d.userSalary),
-        borderColor: palette.primary,
-        backgroundColor: palette.primary + '1a',
-        fill: false,
-        tension: 0.3,
-        pointRadius: 4,
-        pointHoverRadius: 6,
-        pointBackgroundColor: chartData.map(d => {
-          if (d.userSalary === null) return 'transparent';
-          return d.userSalary >= d.nationalAverage
-            ? palette.positive
-            : palette.negative;
-        }),
-        pointBorderColor: chartData.map(d => {
-          if (d.userSalary === null) return 'transparent';
-          return d.userSalary >= d.nationalAverage
-            ? palette.positive
-            : palette.negative;
-        }),
-        spanGaps: true,
-      },
-      {
-        label: t('pension.salaryHistory.nationalAverage'),
-        data: chartData.map(d => d.nationalAverage),
-        borderColor: palette.comparison,
-        backgroundColor: palette.comparison + '1a',
-        borderDash: [5, 5],
-        fill: false,
-        tension: 0.3,
-        pointRadius: 2,
-        pointHoverRadius: 4,
-      },
-    ],
-  };
-
-  const options: ChartOptions<'line'> = {
-    responsive: true,
-    animation: false,
-    maintainAspectRatio: false,
-    interaction: {
-      mode: 'index',
-      intersect: false,
-    },
-    plugins: {
-      legend: {
-        position: 'bottom',
-        labels: {
-          padding: 16,
-          color: palette.ink,
-          boxWidth: 9,
-          boxHeight: 9,
-          usePointStyle: true,
-          font: {
-            size: 11,
-          },
-        },
-      },
-      tooltip: {
-        ...palette.tooltip,
-        callbacks: {
-          label: function(context) {
-            const label = context.dataset.label || '';
-            const value = context.raw as number;
-            if (value === null) return '';
-
-            const yearIndex = context.dataIndex;
-            const yearData = chartData[yearIndex];
-
-            let tooltipText = `${label}: ${formatCurrency(value)}`;
-
-            // Add comparison info for user salary
-            if (context.datasetIndex === 0 && yearData.userSalary !== null) {
-              const diff = yearData.userSalary - yearData.nationalAverage;
-              const percentDiff = ((yearData.userSalary / yearData.nationalAverage) - 1) * 100;
-              const sign = diff >= 0 ? '+' : '';
-              tooltipText += ` (${sign}${percentDiff.toFixed(1)}% ${t('pension.salaryHistory.vsAverage')})`;
-            }
-
-            return tooltipText;
-          },
-        },
-      },
-    },
-    scales: {
-      x: {
-        ...palette.x,
-        display: true,
-        title: {
-          color: palette.ink,
-          display: true,
-          text: t('pension.salaryHistory.year'),
-          font: {
-            size: 11,
-          },
-        },
-        ticks: {
-          color: palette.ink,
-          maxTicksLimit: 7,
-          padding: 7,
-          font: {
-            size: 11,
-          },
-          maxRotation: 0,
-        },
-      },
-      y: {
-        ...palette.y,
-        display: true,
-        title: {
-          color: palette.ink,
-          display: true,
-          text: t('pension.salaryHistory.salaryRON'),
-          font: {
-            size: 11,
-          },
-        },
-        ticks: {
-          color: palette.ink,
-          maxTicksLimit: 7,
-          padding: 7,
-          font: {
-            size: 11,
-          },
-          callback: function(value) {
-            return formatCurrency(value as number);
-          },
-        },
-        beginAtZero: false,
-      },
-    },
-  };
-
   return (
     <section
       className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm"
@@ -364,9 +199,34 @@ const SalaryHistoryChart: Preact.FC<Props> = ({ contributionPeriods }) => {
         )}
 
         {/* Chart */}
-        <div className="h-[300px]" role="img" aria-label={chartAccessibleSummary}>
-          <Line data={lineChartData} options={options} />
-        </div>
+        <LineChart
+          label={t('pension.salaryHistory.title')}
+          labels={chartData.map(d => d.year.toString())}
+          categoryLabel={t('pension.salaryHistory.year')}
+          tableLabel={t('common.viewData')}
+          format={formatCurrency}
+          height={300}
+          zero={false}
+          spanGaps
+          series={[
+            {
+              label: t('pension.salaryHistory.yourSalary'),
+              color: 'var(--pui-series-1)',
+              values: chartData.map(d => d.userSalary),
+              pointColor: i => {
+                const { userSalary, nationalAverage } = chartData[i];
+                if (userSalary === null) return undefined;
+                return userSalary >= nationalAverage ? 'var(--pui-positive)' : 'var(--pui-destructive)';
+              },
+            },
+            {
+              label: t('pension.salaryHistory.nationalAverage'),
+              color: 'var(--pui-muted)',
+              dashed: true,
+              values: chartData.map(d => d.nationalAverage),
+            },
+          ]}
+        />
         {/* Screen reader only summary */}
         <div className="sr-only" aria-live="polite">
           {chartAccessibleSummary}

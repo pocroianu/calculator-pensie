@@ -83,7 +83,7 @@ This project is configured for automatic deployment to GitHub Pages. To deploy:
 
 ## Tech Stack
 
-- **Blood UI** with Preact
+- **[Pocroianu UI](https://github.com/pocroianu/ui)** with Preact
 - **TypeScript** 5.5.3
 - **Vite** 5.4.2
 - **Tailwind CSS** 3.4.1

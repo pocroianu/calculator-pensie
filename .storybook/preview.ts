@@ -1,4 +1,4 @@
-import '@pocroianu/blood-ui/styles.css';
+import '@pocroianu/ui/styles.css';
 import type { Preview } from '@storybook/preact-vite';
 import Preact from 'preact/compat';
 import '../src/i18n/config';

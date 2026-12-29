@@ -1,4 +1,4 @@
-import { SegmentedControl } from '@pocroianu/blood-ui/preact';
+import { SegmentedControl, SelectField, TextField } from '@pocroianu/ui/preact';
 /**
  * What-If Scenario Panel Component
  *
@@ -310,39 +310,27 @@ const WhatIfScenarioPanel: Preact.FC<WhatIfScenarioPanelProps> = ({
               </h4>
 
               {/* Name input */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-dark-text mb-1">
-                  {t('scenarios.createForm.name')} *
-                </label>
-                <input
-                  type="text"
-                  value={newScenarioName}
-                  onChange={(e) => setNewScenarioName(e.currentTarget.value)}
-                  placeholder={t('scenarios.createForm.namePlaceholder')}
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-dark-border rounded-lg bg-white dark:bg-dark-bg-secondary text-gray-900 dark:text-dark-text focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
-                />
-              </div>
+              <TextField
+                label={`${t('scenarios.createForm.name')} *`}
+                value={newScenarioName}
+                onChange={setNewScenarioName}
+                placeholder={t('scenarios.createForm.namePlaceholder')}
+              />
 
               {/* Description input */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-dark-text mb-1">
-                  {t('scenarios.createForm.description')}
-                  <span className="text-gray-400 ml-1">({t('common.optional')})</span>
-                </label>
-                <input
-                  type="text"
-                  value={newScenarioDescription}
-                  onChange={(e) => setNewScenarioDescription(e.currentTarget.value)}
-                  placeholder={t('scenarios.createForm.descriptionPlaceholder')}
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-dark-border rounded-lg bg-white dark:bg-dark-bg-secondary text-gray-900 dark:text-dark-text focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
-                />
-              </div>
+              <TextField
+                label={t('scenarios.createForm.description')}
+                note={`(${t('common.optional')})`}
+                value={newScenarioDescription}
+                onChange={setNewScenarioDescription}
+                placeholder={t('scenarios.createForm.descriptionPlaceholder')}
+              />
 
               {/* Modifications section */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-dark-text mb-2">
+                <p className="text-sm font-medium text-gray-700 dark:text-dark-text mb-2">
                   {t('scenarios.createForm.modifications')}
-                </label>
+                </p>
 
                 {/* Current modifications */}
                 {modifications.length > 0 && (
@@ -353,88 +341,63 @@ const WhatIfScenarioPanel: Preact.FC<WhatIfScenarioPanelProps> = ({
 
                 {/* Add modification form */}
                 <div className="flex flex-wrap items-end gap-2 p-3 bg-white dark:bg-dark-bg-secondary rounded-lg border border-gray-200 dark:border-dark-border">
-                  <div className="flex-1 min-w-[150px]">
-                    <label className="block text-xs text-gray-500 dark:text-dark-text-muted mb-1">
-                      {t('scenarios.createForm.modificationType')}
-                    </label>
-                    <select
-                      value={selectedModType}
-                      onChange={(e) => setSelectedModType(e.currentTarget.value as ScenarioModification['type'])}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-dark-border rounded-lg bg-white dark:bg-dark-bg-tertiary text-gray-900 dark:text-dark-text text-sm"
-                    >
-                      <option value="salaryChange">{t('scenarios.modTypes.salaryChange')}</option>
-                      <option value="additionalYears">{t('scenarios.modTypes.additionalYears')}</option>
-                      <option value="workingConditionChange">{t('scenarios.modTypes.workingConditionChange')}</option>
-                      <option value="retirementAgeChange">{t('scenarios.modTypes.retirementAgeChange')}</option>
-                    </select>
-                  </div>
+                  <SelectField
+                    className="flex-1 min-w-[150px]"
+                    label={t('scenarios.createForm.modificationType')}
+                    value={selectedModType}
+                    onChange={setSelectedModType}
+                    options={(
+                      ['salaryChange', 'additionalYears', 'workingConditionChange', 'retirementAgeChange'] as const
+                    ).map((value) => ({ value, label: t(`scenarios.modTypes.${value}`) }))}
+                  />
 
                   {/* Dynamic input based on modification type */}
                   {selectedModType === 'salaryChange' && (
-                    <div className="w-32">
-                      <label className="block text-xs text-gray-500 dark:text-dark-text-muted mb-1">
-                        {t('scenarios.createForm.percentChange')}
-                      </label>
-                      <div className="flex items-center">
-                        <input
-                          type="number"
-                          value={salaryChangePercent}
-                          onChange={(e) => setSalaryChangePercent(parseInt(e.currentTarget.value) || 0)}
-                          className="w-full px-3 py-2 border border-gray-300 dark:border-dark-border rounded-lg bg-white dark:bg-dark-bg-tertiary text-gray-900 dark:text-dark-text text-sm"
-                        />
-                        <span className="ml-1 text-gray-500">%</span>
-                      </div>
-                    </div>
+                    <TextField
+                      className="w-32"
+                      type="number"
+                      label={t('scenarios.createForm.percentChange')}
+                      value={salaryChangePercent}
+                      onChange={(value) => setSalaryChangePercent(parseInt(value) || 0)}
+                      suffix="%"
+                    />
                   )}
 
                   {selectedModType === 'additionalYears' && (
-                    <div className="w-32">
-                      <label className="block text-xs text-gray-500 dark:text-dark-text-muted mb-1">
-                        {t('scenarios.createForm.yearsToAdd')}
-                      </label>
-                      <input
-                        type="number"
-                        value={additionalYears}
-                        onChange={(e) => setAdditionalYears(parseInt(e.currentTarget.value) || 0)}
-                        min={1}
-                        max={20}
-                        className="w-full px-3 py-2 border border-gray-300 dark:border-dark-border rounded-lg bg-white dark:bg-dark-bg-tertiary text-gray-900 dark:text-dark-text text-sm"
-                      />
-                    </div>
+                    <TextField
+                      className="w-32"
+                      type="number"
+                      label={t('scenarios.createForm.yearsToAdd')}
+                      value={additionalYears}
+                      onChange={(value) => setAdditionalYears(parseInt(value) || 0)}
+                      min={1}
+                      max={20}
+                    />
                   )}
 
                   {selectedModType === 'workingConditionChange' && (
-                    <div className="flex-1 min-w-[150px]">
-                      <label className="block text-xs text-gray-500 dark:text-dark-text-muted mb-1">
-                        {t('scenarios.createForm.newCondition')}
-                      </label>
-                      <select
-                        value={newWorkingCondition}
-                        onChange={(e) => setNewWorkingCondition(e.currentTarget.value as WorkingCondition)}
-                        className="w-full px-3 py-2 border border-gray-300 dark:border-dark-border rounded-lg bg-white dark:bg-dark-bg-tertiary text-gray-900 dark:text-dark-text text-sm"
-                      >
-                        <option value="normal">{t('pension.contributionPeriods.workingCondition.normal')}</option>
-                        <option value="groupII">{t('pension.contributionPeriods.workingCondition.groupII')}</option>
-                        <option value="groupI">{t('pension.contributionPeriods.workingCondition.groupI')}</option>
-                        <option value="specialConditions">{t('pension.contributionPeriods.workingCondition.specialConditions')}</option>
-                      </select>
-                    </div>
+                    <SelectField
+                      className="flex-1 min-w-[150px]"
+                      label={t('scenarios.createForm.newCondition')}
+                      value={newWorkingCondition}
+                      onChange={setNewWorkingCondition}
+                      options={(['normal', 'groupII', 'groupI', 'specialConditions'] as const).map((value) => ({
+                        value,
+                        label: t(`pension.contributionPeriods.workingCondition.${value}`),
+                      }))}
+                    />
                   )}
 
                   {selectedModType === 'retirementAgeChange' && (
-                    <div className="w-32">
-                      <label className="block text-xs text-gray-500 dark:text-dark-text-muted mb-1">
-                        {t('scenarios.createForm.targetAge')}
-                      </label>
-                      <input
-                        type="number"
-                        value={targetRetirementAge}
-                        onChange={(e) => setTargetRetirementAge(parseInt(e.currentTarget.value) || 65)}
-                        min={55}
-                        max={70}
-                        className="w-full px-3 py-2 border border-gray-300 dark:border-dark-border rounded-lg bg-white dark:bg-dark-bg-tertiary text-gray-900 dark:text-dark-text text-sm"
-                      />
-                    </div>
+                    <TextField
+                      className="w-32"
+                      type="number"
+                      label={t('scenarios.createForm.targetAge')}
+                      value={targetRetirementAge}
+                      onChange={(value) => setTargetRetirementAge(parseInt(value) || 65)}
+                      min={55}
+                      max={70}
+                    />
                   )}
 
                   <button

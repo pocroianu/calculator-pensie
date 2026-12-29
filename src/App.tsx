@@ -9,7 +9,7 @@ import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
 import { ModalLoadingFallback } from './components/LoadingSpinner';
 import { ToastProvider } from './contexts/ToastContext';
 import { ToastContainer } from './components/Toast';
-import { AppShell, Header, Footer, Button, ThemeProvider, ThemeToggle, SegmentedControl, useTheme } from '@pocroianu/blood-ui/preact';
+import { AppShell, Header, Footer, Button, ThemeProvider, ThemeToggle, SegmentedControl, useTheme } from '@pocroianu/ui/preact';
 import { AnalyticsProvider } from './contexts/AnalyticsContext';
 import { getNextLanguage } from './i18n/config';
 import PWAInstallPrompt from './components/PWAInstallPrompt';

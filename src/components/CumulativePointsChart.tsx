@@ -1,36 +1,10 @@
-import { useChartPalette } from '../hooks/useChartPalette';
 import Preact from 'preact/compat';
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend,
-  Filler,
-  ChartOptions,
-  ChartData,
-} from 'chart.js';
-import { Line } from './ChartCanvas';
+import { LineChart } from '@pocroianu/ui/preact';
 import { ContributionPeriod } from '../types/pensionTypes';
 import { getAverageSalaryForYear } from '../data/historicalSalaries';
 import { getWorkingConditionMultiplier } from '../utils/pensionCalculations';
 import { useTranslation } from '../i18n/useTranslation';
 import { TrendingUp } from 'lucide-preact';
-
-// Register Chart.js components for Line chart
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend,
-  Filler
-);
 
 interface Props {
   contributionPeriods: ContributionPeriod[];
@@ -61,7 +35,6 @@ const TIER3_POINTS = 1.00; // Years 36+
 
 const CumulativePointsChart: Preact.FC<Props> = ({ contributionPeriods, birthDate }) => {
   const { t } = useTranslation();
-  const palette = useChartPalette();
 
   // Calculate cumulative points data by year
   const chartData = Preact.useMemo(() => {
@@ -208,140 +181,6 @@ const CumulativePointsChart: Preact.FC<Props> = ({ contributionPeriods, birthDat
   // Get final totals for display
   const finalData = chartData[chartData.length - 1];
 
-  // Prepare chart data
-  const lineChartData: ChartData<'line'> = {
-    labels: chartData.map(d => d.year.toString()),
-    datasets: [
-      {
-        label: t('pension.pointsAccumulation.totalPoints'),
-        data: chartData.map(d => d.totalPoints),
-        borderColor: palette.total,
-        backgroundColor: palette.total + '1a',
-        fill: false,
-        tension: 0.3,
-        pointRadius: chartData.length > 24 ? 1 : 3,
-        pointHoverRadius: 5,
-        borderWidth: 3,
-      },
-      {
-        label: t('pension.pointsAccumulation.contributionPoints'),
-        data: chartData.map(d => d.contributionPoints),
-        borderColor: palette.primary,
-        backgroundColor: palette.primary + '1a',
-        fill: true,
-        tension: 0.3,
-        pointRadius: chartData.length > 24 ? 0 : 2,
-        pointHoverRadius: 4,
-        borderWidth: 2,
-      },
-      {
-        label: t('pension.pointsAccumulation.stabilityPoints'),
-        data: chartData.map(d => d.stabilityPoints),
-        borderColor: palette.series[3],
-        backgroundColor: palette.series[3] + '1a',
-        fill: true,
-        tension: 0.3,
-        pointRadius: chartData.length > 24 ? 0 : 2,
-        pointHoverRadius: 4,
-        borderWidth: 2,
-      },
-      {
-        label: t('pension.pointsAccumulation.nonContributivePoints'),
-        data: chartData.map(d => d.nonContributivePoints),
-        borderColor: palette.series[4],
-        backgroundColor: palette.series[4] + '1a',
-        fill: true,
-        tension: 0.3,
-        pointRadius: chartData.length > 24 ? 0 : 2,
-        pointHoverRadius: 4,
-        borderWidth: 2,
-      },
-    ],
-  };
-
-  const options: ChartOptions<'line'> = {
-    responsive: true,
-    animation: false,
-    maintainAspectRatio: false,
-    interaction: {
-      mode: 'index',
-      intersect: false,
-    },
-    plugins: {
-      legend: {
-        position: 'bottom',
-        labels: {
-          padding: 16,
-          color: palette.ink,
-          boxWidth: 9,
-          boxHeight: 9,
-          usePointStyle: true,
-          font: {
-            size: 11,
-          },
-        },
-      },
-      tooltip: {
-        ...palette.tooltip,
-        callbacks: {
-          label: function(context) {
-            const label = context.dataset.label || '';
-            const value = context.raw as number;
-            if (value === null || value === undefined) return '';
-            return `${label}: ${value.toFixed(2)} ${t('common.points')}`;
-          },
-        },
-      },
-    },
-    scales: {
-      x: {
-        ...palette.x,
-        display: true,
-        title: {
-          color: palette.ink,
-          display: true,
-          text: t('pension.pointsAccumulation.year'),
-          font: {
-            size: 11,
-          },
-        },
-        ticks: {
-          color: palette.ink,
-          maxTicksLimit: 7,
-          padding: 7,
-          font: {
-            size: 11,
-          },
-          maxRotation: 0,
-        },
-      },
-      y: {
-        ...palette.y,
-        display: true,
-        title: {
-          color: palette.ink,
-          display: true,
-          text: t('pension.pointsAccumulation.points'),
-          font: {
-            size: 11,
-          },
-        },
-        ticks: {
-          color: palette.ink,
-          maxTicksLimit: 7,
-          padding: 7,
-          font: {
-            size: 11,
-          },
-          callback: function(value) {
-            return (value as number).toFixed(1);
-          },
-        },
-        beginAtZero: true,
-      },
-    },
-  };
-
   return (
     <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
       <div className="p-4 border-b border-gray-200 bg-gray-50">
@@ -385,27 +224,58 @@ const CumulativePointsChart: Preact.FC<Props> = ({ contributionPeriods, birthDat
         </div>
 
         {/* Chart */}
-        <div className="h-[300px]">
-          <Line data={lineChartData} options={options} />
-        </div>
+        <LineChart
+          label={t('pension.pointsAccumulation.title')}
+          labels={chartData.map(d => d.year.toString())}
+          categoryLabel={t('pension.pointsAccumulation.year')}
+          tableLabel={t('common.viewData')}
+          format={value => `${value.toFixed(2)} ${t('common.points')}`}
+          formatTick={value => value.toFixed(1)}
+          height={300}
+          series={[
+            {
+              label: t('pension.pointsAccumulation.totalPoints'),
+              color: 'var(--pui-series-0)',
+              values: chartData.map(d => d.totalPoints),
+            },
+            {
+              label: t('pension.pointsAccumulation.contributionPoints'),
+              color: 'var(--pui-series-1)',
+              area: true,
+              values: chartData.map(d => d.contributionPoints),
+            },
+            {
+              label: t('pension.pointsAccumulation.stabilityPoints'),
+              color: 'var(--pui-series-3)',
+              area: true,
+              values: chartData.map(d => d.stabilityPoints),
+            },
+            {
+              label: t('pension.pointsAccumulation.nonContributivePoints'),
+              color: 'var(--pui-series-4)',
+              area: true,
+              values: chartData.map(d => d.nonContributivePoints),
+            },
+          ]}
+        />
 
         {/* Legend explanation */}
         <div className="mt-4 pt-4 border-t border-gray-200">
           <div className="flex flex-wrap gap-4 text-xs text-gray-500">
             <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-emerald-500"></span>
+              <span className="w-3 h-3 rounded-full" style={{ backgroundColor: 'var(--pui-series-0)' }}></span>
               <span>{t('pension.pointsAccumulation.legendTotal')}</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-blue-500"></span>
+              <span className="w-3 h-3 rounded-full" style={{ backgroundColor: 'var(--pui-series-1)' }}></span>
               <span>{t('pension.pointsAccumulation.legendContribution')}</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-purple-500"></span>
+              <span className="w-3 h-3 rounded-full" style={{ backgroundColor: 'var(--pui-series-3)' }}></span>
               <span>{t('pension.pointsAccumulation.legendStability')}</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-pink-500"></span>
+              <span className="w-3 h-3 rounded-full" style={{ backgroundColor: 'var(--pui-series-4)' }}></span>
               <span>{t('pension.pointsAccumulation.legendNonContributive')}</span>
             </div>
           </div>

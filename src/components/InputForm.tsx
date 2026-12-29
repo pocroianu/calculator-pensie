@@ -4,7 +4,7 @@ import { PensionInputs, ContributionPeriod as ContributionPeriodType } from '../
 import ContributionPeriod from './ContributionPeriod';
 import PeriodTemplatesPanel from './PeriodTemplatesPanel';
 import SaveTemplateModal from './SaveTemplateModal';
-import { Button, Card, CardHeader, CardTitle, CardContent, Tooltip } from '@pocroianu/blood-ui/preact';
+import { Button, Card, CardHeader, CardTitle, CardContent, Tooltip } from '@pocroianu/ui/preact';
 import ShortcutHint from './ShortcutHint';
 import TouchDatePicker from './TouchDatePicker';
 import { RETIREMENT_AGE } from '../utils/pensionCalculations';
@@ -205,6 +205,7 @@ const InputForm = forwardRef<InputFormRef, InputFormProps>(({
   const birthYear = new Date(inputs.birthDate).getFullYear();
   const firstYear = Math.max(currentYear, birthYear + 50);
   const lastYear = Math.min(currentYear + 100, birthYear + 90);
+  const yearProgress = Math.min(100, Math.max(0, ((inputs.retirementYear - firstYear) / (lastYear - firstYear)) * 100)) || 0;
 
   const getPeriodErrors = (index: number) => validationResult.periodErrors.get(index) || [];
 
@@ -299,6 +300,7 @@ const InputForm = forwardRef<InputFormRef, InputFormProps>(({
             </div>
             {!birthDateError && firstYear < lastYear && (
               <div className="year-scale">
+                <div className="pui-range-wrap" style={{ '--pui-progress': yearProgress + '%' }}>
                 <input
                   type="range"
                   min={firstYear}
@@ -307,6 +309,7 @@ const InputForm = forwardRef<InputFormRef, InputFormProps>(({
                   aria-label={t('pension.personalInfo.plannedRetirementYear')}
                   onChange={event => onChange('retirementYear', Number(event.currentTarget.value))}
                 />
+                </div>
                 <div className="flex justify-between" aria-hidden="true">
                   <span>{firstYear}</span><span>{lastYear}</span>
                 </div>

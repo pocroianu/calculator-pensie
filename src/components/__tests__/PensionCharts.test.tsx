@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/preact';
+import { render, screen, within } from '@testing-library/preact';
 import PensionCharts from '../PensionCharts';
 import { ContributionPeriod, WorkingCondition, NonContributivePeriodType } from '../../types/pensionTypes';
 
@@ -6,39 +6,31 @@ jest.mock('../../i18n/useTranslation', () => ({
   useTranslation: () => ({
     t: (key: string) => ({
       'pension.contributionAnalysis.title': 'Contribution Analysis',
-    }[key] || key)
+    }[key] || key),
+    i18n: { language: 'en' },
   })
-}));
-
-// Mock Chart.js to avoid canvas rendering issues in tests
-jest.mock('chart.js', () => ({
-  Chart: {
-    register: jest.fn(),
-  },
-  ArcElement: jest.fn(),
-  Tooltip: jest.fn(),
-  Legend: jest.fn(),
-}));
-
-// Mock react-chartjs-2 Pie and Line components
-jest.mock('../ChartCanvas', () => ({
-  Pie: jest.fn(({ data, options }) => (
-    <div data-testid="mock-pie-chart" data-chart-data={JSON.stringify(data)} data-chart-options={JSON.stringify(options)}>
-      <div data-testid="chart-labels">{data.labels?.join(',')}</div>
-      <div data-testid="chart-data">{data.datasets?.[0]?.data?.join(',')}</div>
-    </div>
-  )),
-  Line: jest.fn(({ data, options }) => (
-    <div data-testid="mock-line-chart" data-chart-data={JSON.stringify(data)} data-chart-options={JSON.stringify(options)}>
-      <div data-testid="line-chart-labels">{data.labels?.join(',')}</div>
-    </div>
-  )),
 }));
 
 // Mock formatters
 jest.mock('../../utils/formatters', () => ({
-  formatYears: jest.fn((years: number) => years.toFixed(1)),
+  formatYears: (years: number) => String(years),
+  formatCurrency: (value: number) => String(value),
 }));
+
+/** Reads a breakdown the way a user does: from its visible legend. */
+const readBreakdown = (label: string) => {
+  const chart = screen.queryByRole('group', { name: label });
+  const rows = chart ? within(chart).getAllByRole('button') : [];
+  const text = (row: HTMLElement, selector: string) => row.querySelector(selector)?.textContent ?? '';
+  return {
+    labels: rows.map(row => text(row, '.pui-legend-name')),
+    years: Object.fromEntries(
+      rows.map(row => [text(row, '.pui-legend-name'), parseFloat(text(row, '.pui-legend-right strong'))])
+    ) as Record<string, number>,
+  };
+};
+const contributionTypes = () => readBreakdown('Contribution Type Distribution');
+const periodTypes = () => readBreakdown('Period Type Distribution');
 
 describe('PensionCharts', () => {
   // Helper function to create contribution periods
@@ -68,12 +60,12 @@ describe('PensionCharts', () => {
       expect(screen.getByText('Period Type Distribution')).toBeInTheDocument();
     });
 
-    it('renders two pie charts', () => {
+    it('renders both breakdowns', () => {
       const periods = [createContributionPeriod()];
       render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      expect(pieCharts).toHaveLength(2);
+      expect(contributionTypes().labels).toHaveLength(1);
+      expect(periodTypes().labels).toHaveLength(1);
     });
 
     it('renders with correct CSS classes for styling', () => {
@@ -107,13 +99,11 @@ describe('PensionCharts', () => {
 
       render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const contributionTypeChart = pieCharts[0];
-      const chartData = JSON.parse(contributionTypeChart.getAttribute('data-chart-data') || '{}');
+      const chartData = contributionTypes();
 
       expect(chartData.labels).toContain('Normal Employment');
       // The first value should be approximately 10 years
-      expect(chartData.datasets[0].data[0]).toBeCloseTo(10, 0);
+      expect(chartData.years['Normal Employment']).toBeCloseTo(10, 0);
     });
 
     it('calculates special conditions years correctly', () => {
@@ -127,13 +117,11 @@ describe('PensionCharts', () => {
 
       render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const contributionTypeChart = pieCharts[0];
-      const chartData = JSON.parse(contributionTypeChart.getAttribute('data-chart-data') || '{}');
+      const chartData = contributionTypes();
 
       expect(chartData.labels).toContain('Special Conditions');
       // The second value should be approximately 5 years
-      expect(chartData.datasets[0].data[1]).toBeCloseTo(5, 0);
+      expect(chartData.years['Special Conditions']).toBeCloseTo(5, 0);
     });
 
     it('calculates group I working conditions correctly', () => {
@@ -147,13 +135,11 @@ describe('PensionCharts', () => {
 
       render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const contributionTypeChart = pieCharts[0];
-      const chartData = JSON.parse(contributionTypeChart.getAttribute('data-chart-data') || '{}');
+      const chartData = contributionTypes();
 
       expect(chartData.labels).toContain('Special Conditions');
       // groupI counts as special conditions
-      expect(chartData.datasets[0].data[1]).toBeCloseTo(5, 0);
+      expect(chartData.years['Special Conditions']).toBeCloseTo(5, 0);
     });
 
     it('calculates group II working conditions correctly', () => {
@@ -167,13 +153,11 @@ describe('PensionCharts', () => {
 
       render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const contributionTypeChart = pieCharts[0];
-      const chartData = JSON.parse(contributionTypeChart.getAttribute('data-chart-data') || '{}');
+      const chartData = contributionTypes();
 
       expect(chartData.labels).toContain('Special Conditions');
       // groupII counts as special conditions
-      expect(chartData.datasets[0].data[1]).toBeCloseTo(4, 0);
+      expect(chartData.years['Special Conditions']).toBeCloseTo(4, 0);
     });
 
     it('calculates non-contributive years correctly', () => {
@@ -187,13 +171,11 @@ describe('PensionCharts', () => {
 
       render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const contributionTypeChart = pieCharts[0];
-      const chartData = JSON.parse(contributionTypeChart.getAttribute('data-chart-data') || '{}');
+      const chartData = contributionTypes();
 
       expect(chartData.labels).toContain('Non-contributive');
       // The third value should be approximately 2 years
-      expect(chartData.datasets[0].data[2]).toBeCloseTo(2, 0);
+      expect(chartData.years['Non-contributive']).toBeCloseTo(2, 0);
     });
 
     it('handles multiple periods of different types', () => {
@@ -217,29 +199,19 @@ describe('PensionCharts', () => {
 
       render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const contributionTypeChart = pieCharts[0];
-      const chartData = JSON.parse(contributionTypeChart.getAttribute('data-chart-data') || '{}');
+      const chartData = contributionTypes();
 
       // Verify all three types have values
-      expect(chartData.datasets[0].data[0]).toBeCloseTo(5, 0); // normal
-      expect(chartData.datasets[0].data[1]).toBeCloseTo(3, 0); // special
-      expect(chartData.datasets[0].data[2]).toBeCloseTo(2, 0); // non-contributive
+      expect(chartData.years['Normal Employment']).toBeCloseTo(5, 0); // normal
+      expect(chartData.years['Special Conditions']).toBeCloseTo(3, 0); // special
+      expect(chartData.years['Non-contributive']).toBeCloseTo(2, 0); // non-contributive
     });
 
-    it('applies correct colors for contribution types', () => {
-      const periods = [createContributionPeriod()];
+    it('lists only the types that have time in them', () => {
+      const periods = [createContributionPeriod({ nonContributiveType: 'military' as NonContributivePeriodType })];
       render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const contributionTypeChart = pieCharts[0];
-      const chartData = JSON.parse(contributionTypeChart.getAttribute('data-chart-data') || '{}');
-
-      expect(chartData.datasets[0].backgroundColor).toEqual([
-        'rgba(59, 130, 246, 0.8)', // blue-500
-        'rgba(139, 92, 246, 0.8)', // purple-500
-        'rgba(236, 72, 153, 0.8)', // pink-500
-      ]);
+      expect(contributionTypes().labels).toEqual(['Non-contributive']);
     });
   });
 
@@ -260,9 +232,7 @@ describe('PensionCharts', () => {
 
       render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const periodTypeChart = pieCharts[1];
-      const chartData = JSON.parse(periodTypeChart.getAttribute('data-chart-data') || '{}');
+      const chartData = periodTypes();
 
       expect(chartData.labels).toContain('Company A (normal)');
       expect(chartData.labels).toContain('Company B (normal)');
@@ -280,9 +250,7 @@ describe('PensionCharts', () => {
 
       render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const periodTypeChart = pieCharts[1];
-      const chartData = JSON.parse(periodTypeChart.getAttribute('data-chart-data') || '{}');
+      const chartData = periodTypes();
 
       expect(chartData.labels).toContain('University - Technical University');
     });
@@ -298,9 +266,7 @@ describe('PensionCharts', () => {
 
       render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const periodTypeChart = pieCharts[1];
-      const chartData = JSON.parse(periodTypeChart.getAttribute('data-chart-data') || '{}');
+      const chartData = periodTypes();
 
       expect(chartData.labels).toContain('Military Service');
     });
@@ -316,9 +282,7 @@ describe('PensionCharts', () => {
 
       render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const periodTypeChart = pieCharts[1];
-      const chartData = JSON.parse(periodTypeChart.getAttribute('data-chart-data') || '{}');
+      const chartData = periodTypes();
 
       expect(chartData.labels).toContain('Child Care Leave');
     });
@@ -334,9 +298,7 @@ describe('PensionCharts', () => {
 
       render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const periodTypeChart = pieCharts[1];
-      const chartData = JSON.parse(periodTypeChart.getAttribute('data-chart-data') || '{}');
+      const chartData = periodTypes();
 
       expect(chartData.labels).toContain('Medical Leave');
     });
@@ -357,16 +319,14 @@ describe('PensionCharts', () => {
 
       render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const periodTypeChart = pieCharts[1];
-      const chartData = JSON.parse(periodTypeChart.getAttribute('data-chart-data') || '{}');
+      const chartData = periodTypes();
 
       // Should only have one label for the same company
       const sameCompanyLabels = chartData.labels.filter((l: string) => l.includes('Same Company'));
       expect(sameCompanyLabels).toHaveLength(1);
 
       // Should aggregate years (~8 years total)
-      expect(chartData.datasets[0].data[0]).toBeCloseTo(8, 0);
+      expect(chartData.years['Same Company (normal)']).toBeCloseTo(8, 0);
     });
 
     it('handles unknown company name', () => {
@@ -380,75 +340,20 @@ describe('PensionCharts', () => {
 
       render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const periodTypeChart = pieCharts[1];
-      const chartData = JSON.parse(periodTypeChart.getAttribute('data-chart-data') || '{}');
+      const chartData = periodTypes();
 
       expect(chartData.labels).toContain('Unknown (normal)');
     });
   });
 
-  describe('Chart Configuration', () => {
-    it('configures chart as responsive', () => {
-      const periods = [createContributionPeriod()];
+  describe('Accessible values', () => {
+    it('names each legend entry with its label, years and share', () => {
+      const periods = [createContributionPeriod({ fromDate: '2000-01-01', toDate: '2004-01-01' })];
       render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const chartOptions = JSON.parse(pieCharts[0].getAttribute('data-chart-options') || '{}');
-
-      expect(chartOptions.responsive).toBe(true);
-    });
-
-    it('configures legend position at bottom', () => {
-      const periods = [createContributionPeriod()];
-      render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
-
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const chartOptions = JSON.parse(pieCharts[0].getAttribute('data-chart-options') || '{}');
-
-      expect(chartOptions.plugins.legend.position).toBe('bottom');
-    });
-
-    it('configures legend with point style', () => {
-      const periods = [createContributionPeriod()];
-      render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
-
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const chartOptions = JSON.parse(pieCharts[0].getAttribute('data-chart-options') || '{}');
-
-      expect(chartOptions.plugins.legend.labels.usePointStyle).toBe(true);
-    });
-
-    it('configures legend font size', () => {
-      const periods = [createContributionPeriod()];
-      render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
-
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const chartOptions = JSON.parse(pieCharts[0].getAttribute('data-chart-options') || '{}');
-
-      expect(chartOptions.plugins.legend.labels.font.size).toBe(11);
-    });
-
-    it('includes custom generateLabels function', () => {
-      const periods = [createContributionPeriod()];
-      render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
-
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const chartOptions = JSON.parse(pieCharts[0].getAttribute('data-chart-options') || '{}');
-
-      // generateLabels function should be defined (will be serialized as null in JSON)
-      expect(chartOptions.plugins.legend.labels).toBeDefined();
-    });
-
-    it('includes tooltip callback configuration', () => {
-      const periods = [createContributionPeriod()];
-      render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
-
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const chartOptions = JSON.parse(pieCharts[0].getAttribute('data-chart-options') || '{}');
-
-      expect(chartOptions.plugins.tooltip).toBeDefined();
-      expect(chartOptions.plugins.tooltip.callbacks).toBeDefined();
+      expect(
+        screen.getByRole('button', { name: /^Normal Employment 4(\.\d+)? common\.years 100(\.0+)?%$/ })
+      ).toBeInTheDocument();
     });
   });
 
@@ -456,13 +361,9 @@ describe('PensionCharts', () => {
     it('handles empty contribution periods array', () => {
       render(<PensionCharts contributionPeriods={[]} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      expect(pieCharts).toHaveLength(2);
-
-      // Both charts should have zero data
-      const contributionTypeChart = pieCharts[0];
-      const chartData = JSON.parse(contributionTypeChart.getAttribute('data-chart-data') || '{}');
-      expect(chartData.datasets[0].data).toEqual([0, 0, 0]);
+      // Neither breakdown has anything to show
+      expect(contributionTypes().labels).toEqual([]);
+      expect(periodTypes().labels).toEqual([]);
     });
 
     it('handles periods with missing fromDate', () => {
@@ -475,12 +376,10 @@ describe('PensionCharts', () => {
 
       render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const contributionTypeChart = pieCharts[0];
-      const chartData = JSON.parse(contributionTypeChart.getAttribute('data-chart-data') || '{}');
+      const chartData = contributionTypes();
 
       // Should skip periods with missing dates
-      expect(chartData.datasets[0].data).toEqual([0, 0, 0]);
+      expect(chartData.labels).toEqual([]);
     });
 
     it('handles periods with missing toDate', () => {
@@ -493,12 +392,10 @@ describe('PensionCharts', () => {
 
       render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const contributionTypeChart = pieCharts[0];
-      const chartData = JSON.parse(contributionTypeChart.getAttribute('data-chart-data') || '{}');
+      const chartData = contributionTypes();
 
       // Should skip periods with missing dates
-      expect(chartData.datasets[0].data).toEqual([0, 0, 0]);
+      expect(chartData.labels).toEqual([]);
     });
 
     it('handles periods with both dates missing', () => {
@@ -511,12 +408,10 @@ describe('PensionCharts', () => {
 
       render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const contributionTypeChart = pieCharts[0];
-      const chartData = JSON.parse(contributionTypeChart.getAttribute('data-chart-data') || '{}');
+      const chartData = contributionTypes();
 
       // Should skip periods with missing dates
-      expect(chartData.datasets[0].data).toEqual([0, 0, 0]);
+      expect(chartData.labels).toEqual([]);
     });
 
     it('handles very short periods (days)', () => {
@@ -529,13 +424,11 @@ describe('PensionCharts', () => {
 
       render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const contributionTypeChart = pieCharts[0];
-      const chartData = JSON.parse(contributionTypeChart.getAttribute('data-chart-data') || '{}');
+      const chartData = contributionTypes();
 
       // Should calculate small fraction of year
-      expect(chartData.datasets[0].data[0]).toBeLessThan(0.1);
-      expect(chartData.datasets[0].data[0]).toBeGreaterThan(0);
+      expect(chartData.years['Normal Employment']).toBeLessThan(0.1);
+      expect(chartData.years['Normal Employment']).toBeGreaterThan(0);
     });
 
     it('handles very long periods (decades)', () => {
@@ -548,17 +441,15 @@ describe('PensionCharts', () => {
 
       render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const contributionTypeChart = pieCharts[0];
-      const chartData = JSON.parse(contributionTypeChart.getAttribute('data-chart-data') || '{}');
+      const chartData = contributionTypes();
 
-      expect(chartData.datasets[0].data[0]).toBeCloseTo(40, 0);
+      expect(chartData.years['Normal Employment']).toBeCloseTo(40, 0);
     });
   });
 
-  describe('Color Palette', () => {
-    it('provides enough colors for multiple period types', () => {
-      // Create periods with many different companies to test color allocation
+  describe('Many employers', () => {
+    it('lists every period type', () => {
+      // Create periods with many different companies
       const periods = [
         createContributionPeriod({ company: 'Company 1', fromDate: '2000-01-01', toDate: '2001-01-01' }),
         createContributionPeriod({ company: 'Company 2', fromDate: '2001-01-01', toDate: '2002-01-01' }),
@@ -569,27 +460,10 @@ describe('PensionCharts', () => {
 
       render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const periodTypeChart = pieCharts[1];
-      const chartData = JSON.parse(periodTypeChart.getAttribute('data-chart-data') || '{}');
+      const chartData = periodTypes();
 
-      // Should have 5 colors allocated
-      expect(chartData.datasets[0].backgroundColor.length).toBe(5);
-      expect(chartData.datasets[0].borderColor.length).toBe(5);
-    });
-
-    it('border colors have opacity 1 (fully opaque)', () => {
-      const periods = [createContributionPeriod()];
-      render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
-
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const periodTypeChart = pieCharts[1];
-      const chartData = JSON.parse(periodTypeChart.getAttribute('data-chart-data') || '{}');
-
-      // Border colors should end with ', 1)' instead of ', 0.8)'
-      chartData.datasets[0].borderColor.forEach((color: string) => {
-        expect(color).toMatch(/, 1\)$/);
-      });
+      // Every company keeps its own entry
+      expect(chartData.labels).toHaveLength(5);
     });
   });
 
@@ -604,9 +478,7 @@ describe('PensionCharts', () => {
 
       render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const periodTypeChart = pieCharts[1];
-      const chartData = JSON.parse(periodTypeChart.getAttribute('data-chart-data') || '{}');
+      const chartData = periodTypes();
 
       expect(chartData.labels).toContain('Test Corp (groupI)');
     });
@@ -621,9 +493,7 @@ describe('PensionCharts', () => {
 
       render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const periodTypeChart = pieCharts[1];
-      const chartData = JSON.parse(periodTypeChart.getAttribute('data-chart-data') || '{}');
+      const chartData = periodTypes();
 
       expect(chartData.labels).toContain('Normal Corp (normal)');
     });
@@ -638,9 +508,7 @@ describe('PensionCharts', () => {
 
       render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const periodTypeChart = pieCharts[1];
-      const chartData = JSON.parse(periodTypeChart.getAttribute('data-chart-data') || '{}');
+      const chartData = periodTypes();
 
       // Should default to 'normal' when undefined
       expect(chartData.labels[0]).toContain('(normal)');
@@ -669,32 +537,10 @@ describe('PensionCharts', () => {
 
       rerender(<PensionCharts contributionPeriods={updatedPeriods} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-      const periodTypeChart = pieCharts[1];
-      const chartData = JSON.parse(periodTypeChart.getAttribute('data-chart-data') || '{}');
+      const chartData = periodTypes();
 
       expect(chartData.labels).toContain('Updated Company (normal)');
       expect(chartData.labels).not.toContain('First Company (normal)');
-    });
-  });
-
-  describe('Responsive Layout', () => {
-    it('has max-width constraint on chart containers', () => {
-      const periods = [createContributionPeriod()];
-      const { container } = render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
-
-      // Check for max-w-[300px] class
-      const chartContainers = container.querySelectorAll('.max-w-\\[300px\\]');
-      expect(chartContainers.length).toBe(2);
-    });
-
-    it('centers charts within containers', () => {
-      const periods = [createContributionPeriod()];
-      const { container } = render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
-
-      // Check for mx-auto class
-      const centeredElements = container.querySelectorAll('.mx-auto');
-      expect(centeredElements.length).toBeGreaterThanOrEqual(2);
     });
   });
 
@@ -748,18 +594,14 @@ describe('PensionCharts', () => {
 
       render(<PensionCharts contributionPeriods={periods} birthDate={defaultBirthDate} />);
 
-      const pieCharts = screen.getAllByTestId('mock-pie-chart');
-
       // Contribution type chart
-      const contributionTypeChart = pieCharts[0];
-      const contributionTypeData = JSON.parse(contributionTypeChart.getAttribute('data-chart-data') || '{}');
+      const contributionTypeData = contributionTypes();
 
       // Should have all three contribution types
       expect(contributionTypeData.labels).toEqual(['Normal Employment', 'Special Conditions', 'Non-contributive']);
 
       // Period type chart
-      const periodTypeChart = pieCharts[1];
-      const periodTypeData = JSON.parse(periodTypeChart.getAttribute('data-chart-data') || '{}');
+      const periodTypeData = periodTypes();
 
       // Should have multiple period types
       expect(periodTypeData.labels.length).toBeGreaterThan(3);

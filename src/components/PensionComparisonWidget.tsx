@@ -1,4 +1,4 @@
-import { Badge, Card, CardContent, Separator } from '@pocroianu/blood-ui/preact';
+import { Badge, Card, CardContent, Separator } from '@pocroianu/ui/preact';
 import Preact, { useState, useMemo } from 'preact/compat';
 import { BarChart2, TrendingUp, TrendingDown, Minus, ChevronDown, ChevronUp, Users, Award } from 'lucide-preact';
 import { useTranslation } from '../i18n/useTranslation';

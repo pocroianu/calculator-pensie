@@ -41,7 +41,7 @@ export default defineConfig({
         manualChunks: {
           // Vendor chunks - heavy libraries
           'translations': ['ro', 'en', 'fr', 'es', 'de'].map(locale => './src/i18n/locales/' + locale + '.json'),
-          'vendor-ui': ['@pocroianu/blood-ui/preact', 'lucide-preact'],
+          'vendor-ui': ['@pocroianu/ui/preact', 'lucide-preact'],
           'vendor-preact': ['preact', 'preact/compat'],
           'vendor-i18n': ['i18next'],
           'vendor-charts': ['chart.js'],

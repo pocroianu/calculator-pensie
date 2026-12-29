@@ -1,4 +1,4 @@
-import '@pocroianu/blood-ui/styles.css';
+import '@pocroianu/ui/styles.css';
 import { StrictMode } from 'preact/compat';
 import { render } from 'preact';
 import App from './App.tsx';

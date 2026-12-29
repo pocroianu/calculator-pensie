@@ -23,7 +23,7 @@ import PrintSummary from './PrintSummary';
 import {
   AnimatedNumber, Badge, BreakdownBar, BreakdownList, BreakdownRow, Card, CardContent,
   CardHeader, CardTitle, MetricStrip, StatCard, Tabs, TabsContent, TabsList, TabsTrigger,
-} from '@pocroianu/blood-ui/preact';
+} from '@pocroianu/ui/preact';
 import { debouncedAnnounce, getProgressDescription } from '../utils/accessibility';
 
 interface Props {
@@ -228,12 +228,7 @@ const PensionStats: Preact.FC<Props> = ({
         aria-labelledby="pension-estimate-heading"
         aria-live="polite"
       >
-        <div className="estimate-face">
-          <svg className="estimate-engraving" viewBox="0 0 360 240" fill="none" aria-hidden="true">
-            {Array.from({ length: 25 }, (_, i) => (
-              <path key={i} d={`M-20 ${260 + i * 4} C155 ${130 - i * 6} 205 ${345 - i * 7} 385 ${-30 + i * 7}`} stroke="currentColor" />
-            ))}
-          </svg>
+        <div className="estimate-face pui-result" style={{ '--pui-share': typeof replacement === 'number' ? Math.min(1, Math.max(0, replacement / 200)) : 0 }}>
           <div className="relative flex items-center justify-between gap-2">
             <h2 id="pension-estimate-heading" className="flex items-center gap-2 text-sm font-semibold">
               <TrendingUp size={18} aria-hidden="true" />

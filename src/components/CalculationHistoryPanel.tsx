@@ -1,4 +1,4 @@
-import { Button, EmptyState } from '@pocroianu/blood-ui/preact';
+import { Button, EmptyState } from '@pocroianu/ui/preact';
 /**
  * Calculation History Panel Component
  *

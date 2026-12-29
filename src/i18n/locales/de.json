@@ -232,6 +232,7 @@
     }
   },
   "common": {
+    "viewData": "Daten anzeigen",
     "add": "Hinzufuegen",
     "remove": "Entfernen",
     "save": "Speichern",

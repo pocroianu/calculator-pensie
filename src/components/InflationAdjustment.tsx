@@ -1,4 +1,4 @@
-import { Switch } from '@pocroianu/blood-ui/preact';
+import { Switch } from '@pocroianu/ui/preact';
 import Preact, { useState, useMemo } from 'preact/compat';
 import { TrendingDown, AlertCircle, ChevronDown, ChevronUp, DollarSign } from 'lucide-preact';
 import { useTranslation } from '../i18n/useTranslation';
@@ -191,15 +191,19 @@ const InflationAdjustment: Preact.FC<Props> = ({
                   {projectionYears} {t('pension.inflationAdjustment.yearsLabel')}
                 </span>
               </div>
+              <div
+                className="pui-range-wrap"
+                style={{ '--pui-progress': ((projectionYears - MIN_PROJECTION_YEARS) / (MAX_PROJECTION_YEARS - MIN_PROJECTION_YEARS)) * 100 + '%' }}
+              >
               <input
                 type="range"
                 min={MIN_PROJECTION_YEARS}
                 max={MAX_PROJECTION_YEARS}
                 value={projectionYears}
                 onChange={handleProjectionYearsChange}
-                className="w-full h-2 bg-gray-200 dark:bg-dark-bg rounded-lg appearance-none cursor-pointer accent-purple-500"
                 data-testid="projection-years-slider"
               />
+              </div>
               <div className="flex justify-between text-xs text-gray-400 dark:text-dark-text-muted mt-1">
                 <span>{MIN_PROJECTION_YEARS}</span>
                 <span>{MAX_PROJECTION_YEARS}</span>

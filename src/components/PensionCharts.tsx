@@ -1,14 +1,10 @@
-import { useChartPalette } from '../hooks/useChartPalette';
 import Preact from 'preact/compat';
-import { Chart as ChartJS, ArcElement, Tooltip, Legend, type ChartOptions, TooltipItem } from 'chart.js';
-import { Pie } from './ChartCanvas';
+import { BreakdownBar } from '@pocroianu/ui/preact';
 import { ContributionPeriod } from '../types/pensionTypes';
 import { formatYears } from '../utils/formatters';
 import { useTranslation } from '../i18n/useTranslation';
 import SalaryHistoryChart from './SalaryHistoryChart';
 import CumulativePointsChart from './CumulativePointsChart';
-
-ChartJS.register(ArcElement, Tooltip, Legend);
 
 interface Props {
   contributionPeriods: ContributionPeriod[];
@@ -17,10 +13,9 @@ interface Props {
 }
 
 const PensionCharts: Preact.FC<Props> = ({ contributionPeriods, birthDate, className = '' }) => {
-  const { t } = useTranslation();
-  const palette = useChartPalette();
+  const { t, i18n } = useTranslation();
 
-  // Calculate data for contribution type pie chart
+  // Calculate data for the contribution type breakdown
   const contributionTypeData = Preact.useMemo(() => {
     const data = {
       normal: 0,
@@ -42,24 +37,14 @@ const PensionCharts: Preact.FC<Props> = ({ contributionPeriods, birthDate, class
       }
     });
 
-    return {
-      labels: ['Normal Employment', 'Special Conditions', 'Non-contributive'],
-      datasets: [
-        {
-          data: [data.normal, data.special, data.nonContributive],
-          backgroundColor: palette.primary ? [palette.primary, palette.series[3], palette.series[4]] : [
-            'rgba(59, 130, 246, 0.8)', // blue-500
-            'rgba(139, 92, 246, 0.8)',  // purple-500
-            'rgba(236, 72, 153, 0.8)',  // pink-500
-          ],
-          borderColor: [palette.primary, palette.series[3], palette.series[4]],
-          borderWidth: 1,
-        },
-      ],
-    };
-  }, [contributionPeriods, palette]);
+    return [
+      { label: 'Normal Employment', value: data.normal, color: 'var(--pui-series-1)' },
+      { label: 'Special Conditions', value: data.special, color: 'var(--pui-series-3)' },
+      { label: 'Non-contributive', value: data.nonContributive, color: 'var(--pui-series-4)' },
+    ];
+  }, [contributionPeriods]);
 
-  // Calculate data for period type pie chart
+  // Calculate data for the period type breakdown
   const periodTypeData = Preact.useMemo(() => {
     const periodData: Record<string, { years: number; label: string }> = {};
 
@@ -99,60 +84,10 @@ const PensionCharts: Preact.FC<Props> = ({ contributionPeriods, birthDate, class
       periodData[key].years += years;
     });
 
-    const colors = Object.keys(periodData).map((_, i) => palette.series[i % palette.series.length]);
+    return Object.values(periodData).map(({ label, years }) => ({ label, value: years }));
+  }, [contributionPeriods]);
 
-    return {
-      labels: Object.values(periodData).map(d => d.label),
-      datasets: [
-        {
-          data: Object.values(periodData).map(d => d.years),
-          backgroundColor: colors,
-          borderColor: colors.map(color => color || 'rgba(59, 130, 246, 1)'),
-          borderWidth: 1,
-        },
-      ],
-    };
-  }, [contributionPeriods, palette]);
-
-  const options: ChartOptions<'pie'> = {
-    responsive: true,
-    animation: false as const,
-    cutout: '62%',
-    spacing: 3,
-    plugins: {
-      legend: {
-        position: 'bottom' as const,
-        labels: {
-          padding: 16,
-          color: palette.ink,
-          boxWidth: 9,
-          boxHeight: 9,
-          usePointStyle: true,
-          font: {
-            size: 11
-          },
-          // Wrap text if too long
-          generateLabels(chart) {
-            return ChartJS.overrides.pie.plugins.legend.labels.generateLabels(chart).map(item => ({
-              ...item,
-              text: item.text.length > 25 ? item.text.slice(0, 25) + '...' : item.text,
-              fontColor: palette.ink,
-            }));
-          }
-        },
-      },
-      tooltip: {
-        ...palette.tooltip,
-        callbacks: {
-          label: function(context: TooltipItem<'pie'>) {
-            const label = context.label || '';
-            const value = context.parsed;
-            return `${label}: ${formatYears(value)} years`;
-          }
-        }
-      }
-    },
-  };
+  const years = (value: number) => `${formatYears(value)} ${t('common.years')}`;
 
   return (
     <div className={`chart-stack space-y-6 ${className}`}>
@@ -162,7 +97,7 @@ const PensionCharts: Preact.FC<Props> = ({ contributionPeriods, birthDate, class
       {/* Salary History Chart - Line chart comparing salary to national average */}
       <SalaryHistoryChart contributionPeriods={contributionPeriods} />
 
-      {/* Contribution Analysis - Pie charts */}
+      {/* Contribution Analysis - shares of total time */}
       <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm print-chart-container">
         <div className="border-b border-slate-200 bg-slate-50 p-4">
           <h3 className="font-medium text-gray-900">{t('pension.contributionAnalysis.title')}</h3>
@@ -171,15 +106,11 @@ const PensionCharts: Preact.FC<Props> = ({ contributionPeriods, birthDate, class
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div>
               <h4 className="text-sm font-medium text-gray-900 mb-4 text-center">Contribution Type Distribution</h4>
-              <div className="w-full max-w-[300px] mx-auto">
-                <Pie data={contributionTypeData} options={options} />
-              </div>
+              <BreakdownBar items={contributionTypeData} label="Contribution Type Distribution" format={years} locale={i18n.language} />
             </div>
             <div>
               <h4 className="text-sm font-medium text-gray-900 mb-4 text-center">Period Type Distribution</h4>
-              <div className="w-full max-w-[300px] mx-auto">
-                <Pie data={periodTypeData} options={options} />
-              </div>
+              <BreakdownBar items={periodTypeData} label="Period Type Distribution" format={years} locale={i18n.language} />
             </div>
           </div>
         </div>

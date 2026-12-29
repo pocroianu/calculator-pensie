@@ -232,6 +232,7 @@
     }
   },
   "common": {
+    "viewData": "Voir les données",
     "add": "Ajouter",
     "remove": "Supprimer",
     "save": "Enregistrer",

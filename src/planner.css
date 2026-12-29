@@ -11,10 +11,10 @@ html, body { overflow-x: clip }
 .planner .pui-legend { flex-wrap: wrap; gap: .25rem }
 .planner .pui-legend-right { margin-left: auto }
 .planner .pui-legend-name { white-space: normal }
-.planner h1, .estimate-amount { font-family: var(--pui-font-display) }
-.planner h1 { font-size: clamp(2rem, 3.2vw, 3rem); line-height: 1.1 }
+.planner h1, .estimate-amount { font-family: var(--pui-font-display); font-stretch: var(--pui-font-wide) }
+.planner h1 { font-size: clamp(2.1rem, 4.2vw, 3.4rem); font-weight: 700; line-height: 1.02; letter-spacing: -.055em }
 .estimate-face [role=status] * { color: inherit }
-.estimate-face [role=status] > [aria-hidden] { background: var(--pui-accent-hover) }
+.estimate-face [role=status] > [aria-hidden] { background: var(--pui-result-glow) }
 .planner .pui-tab-label { display: inline-flex; gap: .4rem; align-items: center }
 .planner .pui-card-head { margin-bottom: 1rem }
 @media (max-width: 760px) {
@@ -37,7 +37,7 @@ html, body { overflow-x: clip }
   --rule: var(--pui-line);
   --accent: var(--pui-accent);
   --wash: var(--pui-tint);
-  --lift: var(--pui-shadow-sm);
+  --lift: var(--pui-shadow-md);
   --pui-max-w: 80rem;
   font-variant-numeric: tabular-nums;
   font-family: var(--pui-font);
@@ -102,7 +102,7 @@ html, body { overflow-x: clip }
 .planner-grid > *, .results-stack > *, .overview-grid > * { min-width: 0 }
 .planner-grid .shadow-sm.border.overflow-hidden, .chart-stack > .shadow-sm, .estimate,
 .planner [role=tablist] {
-  border-radius: 17px;
+  border-radius: var(--pui-radius);
   border: 1px solid var(--rule);
   box-shadow: var(--lift);
   background: var(--paper);
@@ -113,7 +113,7 @@ html, body { overflow-x: clip }
   border-color: var(--rule);
   padding: 16px 20px;
 }
-.planner-grid :is(h2,h3), .chart-stack :is(h3,h4) { font-weight: 600; letter-spacing: -.015em }
+.planner-grid :is(h2,h3), .chart-stack :is(h3,h4) { font-weight: 650; letter-spacing: -.025em }
 .planner-grid :is(h2,h3) + svg, .planner-grid svg:has(+ h2), .planner-grid svg:has(+ h3) { color: var(--accent) }
 .planner-grid [data-testid=law-version-selector] > .p-4 + .p-4 { padding: 14px 20px }
 .input-stack label { font-weight: 500 }
@@ -127,7 +127,9 @@ html, body { overflow-x: clip }
 .input-stack :is(input,select).border-gray-300 { background: var(--canvas); border-color: var(--rule) }
 .input-stack :is(input,select):focus-visible { background: var(--paper); border-color: var(--accent) }
 .year-scale { margin-top: 6px; font-size: .75rem; color: var(--muted) }
-.year-scale input, .planner input[type=range] { width: 100%; height: 28px; display: block; cursor: pointer; accent-color: var(--accent) }
+.planner button.bg-purple-600:enabled { background: var(--pui-accent); color: var(--pui-on-accent) }
+.planner button.bg-purple-600:enabled:hover { background: var(--pui-accent-hover) }
+.planner.planner [data-testid=add-period-button] :is(kbd,span) { color: inherit }
 .input-stack [data-testid^=working-condition-selector] button {
   min-height: 46px;
   flex-wrap: wrap;
@@ -141,19 +143,17 @@ html, body { overflow-x: clip }
   color: var(--accent);
 }
 
-/* The engraved linework is decorative and never encodes a forecast. */
 .estimate { overflow: hidden; container-type: inline-size }
-.estimate-face { position: relative; background: var(--pui-accent); color: var(--pui-on-accent); padding: 20px 28px 26px; overflow: hidden }
-.estimate-engraving { position: absolute; right: 0; bottom: 0; width: 56%; color: var(--pui-on-accent); opacity: .15; pointer-events: none }
-.estimate-face h2 { color: var(--pui-on-accent) }
-.estimate-face .print-button { background: var(--pui-accent); color: var(--pui-on-accent); border-color: var(--pui-on-accent); border-radius: 10px; padding-inline: 12px }
-.estimate-face .print-button:hover { background: var(--pui-accent-hover) }
-#monthly-pension-label, .estimate-year { font-size: .875rem; color: var(--pui-on-accent) }
-.estimate-amount { font-size: clamp(2.1rem, 9cqw, 4rem); line-height: 1.12; font-weight: 600; letter-spacing: -.045em; margin: 4px 0 12px }
+.estimate-face { border-radius: 0; box-shadow: none; padding: 24px 28px 30px }
+.estimate-face h2 { color: var(--pui-result-ink) }
+.estimate-face .print-button { background: transparent; color: var(--pui-result-ink); border-color: var(--pui-result-muted); border-radius: 10px; padding-inline: 12px }
+.estimate-face .print-button:hover { background: var(--pui-result-glow) }
+#monthly-pension-label, .estimate-year { font-size: .95rem; color: var(--pui-result-muted) }
+.estimate-amount { font-size: clamp(2.3rem, 11.5cqw, 4.5rem); line-height: 1.04; font-weight: 650; letter-spacing: -.055em; margin: 6px 0 14px }
 .estimate-year { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px }
-.estimate-year strong { color: var(--pui-on-accent); font-size: 1.125rem; font-weight: 600 }
-.estimate .estimate-metrics { display: grid; gap: 0; grid-template-columns: 1fr 1fr 1.2fr; padding: 22px 0 }
-.estimate-metrics > div { border: 0; border-radius: 0; min-width: 0; padding-block: 0; display: flex; flex-direction: column; justify-content: space-between; padding-inline: 4cqw }
+.estimate-year strong { color: var(--pui-result-ink); font-size: 1.125rem; font-weight: 600 }
+.estimate .estimate-metrics { display: grid; gap: 0; border: 0; border-radius: 0; box-shadow: none; grid-template-columns: 1fr 1fr 1.2fr; padding: 0 }
+.estimate-metrics > div { border: 0; border-radius: 0; box-shadow: none; min-width: 0; padding-block: 18px; display: flex; flex-direction: column; justify-content: space-between; padding-inline: 4cqw }
 .estimate-metrics > div + div { border-left: 1px solid var(--rule) }
 .estimate-metrics .pui-stat-label { font-size: .8125rem; color: var(--muted) }
 .estimate-metrics .pui-stat-value { margin-top: 5px; font-weight: 600; letter-spacing: -.025em; font-size: clamp(1.05rem,3.8cqw,1.65rem) }
@@ -163,9 +163,9 @@ html, body { overflow-x: clip }
 .status-pair > div { border-radius: 14px; display: flex; align-items: center }
 .status-pair > .bg-a11y-neutral-bg-subtle { background: var(--paper); border-color: var(--rule); color: var(--ink) }
 .status-pair h3 { font-size: .875rem }
-.planner [role=tablist] { padding-block: 5px; border-radius: 14px }
-.planner [role=tablist] .min-w-max { padding-inline: 5px }
-.planner [role=tab] { flex: 1; justify-content: center; border-radius: 10px; padding-inline: 12px }
+.planner [role=tablist] { padding: 5px; gap: 4px; align-items: stretch; border-radius: 14px }
+.planner [role=tab] { flex: 1 1 auto; justify-content: center; align-items: center; min-height: 44px; border-radius: 10px; padding-inline: 12px }
+.planner [role=tab] .pui-tab-indicator { display: none }
 .planner [role=tab][aria-selected=true] { background: var(--wash); color: var(--accent) }
 .planner [role=tablist] .absolute.bottom-0 { display: none }
 .planner [role=tab]:focus-visible { outline-offset: -3px }
@@ -174,10 +174,10 @@ html, body { overflow-x: clip }
 .overview-grid .p-6 { padding: 18px }
 .overview-grid .justify-between { column-gap: 10px }
 .overview-grid [data-testid=pension-comparison-widget] .items-baseline { flex-wrap: wrap }
-.chart-stack .h-\[300px\] { position: relative; height: clamp(245px,28vw,345px) }
 
 .chart-metrics > div { background: var(--canvas); border: 1px solid var(--rule); border-radius: 12px; padding-inline: 5px }
 .chart-metrics .text-a11y-neutral-text-muted { color: var(--muted) }
+.chart-metrics .text-a11y-pink-text { color: var(--pui-destructive) }
 .dark .chart-metrics :is(.text-a11y-emerald-text,.text-a11y-success-text) { color: var(--pui-positive) }
 .dark .chart-metrics .text-a11y-info-text { color: var(--pui-series-1) }
 .dark .chart-metrics .text-a11y-purple-text { color: var(--pui-series-3) }
@@ -224,9 +224,18 @@ html, body { overflow-x: clip }
 .dark :is(.chart-stack,.overview-grid,.side-sheet) :is(.text-green-600,.text-green-700,.text-emerald-600,.text-emerald-700) { color: var(--pui-positive) }
 .dark :is(.chart-stack,.overview-grid,.side-sheet) :is(.text-amber-600,.text-amber-700,.text-orange-600,.text-orange-700) { color: var(--pui-warning) }
 
+/* Tokens already follow the theme, so the pale dark-mode text shades would land on surface colors. */
+.dark [class*="dark:text-amber-"] { color: var(--pui-warning) }
+.dark [class*="dark:text-orange-"] { color: var(--pui-warning) }
+.dark [class*="dark:text-blue-"] { color: var(--pui-accent) }
+.dark [class*="dark:text-emerald-"] { color: var(--pui-positive) }
+.dark [class*="dark:text-green-"] { color: var(--pui-positive) }
+.dark [class*="dark:text-purple-"] { color: var(--pui-series-3) }
+.dark [class*="dark:text-red-"] { color: var(--pui-destructive) }
+.dark [class*="dark:text-gray-"] { color: var(--pui-ink) }
 
-
-
+.dark .planner .bg-violet-50 { background-color: var(--pui-soft) }
+.dark .planner .text-violet-700 { color: var(--pui-series-3) }
 .dark .status-pair svg { color: currentColor }
 
 @media (max-width: 1150px) {
@@ -240,17 +249,18 @@ html, body { overflow-x: clip }
   .status-pair { order: -1 }
 }
 @media (max-width: 639px) {
+  .planner [data-testid=add-period-button] > :is(kbd,span) { display: none }
+  .result-column .text-xs { overflow-wrap: break-word }
   .quick-tools { width: 100%; justify-content: space-between }
   .planner .quick-tools > button, .planner .quick-tools button[aria-haspopup] { min-width: 44px; min-height: 44px; justify-content: center }
   .masthead > div { gap: 6px; padding-block: 10px 6px }
-  .workspace-actions { width: 100%; gap: 6px }
+  .workspace-actions { width: 100%; gap: 6px; align-items: stretch }
   .planner .workspace-actions > button { flex: 1; font-size: .75rem; padding: 8px 6px; justify-content: center; flex-direction: column }
   .planner .workspace-actions > button span { font-size: inherit; line-height: 1.3 }
   .estimate-face { padding: 16px 18px 21px }
   .estimate-face .print-button span, .planner [role=tab] > [aria-hidden=true] { display: none }
-  .estimate-engraving { opacity: .12 }
-  .estimate-metrics { padding-block: 16px }
-  .estimate-metrics > div { padding-inline: 3cqw }
+  .estimate-metrics > div { padding: 14px 18px }
+  .estimate-note { padding-inline: 18px }
   .estimate-metrics .pui-stat-label { font-size: .75rem }
   .estimate-metrics small { font-size: .75rem }
   .status-pair { grid-template-columns: minmax(0,1fr); gap: 8px }
@@ -262,8 +272,8 @@ html, body { overflow-x: clip }
   .planner-grid [data-testid=law-version-selector] .items-center.justify-between { flex-wrap: wrap; gap: 6px }
 }
 @media (max-width: 400px) {
-  .estimate .estimate-metrics { grid-template-columns: 1fr 1fr; row-gap: 14px }
-  .estimate-metrics > div:last-child { grid-column: 1/-1; border: 0; flex-direction: row; align-items: center; gap: 10px }
+  .estimate .estimate-metrics { grid-template-columns: 1fr 1fr }
+  .estimate-metrics > div:last-child { grid-column: 1/-1; border: 0; border-top: 1px solid var(--rule); flex-direction: row; align-items: center; gap: 10px }
   .estimate-metrics .pui-stat-value { margin: 0 }
   .estimate-metrics small { display: inline }
   .input-stack [data-testid^=working-condition-selector] { grid-template-columns: minmax(0,1fr) }
@@ -279,7 +289,6 @@ html, body { overflow-x: clip }
   }
 }
 @media print {
-  .estimate-engraving { display: none }
   .estimate-amount { font-size: 22pt; font-weight: bold }
   .estimate-metrics { display: flex; justify-content: space-between }
 }

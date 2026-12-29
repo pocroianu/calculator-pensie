@@ -11,6 +11,8 @@
 
 import {
   Chart as ChartJS,
+  LineController,
+  PieController,
   CategoryScale,
   LinearScale,
   PointElement,
@@ -28,6 +30,8 @@ import { getWorkingConditionMultiplier } from './pensionCalculations';
 
 // Ensure Chart.js components are registered
 ChartJS.register(
+  LineController,
+  PieController,
   CategoryScale,
   LinearScale,
   PointElement,
