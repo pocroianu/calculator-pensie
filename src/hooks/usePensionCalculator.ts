@@ -12,7 +12,7 @@ import { useLocalStorage } from './useLocalStorage';
 import { VPR_CONFIG_STORAGE_KEY } from '../config/vprConfig';
 import { clearGapAnalysisCache } from '../utils/gapAnalysis';
 import { useLawVersion } from './useLawVersion';
-import { createBlankInputs, createSampleInputs, hasSavedInputs, withoutSampleData } from '../utils/sampleData';
+import { createBlankInputs, createSampleInputs, hasSavedInputs, refreshSample, withoutSampleData } from '../utils/sampleData';
 
 const DEFAULT_INPUTS: PensionInputs = createBlankInputs();
 
@@ -30,11 +30,15 @@ export type { PensionDetails } from '../types/pensionTypes';
 
 export const usePensionCalculator = () => {
   // Use localStorage for persistent storage with debounced saving
-  const [inputs, setInputs, isStorageLoaded] = useLocalStorage<PensionInputs>(
+  const [saved, saveInputs, isStorageLoaded] = useLocalStorage<PensionInputs>(
     STORAGE_KEY,
     DEFAULT_INPUTS,
     SAVE_DEBOUNCE_DELAY
   );
+
+  const [preview, setPreview] = useState<PensionInputs | null>(null);
+  const inputs = useMemo(() => preview ?? refreshSample(saved), [preview, saved]);
+  const isPreview = preview !== null;
 
   // Someone with saved data goes straight to it. Everyone else chooses how to start.
   const [hasStarted, setHasStarted] = useState(hasSavedInputs);
@@ -115,25 +119,29 @@ export const usePensionCalculator = () => {
   }, [inputs, validationResult.hasOverlaps, vprVersion, lawVersion.isHistoricalVersion, lawVersion.parameters]);
 
   const handleInputChange = useCallback(<K extends keyof PensionInputs>(field: K, value: PensionInputs[K]) => {
-    setInputs(prev => ({
-      ...prev,
-      [field]: value
-    }));
-  }, [setInputs]);
+    if (isPreview) {
+      setPreview(prev => prev && { ...prev, [field]: value });
+    } else {
+      saveInputs(prev => ({ ...refreshSample(prev), [field]: value }));
+    }
+  }, [isPreview, saveInputs]);
+
+  const previewSample = useCallback(() => setPreview(createSampleInputs()), []);
+  const closePreview = useCallback(() => setPreview(null), []);
 
   const startBlank = useCallback(() => {
-    setInputs(createBlankInputs());
+    saveInputs(createBlankInputs());
     setHasStarted(true);
-  }, [setInputs]);
+  }, [saveInputs]);
 
   const startWithSample = useCallback(() => {
-    setInputs(createSampleInputs());
+    saveInputs(createSampleInputs());
     setHasStarted(true);
-  }, [setInputs]);
+  }, [saveInputs]);
 
   const removeSample = useCallback(() => {
-    setInputs(withoutSampleData);
-  }, [setInputs]);
+    saveInputs(withoutSampleData);
+  }, [saveInputs]);
 
   // Function to trigger VPR recalculation (used when VPR is updated in the same tab)
   const refreshVPR = useCallback(() => {
@@ -164,6 +172,9 @@ export const usePensionCalculator = () => {
     hasOverlaps: validationResult.hasOverlaps,
     isStorageLoaded,
     hasStarted,
+    isPreview,
+    previewSample,
+    closePreview,
     startBlank,
     startWithSample,
     removeSample,

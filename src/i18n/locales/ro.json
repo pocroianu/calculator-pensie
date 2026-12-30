@@ -75,7 +75,7 @@
         },
         "stabilityPoints": {
           "question": "Ce sunt punctele de stabilitate?",
-          "answer": "Punctele de stabilitate recompensează angajarea pe termen lung. Câștigi 0.5 puncte pentru fiecare an lucrat peste perioada minimă de contribuție de 15 ani, până la perioada completă de contribuție de 35 ani."
+          "answer": "Primești puncte de stabilitate după 25 de ani de contribuții. Pentru anii 26–30 primești 0,5 puncte pe an, pentru anii 31–35 câte 0,75, iar după 35 de ani câte 1 punct pe an."
         },
         "nonContributive": {
           "question": "Ce sunt perioadele necontributive?",
@@ -109,7 +109,7 @@
       "workingCondition": "Selectați condițiile de muncă pentru această perioadă. Condițiile speciale acordă puncte bonus: Grupa II +25%, Grupa I +50%, Speciale +50%.",
       "nonContributiveType": "Tipul perioadei necontributive. Diferite tipuri câștigă rate diferite de puncte pe an.",
       "contributionPoints": "Puncte câștigate în funcție de salariul comparat cu media națională. Salariu mai mare = mai multe puncte.",
-      "stabilityPoints": "Puncte bonus pentru angajare pe termen lung. Câștigate pentru anii peste minimul de 15 ani, până la 35 ani.",
+      "stabilityPoints": "Primești puncte de stabilitate după 25 de ani de contribuții. Pentru anii 26–30 primești 0,5 puncte pe an, pentru anii 31–35 câte 0,75, iar după 35 de ani câte 1 punct pe an.",
       "totalPoints": "Suma tuturor punctelor: contribuție + stabilitate + necontributive. Înmulțită cu 81.03 RON pentru a obține pensia."
     }
   },
@@ -799,7 +799,7 @@
       "title": "Progres bonus de stabilitate",
       "tier1": "Nivel 1 (26-30 ani)",
       "tier2": "Nivel 2 (31-35 ani)",
-      "tier3": "Nivel 3 (36-40 ani)",
+      "tier3": "Nivel 3 (36+ ani)",
       "overallProgress": "Progres general stabilitate",
       "minimumRequired": "Contribuție minimă necesară",
       "needMoreYears": "Mai aveți nevoie de {{years}} ani de contribuții pentru a începe să câștigați puncte de stabilitate.",
@@ -1210,6 +1210,8 @@
       "title": "Acesta este un exemplu",
       "text": "Persoana, angajatorii și salariile sunt inventate. Poți modifica orice ca să vezi cum se schimbă suma.",
       "mixed": "Calculul include încă angajatori din exemplu",
+      "preview": "Poți modifica exemplul fără să îți schimbi datele. Modificările din exemplu nu se salvează.",
+      "back": "Înapoi la datele mele",
       "mixedText": "Scoate-i ca să rămână doar datele tale.",
       "useMine": "Folosește datele mele",
       "remove": "Scoate exemplul",

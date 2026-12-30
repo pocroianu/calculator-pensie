@@ -1,5 +1,7 @@
+import { calculateMonthlyPension, calculateMonthlyPensionWithLawVersion, cumulativePointsByYear } from '../pensionCalculations';
+import { LAW_VERSIONS } from '../../config/lawVersionsConfig';
 import {
-  createBlankInputs, createSampleInputs, hasSampleData, isOnlySampleData, withoutSampleData,
+  createBlankInputs, createSampleInputs, hasSampleData, isOnlySampleData, refreshSample, withoutSampleData,
 } from '../sampleData';
 import { formatPeriodLength, getPeriodLength, isPeriodComplete } from '../periodDisplay';
 import type { ContributionPeriod } from '../../types/pensionTypes';
@@ -9,10 +11,36 @@ const job: ContributionPeriod = {
 };
 
 describe('sample data', () => {
+  it('uses 30 paid years with consistent points and a plausible example estimate', () => {
+    const { contributionPeriods, birthDate } = createSampleInputs();
+    const result = calculateMonthlyPension(contributionPeriods, birthDate);
+    expect(result.details.totalContributiveYears).toBe(30);
+    expect(result.details.stabilityPoints).toBe(2.5);
+    expect(result.monthlyPension).toBeGreaterThan(2000);
+    expect(result.monthlyPension).toBeLessThan(3500);
+    expect(calculateMonthlyPensionWithLawVersion(contributionPeriods, '1965-08-26', LAW_VERSIONS[0].parameters).details.stabilityPoints).toBe(2.5);
+    const rows = cumulativePointsByYear(contributionPeriods);
+    expect(rows.find(row => row.year === 2020)?.stabilityPoints).toBe(0);
+    expect(rows.find(row => row.year === 2021)?.stabilityPoints).toBe(0.5);
+    expect(rows[rows.length - 1]).toMatchObject({ stabilityPoints: result.details.stabilityPoints, totalPoints: 32.56 });
+  });
+
   it('recognises the untouched example', () => {
     expect(hasSampleData(createSampleInputs())).toBe(true);
     expect(isOnlySampleData(createSampleInputs())).toBe(true);
     expect(hasSampleData(createBlankInputs())).toBe(false);
+  });
+
+  it('refreshes only untouched legacy examples', () => {
+    const old = createSampleInputs();
+    old.contributionPeriods = [
+      { fromDate: '1990-09-01', toDate: '1994-06-30', nonContributiveType: 'university' },
+      { fromDate: '1994-07-01', toDate: '2012-12-31', company: 'Exemplu Angajator 1', monthlyGrossSalary: 6000, workingCondition: 'normal' },
+      { fromDate: '2013-01-01', toDate: '2025-11-05', company: 'Exemplu Angajator 2', monthlyGrossSalary: 10000, workingCondition: 'normal' },
+    ];
+    expect(refreshSample(old)).toEqual(createSampleInputs());
+    old.contributionPeriods[1].monthlyGrossSalary = 6200;
+    expect(refreshSample(old)).toBe(old);
   });
 
   it('recognises an example saved on an earlier day', () => {

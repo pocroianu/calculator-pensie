@@ -225,16 +225,16 @@ const generateStabilityRecommendations = (
   }
 
   const tiers: TierTarget[] = [
-    { id: 'tier1', start: TIER1_START, end: TIER1_END, pointsPerYear: TIER1_POINTS, tierName: '1' },
-    { id: 'tier2', start: TIER2_START, end: TIER2_END, pointsPerYear: TIER2_POINTS, tierName: '2' },
-    { id: 'tier3', start: TIER3_START, end: TIER3_END, pointsPerYear: TIER3_POINTS, tierName: '3' },
+    { id: 'tier1', start: TIER1_START - 1, end: TIER1_END, pointsPerYear: TIER1_POINTS, tierName: '1' },
+    { id: 'tier2', start: TIER2_START - 1, end: TIER2_END, pointsPerYear: TIER2_POINTS, tierName: '2' },
+    { id: 'tier3', start: TIER3_START - 1, end: TIER3_END, pointsPerYear: TIER3_POINTS, tierName: '3' },
   ];
 
   for (const tier of tiers) {
     if (totalContributiveYears < tier.start) {
       // Not yet reached this tier
       const yearsToTier = Math.ceil(tier.start - totalContributiveYears);
-      const tierYears = tier.end - tier.start + 1;
+      const tierYears = Number.isFinite(tier.end) ? tier.end - tier.start : 1;
       const potentialPoints = tierYears * tier.pointsPerYear;
       const potentialPension = potentialPoints * vpr;
 
@@ -264,7 +264,7 @@ const generateStabilityRecommendations = (
 
       // Only show the next tier to reach, not all future tiers
       break;
-    } else if (totalContributiveYears >= tier.start && totalContributiveYears <= tier.end) {
+    } else if (totalContributiveYears >= tier.start && totalContributiveYears < tier.end && Number.isFinite(tier.end)) {
       // Currently in this tier - show progress to completion
       const yearsRemaining = Math.ceil(tier.end - totalContributiveYears);
       if (yearsRemaining > 0) {
@@ -291,7 +291,7 @@ const generateStabilityRecommendations = (
           },
           progress: {
             current: Math.round((totalContributiveYears - tier.start) * 10) / 10,
-            target: tier.end - tier.start + 1,
+            target: tier.end - tier.start,
             unit: 'common.years',
           },
         });
@@ -302,7 +302,7 @@ const generateStabilityRecommendations = (
   }
 
   // If past all tiers, show congratulatory message
-  if (totalContributiveYears > TIER3_END) {
+  if (totalContributiveYears >= TIER3_START - 1) {
     recommendations.push({
       id: 'stability-max',
       category: 'stability',

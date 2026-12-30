@@ -75,7 +75,7 @@
         },
         "stabilityPoints": {
           "question": "Was sind Stabilitaetspunkte?",
-          "answer": "Stabilitaetspunkte belohnen langfristige Beschaeftigung. Sie erhalten 0,5 Punkte fuer jedes Arbeitsjahr ueber der Mindestbeitragszeit von 15 Jahren, bis zur vollstaendigen Beitragszeit von 35 Jahren."
+          "answer": "Nach 25 Beitragsjahren erhalten Sie in den Jahren 26–30 jährlich 0,5 Punkte, in den Jahren 31–35 jeweils 0,75 und danach jährlich 1 Punkt."
         },
         "nonContributive": {
           "question": "Was sind beitragsfreie Zeitraeume?",
@@ -109,7 +109,7 @@
       "workingCondition": "Waehlen Sie die Arbeitsbedingungen fuer diesen Zeitraum. Sonderbedingungen gewaehren Bonuspunkte: Grupa II +25%, Grupa I +50%, Sonderbedingungen +50%.",
       "nonContributiveType": "Die Art des beitragsfreien Zeitraums. Verschiedene Typen erhalten unterschiedliche Punktsaetze pro Jahr.",
       "contributionPoints": "Punkte, die basierend auf Ihrem Gehalt im Vergleich zum nationalen Durchschnitt verdient werden. Hoeheres Gehalt = mehr Punkte.",
-      "stabilityPoints": "Bonuspunkte fuer langfristige Beschaeftigung. Verdient fuer Jahre ueber dem 15-Jahres-Minimum, bis zu 35 Jahren.",
+      "stabilityPoints": "Nach 25 Beitragsjahren erhalten Sie in den Jahren 26–30 jährlich 0,5 Punkte, in den Jahren 31–35 jeweils 0,75 und danach jährlich 1 Punkt.",
       "totalPoints": "Die Summe aller Ihrer Punkte: Beitrag + Stabilitaet + beitragsfrei. Multipliziert mit 81,03 RON fuer Ihre Rente."
     }
   },
@@ -793,7 +793,7 @@
       "title": "Stabilitaetsbonus-Fortschritt",
       "tier1": "Stufe 1 (26-30 Jahre)",
       "tier2": "Stufe 2 (31-35 Jahre)",
-      "tier3": "Stufe 3 (36-40 Jahre)",
+      "tier3": "Stufe 3 (36+ Jahre)",
       "overallProgress": "Gesamtfortschritt Stabilitaet",
       "minimumRequired": "Mindestbeitrag erforderlich",
       "needMoreYears": "Sie benoetigen noch {{years}} Beitragsjahre, um Stabilitaetspunkte zu sammeln.",
@@ -1118,6 +1118,8 @@
       "title": "Das ist ein Beispiel",
       "text": "Person, Arbeitgeber und Gehälter sind erfunden. Ändern Sie etwas, um zu sehen, wie sich der Betrag bewegt.",
       "mixed": "Die Schätzung enthält noch Arbeitgeber aus dem Beispiel",
+      "preview": "Ihre Daten bleiben erhalten. Änderungen an diesem Beispiel werden nicht gespeichert.",
+      "back": "Zurück zu meinen Daten",
       "mixedText": "Entfernen Sie diese, damit nur Ihre Daten zählen.",
       "useMine": "Meine Daten verwenden",
       "remove": "Beispiel entfernen",

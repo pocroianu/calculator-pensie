@@ -75,6 +75,20 @@ describe('Pension Calculations', () => {
   describe('calculateStabilityPoints', () => {
     const birthDate = '1990-01-01';
 
+    it.each([
+      ['2024-12-31', 0], ['2025-01-01', 0.00139], ['2025-01-31', 0.04167],
+      ['2029-12-31', 2.5], ['2030-06-30', 2.875], ['2034-12-31', 6.25], ['2040-12-31', 12.25],
+    ] as const)('awards stability by paid service through %s', (toDate, expected) => {
+      const job = { fromDate: '2000-01-01', toDate, monthlyGrossSalary: 3000 };
+      expect(calculateStabilityPoints([job], '1960-01-01')).toBeCloseTo(expected, 5);
+      expect(calculateStabilityPoints([
+        { ...job, fromDate: '2010-03-16' },
+        { ...job, toDate: '2010-03-15' },
+        { fromDate: '1990-01-01', toDate: '1994-12-31', nonContributiveType: 'university' },
+        { fromDate: '1995-01-01', toDate: '1999-12-31', monthlyGrossSalary: 0 },
+      ], '1978-04-04')).toBeCloseTo(expected, 5);
+    });
+
     it('should calculate stability points for different tiers', () => {
       const periods: ContributionPeriod[] = [
         {

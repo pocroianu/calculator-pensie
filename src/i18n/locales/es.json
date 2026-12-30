@@ -75,7 +75,7 @@
         },
         "stabilityPoints": {
           "question": "¿Qué son los puntos de estabilidad?",
-          "answer": "Los puntos de estabilidad recompensan el empleo a largo plazo. Gana 0.5 puntos por cada año trabajado más allá del período mínimo de contribución de 15 años, hasta el período completo de contribución de 35 años."
+          "answer": "Tras 25 años cotizados, se obtienen 0,5 puntos anuales del año 26 al 30, 0,75 del 31 al 35 y 1 punto por año a partir del 36."
         },
         "nonContributive": {
           "question": "¿Qué son los períodos no contributivos?",
@@ -109,7 +109,7 @@
       "workingCondition": "Seleccione las condiciones de trabajo para este período. Las condiciones especiales otorgan puntos de bonificación: Grupa II +25%, Grupa I +50%, Especiales +50%.",
       "nonContributiveType": "El tipo de período no contributivo. Diferentes tipos generan diferentes tasas de puntos por año.",
       "contributionPoints": "Puntos ganados en base a su salario comparado con el promedio nacional. Mayor salario = más puntos.",
-      "stabilityPoints": "Puntos de bonificación por empleo a largo plazo. Se ganan por años más allá del mínimo de 15 años, hasta 35 años.",
+      "stabilityPoints": "Tras 25 años cotizados, se obtienen 0,5 puntos anuales del año 26 al 30, 0,75 del 31 al 35 y 1 punto por año a partir del 36.",
       "totalPoints": "La suma de todos sus puntos: contribución + estabilidad + no contributivos. Multiplicados por 81.03 RON para obtener su pensión."
     }
   },
@@ -793,7 +793,7 @@
       "title": "Progreso de Bonificación por Estabilidad",
       "tier1": "Nivel 1 (26-30 años)",
       "tier2": "Nivel 2 (31-35 años)",
-      "tier3": "Nivel 3 (36-40 años)",
+      "tier3": "Nivel 3 (36+ años)",
       "overallProgress": "Progreso General de Estabilidad",
       "minimumRequired": "Contribución Mínima Requerida",
       "needMoreYears": "Necesita {{years}} años más de contribuciones para comenzar a ganar puntos de estabilidad.",
@@ -1118,6 +1118,8 @@
       "title": "Esto es un ejemplo",
       "text": "La persona, las empresas y los salarios son inventados. Cambia lo que quieras para ver cómo varía el importe.",
       "mixed": "La estimación aún incluye empresas del ejemplo",
+      "preview": "Tus datos se mantienen intactos. Los cambios en este ejemplo son temporales.",
+      "back": "Volver a mis datos",
       "mixedText": "Quítalas para que solo cuenten tus datos.",
       "useMine": "Usar mis datos",
       "remove": "Quitar el ejemplo",

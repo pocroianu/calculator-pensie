@@ -75,7 +75,7 @@
         },
         "stabilityPoints": {
           "question": "What are stability points?",
-          "answer": "Stability points reward long-term employment. You earn 0.5 points for every year worked beyond the minimum contribution period of 15 years, up to the complete contribution period of 35 years."
+          "answer": "Stability points start after 25 years of contributions. Years 26–30 earn 0.5 points per year, years 31–35 earn 0.75, and each year after 35 earns 1 point."
         },
         "nonContributive": {
           "question": "What are non-contributive periods?",
@@ -109,7 +109,7 @@
       "workingCondition": "Select the working conditions for this period. Special conditions grant bonus points: Group II +25%, Group I +50%, Special +50%.",
       "nonContributiveType": "The type of non-contributive period. Different types earn different point rates per year.",
       "contributionPoints": "Points earned based on your salary compared to the national average. Higher salary = more points.",
-      "stabilityPoints": "Bonus points for long-term employment. Earned for years beyond the 15-year minimum, up to 35 years.",
+      "stabilityPoints": "Stability points start after 25 years of contributions. Years 26–30 earn 0.5 points per year, years 31–35 earn 0.75, and each year after 35 earns 1 point.",
       "totalPoints": "The sum of all your points: contribution + stability + non-contributive. Multiplied by 81.03 RON to get your pension."
     }
   },
@@ -799,7 +799,7 @@
       "title": "Stability bonus progress",
       "tier1": "Tier 1 (26-30 years)",
       "tier2": "Tier 2 (31-35 years)",
-      "tier3": "Tier 3 (36-40 years)",
+      "tier3": "Tier 3 (36+ years)",
       "overallProgress": "Overall stability progress",
       "minimumRequired": "Minimum contribution required",
       "needMoreYears": "You need {{years}} more years of contributions to start earning stability points.",
@@ -1210,6 +1210,8 @@
       "title": "This is an example",
       "text": "The person, employers and salaries are made up. Change anything to see how the amount moves.",
       "mixed": "Your estimate still includes example employers",
+      "preview": "Try changes here without affecting your data. Changes to this example are temporary.",
+      "back": "Back to my data",
       "mixedText": "Remove them so only your own data counts.",
       "useMine": "Use my data",
       "remove": "Remove the example",

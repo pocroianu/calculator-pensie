@@ -26,7 +26,7 @@ import {
 } from 'chart.js';
 import { ContributionPeriod } from '../types/pensionTypes';
 import { getAverageSalaryForYear } from '../data/historicalSalaries';
-import { getWorkingConditionMultiplier } from './pensionCalculations';
+import { cumulativePointsByYear } from './pensionCalculations';
 
 // Ensure Chart.js components are registered
 ChartJS.register(
@@ -73,20 +73,6 @@ export interface PdfChartImages {
   /** Salary history line chart */
   salaryHistoryChart?: ChartImageData;
 }
-
-// Non-contributive points per year for each type
-const NON_CONTRIBUTIVE_POINTS_PER_YEAR: Record<string, number> = {
-  military: 0.25,
-  university: 0.25,
-  childCare: 0.25,
-  medical: 0.20,
-};
-
-// Stability points configuration
-const MINIMUM_CONTRIBUTION_YEARS = 15;
-const TIER1_POINTS = 0.50;
-const TIER2_POINTS = 0.75;
-const TIER3_POINTS = 1.00;
 
 /**
  * Renders a Chart.js chart to an offscreen canvas and returns the image as base64
@@ -139,124 +125,16 @@ function renderChartToImage(
  */
 export function generateCumulativePointsChart(
   contributionPeriods: ContributionPeriod[],
-  birthDate: string,
+  _birthDate: string,
   t: TranslateFunction
 ): ChartImageData | null {
-  const validPeriods = contributionPeriods.filter(
-    period => period.fromDate && period.toDate
-  );
-
-  if (validPeriods.length === 0) return null;
-
-  // Find the date range
-  const allDates = validPeriods.flatMap(p => [
-    new Date(p.fromDate),
-    new Date(p.toDate)
-  ]);
-  const minYear = Math.min(...allDates.map(d => d.getFullYear()));
-  const maxYear = Math.max(...allDates.map(d => d.getFullYear()));
-
-  // Calculate points accumulation per year
-  const yearlyData: Map<number, {
-    contributionPoints: number;
-    stabilityPoints: number;
-    nonContributivePoints: number;
-    contributiveYears: number;
-  }> = new Map();
-
-  for (let year = minYear; year <= maxYear; year++) {
-    yearlyData.set(year, {
-      contributionPoints: 0,
-      stabilityPoints: 0,
-      nonContributivePoints: 0,
-      contributiveYears: 0,
-    });
-  }
-
-  // Process each period
-  validPeriods.forEach(period => {
-    const startDate = new Date(period.fromDate);
-    const endDate = new Date(period.toDate);
-    const startYear = startDate.getFullYear();
-    const endYear = endDate.getFullYear();
-
-    for (let year = startYear; year <= endYear; year++) {
-      if (!yearlyData.has(year)) continue;
-
-      let monthsInYear: number;
-      if (year === startYear && year === endYear) {
-        monthsInYear = endDate.getMonth() - startDate.getMonth() + 1;
-      } else if (year === startYear) {
-        monthsInYear = 12 - startDate.getMonth();
-      } else if (year === endYear) {
-        monthsInYear = endDate.getMonth() + 1;
-      } else {
-        monthsInYear = 12;
-      }
-
-      const yearFraction = monthsInYear / 12;
-      const current = yearlyData.get(year)!;
-
-      if (period.nonContributiveType) {
-        const pointsPerYear = NON_CONTRIBUTIVE_POINTS_PER_YEAR[period.nonContributiveType] || 0;
-        current.nonContributivePoints += pointsPerYear * yearFraction;
-      } else if (period.monthlyGrossSalary) {
-        const averageSalary = getAverageSalaryForYear(year);
-        const basePoints = (period.monthlyGrossSalary / averageSalary) * yearFraction;
-        const multiplier = getWorkingConditionMultiplier(period.workingCondition);
-        current.contributionPoints += basePoints * multiplier;
-        current.contributiveYears += yearFraction;
-      }
-
-      yearlyData.set(year, current);
-    }
-  });
-
-  // Build cumulative totals
-  let cumulativeContribution = 0;
-  let cumulativeStability = 0;
-  let cumulativeNonContributive = 0;
-  let cumulativeContributiveYears = 0;
-  const birthYear = birthDate ? new Date(birthDate).getFullYear() : 1980;
-
-  const labels: string[] = [];
-  const totalPoints: number[] = [];
-  const contributionPoints: number[] = [];
-  const stabilityPoints: number[] = [];
-  const nonContributivePoints: number[] = [];
-
-  for (let year = minYear; year <= maxYear; year++) {
-    const yearData = yearlyData.get(year)!;
-
-    cumulativeContribution += yearData.contributionPoints;
-    cumulativeNonContributive += yearData.nonContributivePoints;
-    cumulativeContributiveYears += yearData.contributiveYears;
-
-    if (cumulativeContributiveYears > MINIMUM_CONTRIBUTION_YEARS) {
-      const age = year - birthYear;
-      let yearStabilityPoints = 0;
-
-      if (age >= 26 && age <= 30) {
-        yearStabilityPoints = yearData.contributiveYears * TIER1_POINTS;
-      } else if (age >= 31 && age <= 35) {
-        yearStabilityPoints = yearData.contributiveYears * TIER2_POINTS;
-      } else if (age >= 36) {
-        yearStabilityPoints = yearData.contributiveYears * TIER3_POINTS;
-      }
-
-      cumulativeStability += yearStabilityPoints;
-    }
-
-    labels.push(year.toString());
-    contributionPoints.push(Math.round(cumulativeContribution * 100) / 100);
-    stabilityPoints.push(Math.round(cumulativeStability * 100) / 100);
-    nonContributivePoints.push(Math.round(cumulativeNonContributive * 100) / 100);
-    totalPoints.push(
-      Math.round((cumulativeContribution + cumulativeStability + cumulativeNonContributive) * 100) / 100
-    );
-  }
-
-  if (labels.length === 0) return null;
+  const rows = cumulativePointsByYear(contributionPeriods);
+  if (!rows.length) return null;
+  const labels = rows.map(row => String(row.year));
+  const totalPoints = rows.map(row => row.totalPoints);
+  const contributionPoints = rows.map(row => row.contributionPoints);
+  const stabilityPoints = rows.map(row => row.stabilityPoints);
+  const nonContributivePoints = rows.map(row => row.nonContributivePoints);
 
   const config: ChartConfiguration = {
     type: 'line',

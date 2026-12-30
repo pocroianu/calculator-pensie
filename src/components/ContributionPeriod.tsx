@@ -245,7 +245,7 @@ const ContributionPeriod: Preact.FC<Props> = ({
                 <label htmlFor={`period-${index}-salary`}>{t('pension.contributionPeriods.monthlyGrossSalary')}</label>
                 <div className="salary-field">
                   <input id={`period-${index}-salary`} type="number" value={period.monthlyGrossSalary || ''}
-                    onChange={e => handleChange('monthlyGrossSalary', Number(e.currentTarget.value))}
+                    onInput={e => handleChange('monthlyGrossSalary', Number(e.currentTarget.value))}
                     min={0} required inputMode="numeric" pattern="[0-9]*"
                     data-testid={`salary-input-${index}`} aria-invalid={hasSalaryError}
                     aria-describedby={`period-${index}-salary-hint${hasSalaryError ? ` period-${index}-salary-error` : ''}`}

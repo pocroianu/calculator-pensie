@@ -75,7 +75,7 @@
         },
         "stabilityPoints": {
           "question": "Que sont les points de stabilite ?",
-          "answer": "Les points de stabilite recompensent l'emploi a long terme. Vous gagnez 0,5 point pour chaque annee travaillee au-dela de la periode minimale de cotisation de 15 ans, jusqu'a la periode complete de cotisation de 35 ans."
+          "answer": "Après 25 ans de cotisations, vous gagnez 0,5 point par an de la 26e à la 30e année, 0,75 de la 31e à la 35e, puis 1 point par an."
         },
         "nonContributive": {
           "question": "Que sont les periodes non contributives ?",
@@ -109,7 +109,7 @@
       "workingCondition": "Selectionnez les conditions de travail pour cette periode. Les conditions speciales accordent des points bonus : Grupa II +25%, Grupa I +50%, Speciales +50%.",
       "nonContributiveType": "Le type de periode non contributive. Les differents types rapportent des taux de points differents par an.",
       "contributionPoints": "Points gagnes en fonction de votre salaire par rapport a la moyenne nationale. Salaire plus eleve = plus de points.",
-      "stabilityPoints": "Points bonus pour l'emploi a long terme. Gagnes pour les annees au-dela du minimum de 15 ans, jusqu'a 35 ans.",
+      "stabilityPoints": "Après 25 ans de cotisations, vous gagnez 0,5 point par an de la 26e à la 30e année, 0,75 de la 31e à la 35e, puis 1 point par an.",
       "totalPoints": "La somme de tous vos points : cotisation + stabilite + non contributifs. Multipliee par 81,03 RON pour obtenir votre pension."
     }
   },
@@ -793,7 +793,7 @@
       "title": "Progression du Bonus de Stabilite",
       "tier1": "Palier 1 (26-30 ans)",
       "tier2": "Palier 2 (31-35 ans)",
-      "tier3": "Palier 3 (36-40 ans)",
+      "tier3": "Palier 3 (36+ ans)",
       "overallProgress": "Progression Generale de Stabilite",
       "minimumRequired": "Cotisation Minimale Requise",
       "needMoreYears": "Vous avez besoin de {{years}} annees de cotisations supplementaires pour commencer a gagner des points de stabilite.",
@@ -1118,6 +1118,8 @@
       "title": "Ceci est un exemple",
       "text": "La personne, les employeurs et les salaires sont inventés. Modifiez ce que vous voulez pour voir le montant changer.",
       "mixed": "L’estimation contient encore des employeurs d’exemple",
+      "preview": "Vos données restent intactes. Les modifications de cet exemple sont temporaires.",
+      "back": "Retour à mes données",
       "mixedText": "Retirez-les pour ne garder que vos données.",
       "useMine": "Utiliser mes données",
       "remove": "Retirer l’exemple",

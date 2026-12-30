@@ -56,6 +56,7 @@ const PensionCalculator = forwardRef<PensionCalculatorRef, PensionCalculatorProp
     vprInfo,
     lawVersion,
     hasStarted,
+    isPreview, previewSample, closePreview,
     startBlank,
     startWithSample,
     removeSample,
@@ -84,8 +85,8 @@ const PensionCalculator = forwardRef<PensionCalculatorRef, PensionCalculatorProp
   }, []);
   const afterStart = useRef<AfterStart | null>(null);
 
-  const isSample = hasSampleData(inputs);
-  const isOnlySample = isOnlySampleData(inputs);
+  const isSample = isPreview || hasSampleData(inputs);
+  const isOnlySample = isPreview || isOnlySampleData(inputs);
 
   const start = useCallback((load: () => void, next: AfterStart) => {
     requireLegal(() => {
@@ -147,7 +148,9 @@ const PensionCalculator = forwardRef<PensionCalculatorRef, PensionCalculatorProp
   }, [handleReplace, inputs]);
 
   const handleRemoveSample = () => {
-    if (isOnlySample) {
+    if (isPreview) {
+      start(closePreview, 'top');
+    } else if (isOnlySample) {
       start(startBlank, 'birthDate');
     } else {
       removeSample();
@@ -193,57 +196,68 @@ const PensionCalculator = forwardRef<PensionCalculatorRef, PensionCalculatorProp
     <section className="workspace" aria-label={t('pension.title')}>
       <div className="workspace-heading print:hidden">
         <h1 ref={headingRef} tabIndex={-1}>{t('pension.title')}</h1>
-        <p>{t('guide.saved')}</p>
+        {!isPreview && <div className="flex flex-wrap items-center gap-3">
+          <p>{t('guide.saved')}</p>
+          {!isSample && (
+            <Button size="sm" variant="outline" data-testid="show-sample" onClick={() => start(previewSample, 'top')}>
+              {t('guide.welcome.sample')}
+            </Button>
+          )}
+        </div>}
       </div>
 
       {isSample && (
         <div className="sample-banner print:hidden" data-testid="sample-banner" role="note">
           <div>
             <h2>{t(isOnlySample ? 'guide.sample.title' : 'guide.sample.mixed')}</h2>
-            <p>{t(isOnlySample ? 'guide.sample.text' : 'guide.sample.mixedText')}</p>
+            <p>{t(isPreview ? 'guide.sample.preview' : isOnlySample ? 'guide.sample.text' : 'guide.sample.mixedText')}</p>
           </div>
           <Button variant="primary" onClick={handleRemoveSample} data-testid="use-my-data">
-            {t(isOnlySample ? 'guide.sample.useMine' : 'guide.sample.remove')}
+            {t(isPreview ? 'guide.sample.back' : isOnlySample ? 'guide.sample.useMine' : 'guide.sample.remove')}
           </Button>
         </div>
       )}
 
       <div className="planner-grid">
         <div className="form-column print-hide-input-form">
-          <InputForm ref={inputFormRef} inputs={inputs} onChange={handleInputChange} />
+          <InputForm key={isPreview ? "preview" : "own"} ref={inputFormRef} inputs={inputs} onChange={handleInputChange} />
 
-          <details className="more-options advanced" open={isHistoricalVersion}>
-            <summary data-testid="advanced-settings">
-              <SlidersHorizontal size={18} aria-hidden="true" />
-              <span>{t('guide.advanced.title')}<small>{t('guide.advanced.text')}</small></span>
-              <ChevronDown size={18} aria-hidden="true" />
-            </summary>
-            <div className="more-options-body">
-              <LawVersionSelector
-                versions={lawVersion.versions}
-                selectedVersionId={lawVersion.selectedVersionId}
-                activeVersionId={lawVersion.activeVersion.id}
-                isHistoricalVersion={isHistoricalVersion}
-                onSelectVersion={lawVersion.selectVersion}
-                onResetToActive={lawVersion.resetToActive}
-              />
-              <Button variant="outline" onClick={onOpenPointValue} data-testid="open-vpr-admin">{t('guide.advanced.vpr')}</Button>
-            </div>
-          </details>
+          {!isPreview && (
+            <>
+              <details className="more-options advanced" open={isHistoricalVersion}>
+                <summary data-testid="advanced-settings">
+                  <SlidersHorizontal size={18} aria-hidden="true" />
+                  <span>{t('guide.advanced.title')}<small>{t('guide.advanced.text')}</small></span>
+                  <ChevronDown size={18} aria-hidden="true" />
+                </summary>
+                <div className="more-options-body">
+                  <LawVersionSelector
+                    versions={lawVersion.versions}
+                    selectedVersionId={lawVersion.selectedVersionId}
+                    activeVersionId={lawVersion.activeVersion.id}
+                    isHistoricalVersion={isHistoricalVersion}
+                    onSelectVersion={lawVersion.selectVersion}
+                    onResetToActive={lawVersion.resetToActive}
+                  />
+                  <Button variant="outline" onClick={onOpenPointValue} data-testid="open-vpr-admin">{t('guide.advanced.vpr')}</Button>
+                </div>
+              </details>
 
-          <div className="reset-row">
-            {confirmReset ? (
-              <>
-                <p role="alert">{t('guide.reset.question')}</p>
-                <Button variant="outline" size="sm" onClick={() => setConfirmReset(false)}>{t('common.cancel')}</Button>
-                <Button variant="destructive" size="sm" onClick={handleReset} data-testid="confirm-reset">{t('guide.reset.confirm')}</Button>
-              </>
-            ) : (
-              <button type="button" className="text-button" onClick={() => setConfirmReset(true)} data-testid="reset-button">
-                {t('guide.reset.button')}
-              </button>
-            )}
-          </div>
+              <div className="reset-row">
+                {confirmReset ? (
+                  <>
+                    <p role="alert">{t('guide.reset.question')}</p>
+                    <Button variant="outline" size="sm" onClick={() => setConfirmReset(false)}>{t('common.cancel')}</Button>
+                    <Button variant="destructive" size="sm" onClick={handleReset} data-testid="confirm-reset">{t('guide.reset.confirm')}</Button>
+                  </>
+                ) : (
+                  <button type="button" className="text-button" onClick={() => setConfirmReset(true)} data-testid="reset-button">
+                    {t('guide.reset.button')}
+                  </button>
+                )}
+              </div>
+            </>
+          )}
         </div>
 
         <ErrorBoundary title={t('error.calculationError')} description={t('error.calculationErrorDescription')}>
@@ -278,12 +292,16 @@ const PensionCalculator = forwardRef<PensionCalculatorRef, PensionCalculatorProp
                     <PrintButton />
                   </>
                 )}
-                <button type="button" onClick={openFiles} data-testid="import-export-button">
-                  <FileDown size={16} aria-hidden="true" /><span>{t('guide.actions.files')}</span>
-                </button>
-                <button type="button" onClick={() => setIsHistoryOpen(true)} data-testid="open-history-button">
-                  <History size={16} aria-hidden="true" /><span>{t('guide.actions.history')}</span>
-                </button>
+                {!isPreview && (
+                  <>
+                    <button type="button" onClick={openFiles} data-testid="import-export-button">
+                      <FileDown size={16} aria-hidden="true" /><span>{t('guide.actions.files')}</span>
+                    </button>
+                    <button type="button" onClick={() => setIsHistoryOpen(true)} data-testid="open-history-button">
+                      <History size={16} aria-hidden="true" /><span>{t('guide.actions.history')}</span>
+                    </button>
+                  </>
+                )}
               </div>
             )}
             charts={(

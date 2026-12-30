@@ -568,6 +568,7 @@ test.describe('First visit', () => {
     await page.getByTestId('start-sample').click();
     await expect(page.getByTestId('sample-banner')).toBeVisible();
     await expect(page.getByTestId('sample-badge')).toBeVisible();
+    await expect(page.locator('.chart-metrics > div').nth(2)).toContainText(/2[.,]5/);
     await expect(page.locator('[data-testid^="contribution-period-"]')).toHaveCount(3);
     expect(await amount(page)).toBeGreaterThan(0);
 
@@ -575,6 +576,27 @@ test.describe('First visit', () => {
     await expect(page.getByTestId('sample-banner')).toHaveCount(0);
     await expect(page.locator('[data-testid^="contribution-period-"]')).toHaveCount(0);
     await expect(page.locator('.estimate-amount')).toHaveCount(0);
+  });
+
+  test('reopens the example without saving over personal entries', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('legal_disclaimer_accepted', '1.0'));
+    await page.goto('./');
+    await page.getByTestId('start-sample').click();
+    await page.getByTestId('use-my-data').click();
+    await setDate(page, page.getByTestId('birth-date-input'), '1982-02-02');
+    await page.getByTestId('add-period-button').click();
+    await page.getByTestId('salary-input-0').fill('7200');
+    await page.getByTestId('show-sample').click();
+    await expect(page.getByTestId('sample-banner')).toBeVisible();
+    await expectDate(page.getByTestId('birth-date-input'), '1970-08-26');
+    await setDate(page, page.getByTestId('birth-date-input'), '1972-02-02');
+    await page.getByTestId('use-my-data').click();
+    await expectDate(page.getByTestId('birth-date-input'), '1982-02-02');
+    await expect(page.locator('[data-testid^="contribution-period-"]')).toHaveCount(1);
+    await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('pension_calculator_inputs') || '{}').contributionPeriods?.[0]?.monthlyGrossSalary)).toBe(7200);
+    await page.getByTestId('show-sample').click();
+    await page.reload();
+    await expectDate(page.getByTestId('birth-date-input'), '1982-02-02');
   });
 
   test('keeps personal entries when removing the example', async ({ page }) => {

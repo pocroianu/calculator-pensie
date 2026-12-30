@@ -5,7 +5,7 @@ import {
   CURRENT_AVERAGE_SALARY
 } from "../data/historicalSalaries";
 import { getCurrentVPR, getVPRConfig } from "../config/vprConfig";
-import { pensionCache, hashContributionPeriods } from "./memoization";
+import { pensionCache } from "./memoization";
 import { LawCalculationParameters } from "../types/lawVersionTypes";
 
 // Legacy constant for backward compatibility - now reads from config
@@ -81,7 +81,7 @@ export const TIER1_END = 30;
 export const TIER2_START = 31;
 export const TIER2_END = 35;
 export const TIER3_START = 36;
-export const TIER3_END = 40;
+export const TIER3_END = Infinity;
 
 export const TIER1_POINTS = 0.50;
 export const TIER2_POINTS = 0.75;
@@ -156,6 +156,74 @@ export const getWorkingConditionBonusPercentage = (workingCondition?: string): n
   }
 };
 
+function accumulatedPoints(contributionPeriods: ContributionPeriod[]) {
+  let contributionPoints = 0;
+  let nonContributivePoints = 0;
+  const totalContributiveYears = contributiveYears(contributionPeriods);
+  const stabilityPoints = stabilityBreakdown(totalContributiveYears).points;
+  // Pre-calculate period data to avoid repeated Date object creation
+  // This is especially important for large numbers of periods
+  const periodData = contributionPeriods.map(period => ({
+    period,
+    numberOfYears: period.fromDate && period.toDate
+      ? calculateYearsBetweenDates(period.fromDate, period.toDate)
+      : 0
+  }));
+
+  // Calculate contribution points and non-contributive points
+  for (const { period, numberOfYears } of periodData) {
+    if (period.nonContributiveType) {
+      // Handle non-contributive periods
+      switch (period.nonContributiveType) {
+        case 'military':
+        case 'university':
+        case 'childCare':
+          nonContributivePoints += numberOfYears * 0.25; // 0.25 points per year for all these types
+          break;
+        case 'medical':
+          nonContributivePoints += numberOfYears * 0.20; // 0.20 points per year
+          break;
+      }
+    } else if (period.monthlyGrossSalary && period.fromDate && period.toDate) {
+      const basePoints = getCachedHistoricalPoints(
+        period.monthlyGrossSalary,
+        period.fromDate,
+        period.toDate
+      );
+
+      // Apply working condition bonus multipliers (using pre-computed function)
+      const bonusMultiplier = getWorkingConditionMultiplier(period.workingCondition);
+      const adjustedPoints = basePoints * bonusMultiplier;
+      contributionPoints += adjustedPoints;
+    }
+  }
+
+  const totalPoints = contributionPoints + stabilityPoints + nonContributivePoints;
+  return { contributionPoints, stabilityPoints, nonContributivePoints, totalPoints, totalContributiveYears };
+}
+
+// The interactive chart and PDF show accrued points even before pension eligibility.
+export function cumulativePointsByYear(periods: ContributionPeriod[]) {
+  const valid = periods.filter(p => p.fromDate && p.toDate && Date.parse(p.fromDate) <= Date.parse(p.toDate));
+  const first = Math.min(...valid.map(p => new Date(p.fromDate).getUTCFullYear()));
+  const last = Math.max(...valid.map(p => new Date(p.toDate).getUTCFullYear()));
+  const rows = [];
+  for (let year = first; year <= last; year++) {
+    const cutoff = year + '-12-31';
+    const elapsed = valid.filter(p => p.fromDate <= cutoff)
+      .map(p => p.toDate > cutoff ? { ...p, toDate: cutoff } : p);
+    const points = accumulatedPoints(elapsed);
+    rows.push({
+      year,
+      contributionPoints: Number(points.contributionPoints.toFixed(2)),
+      stabilityPoints: Number(points.stabilityPoints.toFixed(2)),
+      nonContributivePoints: Number(points.nonContributivePoints.toFixed(2)),
+      totalPoints: Number(points.totalPoints.toFixed(2)),
+    });
+  }
+  return rows;
+}
+
 /**
  * Formula de calcul a pensiei de la data de 1 septembrie 2024 este:
  * VPR x Numar total de puncte.
@@ -181,11 +249,8 @@ export const calculateMonthlyPension = (
   monthlyPension: number;
   details: PensionDetails;
 } => {
-  let totalPoints = 0;
-  let contributionPoints = 0;
-  let stabilityPoints = 0;
-  let nonContributivePoints = 0;
-  let totalContributiveYears = 0;
+  const { contributionPoints, stabilityPoints, nonContributivePoints, totalPoints, totalContributiveYears } =
+    accumulatedPoints(contributionPeriods);
   let error: string | undefined;
 
   // Calculate current age (optimized - single Date object creation)
@@ -205,58 +270,6 @@ export const calculateMonthlyPension = (
 
   // Calculate years until retirement
   const yearsUntilRetirement = RETIREMENT_AGE - currentAge;
-
-  // Pre-calculate period data to avoid repeated Date object creation
-  // This is especially important for large numbers of periods
-  const periodData = contributionPeriods.map(period => ({
-    period,
-    numberOfYears: period.fromDate && period.toDate
-      ? calculateYearsBetweenDates(period.fromDate, period.toDate)
-      : 0
-  }));
-
-  // Calculate contribution points and non-contributive points
-  for (const { period, numberOfYears } of periodData) {
-    if (period.nonContributiveType) {
-      // Handle non-contributive periods
-      switch (period.nonContributiveType) {
-        case 'military':
-        case 'university':
-        case 'childCare':
-          nonContributivePoints += numberOfYears * 0.25; // 0.25 points per year for all these types
-          break;
-        case 'medical':
-          nonContributivePoints += numberOfYears * 0.20; // 0.20 points per year
-          break;
-      }
-    } else if (period.monthlyGrossSalary && period.fromDate && period.toDate) {
-      // Handle regular contribution periods
-      // Use cached historical salary data for accurate point calculations
-      totalContributiveYears += numberOfYears;
-
-      // Use cached version for performance
-      const basePoints = getCachedHistoricalPoints(
-        period.monthlyGrossSalary,
-        period.fromDate,
-        period.toDate
-      );
-
-      // Apply working condition bonus multipliers (using pre-computed function)
-      const bonusMultiplier = getWorkingConditionMultiplier(period.workingCondition);
-      const adjustedPoints = basePoints * bonusMultiplier;
-      contributionPoints += adjustedPoints;
-    }
-  }
-
-  // Only calculate stability points if minimum contribution years are met
-  if (totalContributiveYears >= MINIMUM_CONTRIBUTION_YEARS) {
-    stabilityPoints = calculateStabilityPoints(
-      contributionPeriods.filter(p => !p.nonContributiveType), 
-      birthDate
-    );
-  }
-
-  totalPoints = contributionPoints + stabilityPoints + nonContributivePoints;
 
   // According to Article 47, check if minimum contribution years are met
   if (totalContributiveYears < MINIMUM_CONTRIBUTION_YEARS) {
@@ -316,7 +329,7 @@ export const calculateMonthlyPensionWithLawVersion = (
   let contributionPoints = 0;
   let stabilityPoints = 0;
   let nonContributivePoints = 0;
-  let totalContributiveYears = 0;
+  const totalContributiveYears = contributiveYears(contributionPeriods);
   let error: string | undefined;
 
   // Calculate current age
@@ -362,7 +375,6 @@ export const calculateMonthlyPensionWithLawVersion = (
           break;
       }
     } else if (period.monthlyGrossSalary && period.fromDate && period.toDate) {
-      totalContributiveYears += numberOfYears;
 
       const basePoints = getCachedHistoricalPoints(
         period.monthlyGrossSalary,
@@ -390,11 +402,7 @@ export const calculateMonthlyPensionWithLawVersion = (
 
   // Calculate stability points using law-specific tiers
   if (totalContributiveYears >= lawParams.minimumContributionYears) {
-    stabilityPoints = calculateStabilityPointsWithLawVersion(
-      contributionPeriods.filter(p => !p.nonContributiveType),
-      birthDate,
-      lawParams
-    );
+    stabilityPoints = stabilityBreakdown(totalContributiveYears, lawParams.stabilityTiers).points;
   }
 
   totalPoints = contributionPoints + stabilityPoints + nonContributivePoints;
@@ -440,59 +448,10 @@ export const calculateMonthlyPensionWithLawVersion = (
  */
 export const calculateStabilityPointsWithLawVersion = (
   contributionPeriods: ContributionPeriod[],
-  birthDate: string,
+  _birthDate: string,
   lawParams: LawCalculationParameters
-): number => {
-  let totalPoints = 0;
-
-  const validPeriods = contributionPeriods
-    .filter(p => p.fromDate && p.toDate)
-    .map(p => ({
-      ...p,
-      fromTimestamp: new Date(p.fromDate).getTime(),
-      toTimestamp: new Date(p.toDate).getTime(),
-      fromYear: new Date(p.fromDate).getFullYear(),
-      toYear: new Date(p.toDate).getFullYear()
-    }))
-    .sort((a, b) => a.fromTimestamp - b.fromTimestamp);
-
-  const birthYear = new Date(birthDate).getFullYear();
-
-  let totalYears = 0;
-
-  for (const period of validPeriods) {
-    const startAge = period.fromYear - birthYear;
-    const endAge = period.toYear - birthYear;
-    const years = (period.toTimestamp - period.fromTimestamp) / (1000 * 60 * 60 * 24 * 365.25);
-    totalYears += years;
-
-    if (totalYears <= lawParams.minimumContributionYears) continue;
-
-    // Apply each stability tier from the law parameters
-    for (const tier of lawParams.stabilityTiers) {
-      if (startAge >= (tier.startYear - 1)) {
-        if (startAge < tier.endYear) {
-          const tierYears = Math.min(years, tier.endYear - startAge);
-          totalPoints += tierYears * tier.pointsPerYear;
-        }
-      }
-      if (startAge < tier.endYear && endAge >= tier.startYear) {
-        // This period spans into this tier
-        if (startAge < tier.startYear) {
-          const tierYears = Math.min(
-            years,
-            Math.min(tier.endYear, endAge) - tier.startYear
-          );
-          if (tierYears > 0) {
-            totalPoints += tierYears * tier.pointsPerYear;
-          }
-        }
-      }
-    }
-  }
-
-  return totalPoints;
-};
+): number =>
+  stabilityBreakdown(contributiveYears(contributionPeriods), lawParams.stabilityTiers).points;
 
 export const calculateContributionPoint = (
   monthlyGrossSalary: number,
@@ -501,79 +460,63 @@ export const calculateContributionPoint = (
   return monthlyGrossSalary / averageGrossSalary;
 };
 
-export const calculateStabilityPoints = (
-  contributionPeriods: ContributionPeriod[],
-  birthDate: string
-): number => {
-  // Check cache first using a hash of the periods and birthdate
-  const periodsHash = hashContributionPeriods(contributionPeriods);
-  const cacheKey = { periodsHash, birthDate };
+// Count inclusive employment dates. Merge consecutive jobs before measuring
+// calendar months so a change of employer never costs a contribution day.
+export function contributiveYears(periods: ContributionPeriod[]) {
+  const day = 86400000;
+  const spans = periods
+    .filter(p => !p.nonContributiveType && (p.monthlyGrossSalary ?? 0) > 0 && p.fromDate && p.toDate)
+    .map(p => [Date.parse(p.fromDate), Date.parse(p.toDate) + day])
+    .filter(([start, end]) => end > start)
+    .sort(([a], [b]) => a - b);
 
-  if (pensionCache.stabilityPoints.has(cacheKey)) {
-    return pensionCache.stabilityPoints.get(cacheKey)!;
-  }
-
-  let totalPoints = 0;
-
-  // Filter and sort periods - optimized to create timestamps once
-  const validPeriods = contributionPeriods
-    .filter(p => p.fromDate && p.toDate)
-    .map(p => ({
-      ...p,
-      fromTimestamp: new Date(p.fromDate).getTime(),
-      toTimestamp: new Date(p.toDate).getTime(),
-      fromYear: new Date(p.fromDate).getFullYear(),
-      toYear: new Date(p.toDate).getFullYear()
-    }))
-    .sort((a, b) => a.fromTimestamp - b.fromTimestamp);
-
-  // Pre-calculate birth year once
-  const birthYear = new Date(birthDate).getFullYear();
-
-  // Calculate total contribution years and the age at which they occurred
-  let totalYears = 0;
-
-  for (const period of validPeriods) {
-    const startAge = period.fromYear - birthYear;
-    const endAge = period.toYear - birthYear;
-
-    // Calculate years for each tier based on age
-    const years = (period.toTimestamp - period.fromTimestamp) / (1000 * 60 * 60 * 24 * 365.25);
-    totalYears += years;
-
-    // No points before minimum years
-    if (totalYears <= MINIMUM_CONTRIBUTION_YEARS) continue;
-
-    // Calculate points for each tier
-    if (startAge >= 25) {
-      // Tier 1 (26-30 years)
-      if (startAge < 30) {
-        const tier1Years = Math.min(years, 30 - startAge);
-        totalPoints += tier1Years * TIER1_POINTS;
-      }
-
-      // Tier 2 (31-35 years)
-      if (startAge < 35 && endAge >= 31) {
-        const tier2Years = Math.min(
-          years,
-          Math.min(35, endAge) - Math.max(31, startAge)
-        );
-        totalPoints += tier2Years * TIER2_POINTS;
-      }
-
-      // Tier 3 (36+ years)
-      if (endAge >= 36) {
-        const tier3Years = endAge - Math.max(36, startAge);
-        totalPoints += tier3Years * TIER3_POINTS;
-      }
+  let months = 0;
+  let days = 0;
+  for (let i = 0; i < spans.length; i++) {
+    const start = new Date(spans[i][0]);
+    let end = spans[i][1];
+    while (i + 1 < spans.length && spans[i + 1][0] <= end) {
+      end = Math.max(end, spans[++i][1]);
     }
+    const finish = new Date(end);
+    let count = (finish.getUTCFullYear() - start.getUTCFullYear()) * 12
+      + finish.getUTCMonth() - start.getUTCMonth();
+    const anniversary = (n: number) => {
+      const month = start.getUTCMonth() + n;
+      const lastDay = new Date(Date.UTC(start.getUTCFullYear(), month + 1, 0)).getUTCDate();
+      return Date.UTC(start.getUTCFullYear(), month, Math.min(lastDay, start.getUTCDate()));
+    };
+    if (anniversary(count) > end) count--;
+    months += count;
+    days += (end - anniversary(count)) / day;
   }
+  // Estimate residual service using 30 days per contribution month.
+  return (months * 30 + days) / 360;
+}
 
-  // Cache the result
-  pensionCache.stabilityPoints.set(cacheKey, totalPoints);
+const stabilityTiers = [
+  { startYear: TIER1_START, endYear: TIER1_END, pointsPerYear: TIER1_POINTS },
+  { startYear: TIER2_START, endYear: TIER2_END, pointsPerYear: TIER2_POINTS },
+  { startYear: TIER3_START, endYear: TIER3_END, pointsPerYear: TIER3_POINTS },
+];
 
-  return totalPoints;
-};
+// CNPP awards partial years at monthly and daily rates rounded to five decimals.
+export function stabilityBreakdown(years: number, tiers = stabilityTiers) {
+  const breakdown = tiers.map(tier => {
+    const start = tier.startYear - 1;
+    const days = Math.max(0, Math.round((Math.min(years, tier.endYear) - start) * 360));
+    const rate = tier.pointsPerYear;
+    const pointsEarned = Math.floor(days / 360) * rate
+      + Math.floor(days % 360 / 30) * Number((rate / 12).toFixed(5))
+      + (days % 30) * Number((rate / 360).toFixed(5));
+    return { ...tier, yearsWorked: days / 360, pointsEarned };
+  });
+  return { tiers: breakdown, points: breakdown.reduce((sum, tier) => sum + tier.pointsEarned, 0) };
+}
+
+// Keep the public birth-date argument for existing callers.
+export const calculateStabilityPoints: (periods: ContributionPeriod[], birthDate: string) => number =
+  periods => stabilityBreakdown(contributiveYears(periods)).points;
 
 /**
  * Calculate the penalty percentage for early retirement

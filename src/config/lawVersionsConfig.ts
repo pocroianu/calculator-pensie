@@ -57,7 +57,7 @@ export const LAW_VERSIONS: LawVersion[] = [
       stabilityTiers: [
         { startYear: 26, endYear: 30, pointsPerYear: 0.50 },
         { startYear: 31, endYear: 35, pointsPerYear: 0.75 },
-        { startYear: 36, endYear: 40, pointsPerYear: 1.00 },
+        { startYear: 36, endYear: Infinity, pointsPerYear: 1.00 },
       ],
       nonContributiveRates: {
         military: 0.25,
@@ -100,7 +100,7 @@ export const LAW_VERSIONS: LawVersion[] = [
       stabilityTiers: [
         { startYear: 26, endYear: 30, pointsPerYear: 0.50 },
         { startYear: 31, endYear: 35, pointsPerYear: 0.75 },
-        { startYear: 36, endYear: 40, pointsPerYear: 1.00 },
+        { startYear: 36, endYear: Infinity, pointsPerYear: 1.00 },
       ],
       nonContributiveRates: {
         military: 0.25,
@@ -143,7 +143,7 @@ export const LAW_VERSIONS: LawVersion[] = [
       stabilityTiers: [
         { startYear: 26, endYear: 30, pointsPerYear: 0.50 },
         { startYear: 31, endYear: 35, pointsPerYear: 0.75 },
-        { startYear: 36, endYear: 40, pointsPerYear: 1.00 },
+        { startYear: 36, endYear: Infinity, pointsPerYear: 1.00 },
       ],
       nonContributiveRates: {
         military: 0.25,
@@ -187,7 +187,7 @@ export const LAW_VERSIONS: LawVersion[] = [
       stabilityTiers: [
         { startYear: 26, endYear: 30, pointsPerYear: 0.50 },
         { startYear: 31, endYear: 35, pointsPerYear: 0.75 },
-        { startYear: 36, endYear: 40, pointsPerYear: 1.00 },
+        { startYear: 36, endYear: Infinity, pointsPerYear: 1.00 },
       ],
       nonContributiveRates: {
         military: 0.25,
@@ -231,7 +231,7 @@ export const LAW_VERSIONS: LawVersion[] = [
       stabilityTiers: [
         { startYear: 26, endYear: 30, pointsPerYear: 0.50 },
         { startYear: 31, endYear: 35, pointsPerYear: 0.75 },
-        { startYear: 36, endYear: 40, pointsPerYear: 1.00 },
+        { startYear: 36, endYear: Infinity, pointsPerYear: 1.00 },
       ],
       nonContributiveRates: {
         military: 0.25,

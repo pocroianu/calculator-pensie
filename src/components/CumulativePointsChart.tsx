@@ -1,8 +1,7 @@
 import Preact from 'preact/compat';
 import { LineChart } from '@pocroianu/ui/preact';
 import { ContributionPeriod } from '../types/pensionTypes';
-import { getAverageSalaryForYear } from '../data/historicalSalaries';
-import { getWorkingConditionMultiplier } from '../utils/pensionCalculations';
+import { cumulativePointsByYear } from '../utils/pensionCalculations';
 import { useTranslation } from '../i18n/useTranslation';
 import { formatPoints } from '../utils/formatters';
 import { TrendingUp } from 'lucide-preact';
@@ -12,158 +11,10 @@ interface Props {
   birthDate: string;
 }
 
-interface YearlyAccumulation {
-  year: number;
-  contributionPoints: number;
-  stabilityPoints: number;
-  nonContributivePoints: number;
-  totalPoints: number;
-}
-
-// Non-contributive points per year for each type
-const NON_CONTRIBUTIVE_POINTS_PER_YEAR: Record<string, number> = {
-  military: 0.25,
-  university: 0.25,
-  childCare: 0.25,
-  medical: 0.20,
-};
-
-// Stability points configuration
-const MINIMUM_CONTRIBUTION_YEARS = 15;
-const TIER1_POINTS = 0.50; // Years 26-30
-const TIER2_POINTS = 0.75; // Years 31-35
-const TIER3_POINTS = 1.00; // Years 36+
-
-const CumulativePointsChart: Preact.FC<Props> = ({ contributionPeriods, birthDate }) => {
+const CumulativePointsChart: Preact.FC<Props> = ({ contributionPeriods }) => {
   const { t } = useTranslation();
 
-  // Calculate cumulative points data by year
-  const chartData = Preact.useMemo(() => {
-    // Get all periods with valid dates
-    const validPeriods = contributionPeriods.filter(
-      period => period.fromDate && period.toDate
-    );
-
-    if (validPeriods.length === 0) {
-      return null;
-    }
-
-    // Find the date range
-    const allDates = validPeriods.flatMap(p => [
-      new Date(p.fromDate),
-      new Date(p.toDate)
-    ]);
-    const minYear = Math.min(...allDates.map(d => d.getFullYear()));
-    const maxYear = Math.max(...allDates.map(d => d.getFullYear()));
-
-    // Calculate points accumulation per year
-    const yearlyData: Map<number, {
-      contributionPoints: number;
-      stabilityPoints: number;
-      nonContributivePoints: number;
-      contributiveYears: number;
-    }> = new Map();
-
-    // Initialize all years
-    for (let year = minYear; year <= maxYear; year++) {
-      yearlyData.set(year, {
-        contributionPoints: 0,
-        stabilityPoints: 0,
-        nonContributivePoints: 0,
-        contributiveYears: 0,
-      });
-    }
-
-    // Process each period
-    validPeriods.forEach(period => {
-      const startDate = new Date(period.fromDate);
-      const endDate = new Date(period.toDate);
-      const startYear = startDate.getFullYear();
-      const endYear = endDate.getFullYear();
-
-      for (let year = startYear; year <= endYear; year++) {
-        let monthsInYear: number;
-
-        if (year === startYear && year === endYear) {
-          monthsInYear = endDate.getMonth() - startDate.getMonth() + 1;
-        } else if (year === startYear) {
-          monthsInYear = 12 - startDate.getMonth();
-        } else if (year === endYear) {
-          monthsInYear = endDate.getMonth() + 1;
-        } else {
-          monthsInYear = 12;
-        }
-
-        const yearFraction = monthsInYear / 12;
-        const current = yearlyData.get(year)!;
-
-        if (period.nonContributiveType) {
-          // Non-contributive period
-          const pointsPerYear = NON_CONTRIBUTIVE_POINTS_PER_YEAR[period.nonContributiveType] || 0;
-          current.nonContributivePoints += pointsPerYear * yearFraction;
-        } else if (period.monthlyGrossSalary) {
-          // Contributive period
-          const averageSalary = getAverageSalaryForYear(year);
-          const basePoints = (period.monthlyGrossSalary / averageSalary) * yearFraction;
-          const multiplier = getWorkingConditionMultiplier(period.workingCondition);
-          current.contributionPoints += basePoints * multiplier;
-          current.contributiveYears += yearFraction;
-        }
-
-        yearlyData.set(year, current);
-      }
-    });
-
-    // Calculate stability points based on cumulative contributive years
-    // and build cumulative totals
-    let cumulativeContribution = 0;
-    let cumulativeStability = 0;
-    let cumulativeNonContributive = 0;
-    let cumulativeContributiveYears = 0;
-
-    const birthYear = birthDate ? new Date(birthDate).getFullYear() : 1980;
-
-    const result: YearlyAccumulation[] = [];
-
-    for (let year = minYear; year <= maxYear; year++) {
-      const yearData = yearlyData.get(year)!;
-
-      // Accumulate contribution points
-      cumulativeContribution += yearData.contributionPoints;
-      cumulativeNonContributive += yearData.nonContributivePoints;
-
-      // Track contributive years for stability calculation
-      cumulativeContributiveYears += yearData.contributiveYears;
-
-      // Calculate stability points for this year
-      // Based on total years of contribution and age at time of work
-      if (cumulativeContributiveYears > MINIMUM_CONTRIBUTION_YEARS) {
-        const age = year - birthYear;
-        let yearStabilityPoints = 0;
-
-        // Stability points are earned based on age during work
-        if (age >= 26 && age <= 30) {
-          yearStabilityPoints = yearData.contributiveYears * TIER1_POINTS;
-        } else if (age >= 31 && age <= 35) {
-          yearStabilityPoints = yearData.contributiveYears * TIER2_POINTS;
-        } else if (age >= 36) {
-          yearStabilityPoints = yearData.contributiveYears * TIER3_POINTS;
-        }
-
-        cumulativeStability += yearStabilityPoints;
-      }
-
-      result.push({
-        year,
-        contributionPoints: Math.round(cumulativeContribution * 100) / 100,
-        stabilityPoints: Math.round(cumulativeStability * 100) / 100,
-        nonContributivePoints: Math.round(cumulativeNonContributive * 100) / 100,
-        totalPoints: Math.round((cumulativeContribution + cumulativeStability + cumulativeNonContributive) * 100) / 100,
-      });
-    }
-
-    return result;
-  }, [contributionPeriods, birthDate]);
+  const chartData = Preact.useMemo(() => cumulativePointsByYear(contributionPeriods), [contributionPeriods]);
 
   // If no data, show placeholder
   if (!chartData || chartData.length === 0) {
