@@ -460,7 +460,7 @@
       "title": "Información Personal",
       "birthDate": "Fecha de Nacimiento",
       "plannedRetirementYear": "Año Planificado de Jubilación",
-      "use2061": "Usar 2061"
+      "use2061": "Usar {{year}}"
     },
     "contributionPeriods": {
       "title": "Períodos de Contribución",
@@ -485,10 +485,10 @@
         "endDateBeforeStartDate": "La fecha de fin debe ser posterior a la fecha de inicio",
         "dateTooOld": "La fecha no puede ser de hace más de 100 años",
         "salaryOutOfRange": "El salario debe estar entre {{min}} y {{max}} RON",
-        "periodsOverlap": "Este período se superpone con el Período {{period1}} y {{period2}}",
+        "periodsOverlap": "Estas fechas se solapan con otro período. Corrige el inicio o el final.",
         "overlapWarningTitle": "Períodos Superpuestos Detectados",
         "overlapWarningDescription": "Algunos períodos de contribución se superponen. Por favor, corrija las fechas superpuestas para habilitar el cálculo de pensión.",
-        "overlapSummary": "El Período {{period1}} y el Período {{period2}} tienen fechas superpuestas",
+        "overlapSummary": "«{{period1}}» y «{{period2}}» comparten días",
         "calculationBlockedByOverlap": "El cálculo de pensión está deshabilitado hasta que se resuelvan los períodos superpuestos"
       },
       "workingCondition": {
@@ -1099,5 +1099,110 @@
       "copyFailed": "No se pudo copiar el enlace al portapapeles",
       "shareFailed": "No se pudieron compartir los resultados"
     }
+  },
+  "guide": {
+    "brand": "Calculadora de pensión",
+    "welcome": {
+      "title": "Descubre qué pensión podrías recibir",
+      "lead": "Indica cuándo naciste y dónde trabajaste. La estimación aparece al momento.",
+      "start": "Empezar con mis datos",
+      "sample": "Ver un ejemplo",
+      "restore": "Tengo un archivo guardado",
+      "needTitle": "Qué necesitas",
+      "need1": "Tu fecha de nacimiento",
+      "need2": "Los años que trabajaste, aunque sean aproximados",
+      "need3": "Tu salario bruto mensual en cada período",
+      "privacy": "Tus datos se quedan en este navegador. El resultado es orientativo, no una decisión de la caja de pensiones."
+    },
+    "sample": {
+      "title": "Esto es un ejemplo",
+      "text": "La persona, las empresas y los salarios son inventados. Cambia lo que quieras para ver cómo varía el importe.",
+      "mixed": "La estimación aún incluye empresas del ejemplo",
+      "mixedText": "Quítalas para que solo cuenten tus datos.",
+      "useMine": "Usar mis datos",
+      "remove": "Quitar el ejemplo",
+      "badge": "Ejemplo",
+      "estimate": "Pensión estimada"
+    },
+    "saved": "Se guarda automáticamente en este navegador.",
+    "steps": {
+      "aboutText": "La estimación usa la edad estándar de 65 años.",
+      "periodsText": "Añade cada empleo. También puedes incluir la universidad, el servicio militar, el cuidado de hijos o una baja médica.",
+      "yearNote": "Este año no cambia el importe. Solo cuentan los períodos que añades abajo."
+    },
+    "period": {
+      "add": "Añadir un empleo",
+      "addAnother": "Añadir otro período",
+      "addOther": "Añadir otra situación",
+      "newTitle": "Período nuevo",
+      "incomplete": "Sin completar",
+      "overlap": "Se solapa",
+      "done": "Listo",
+      "now": "Hasta hoy",
+      "conditions": "Condiciones de trabajo especiales",
+      "conditionsHint": "Solo si trabajaste en el grupo I, el grupo II o en condiciones especiales.",
+      "salaryHint": "Usa una media de ese período. Para importes anteriores a julio de 2005, divide los lei antiguos entre 10.000.",
+      "confirmDelete": "¿Eliminar este período?",
+      "aboveAverage": "{{ratio}} veces el salario bruto medio de {{year}}",
+      "overlapHelp": "Abre los períodos marcados abajo y corrige las fechas."
+    },
+    "templates": "Plantillas de períodos",
+    "advanced": {
+      "title": "Ajustes avanzados",
+      "text": "La ley y el valor del punto que se usan",
+      "vpr": "Cambiar el valor de referencia del punto"
+    },
+    "result": {
+      "gross": "Estimación bruta según los períodos añadidos",
+      "empty": "Añade tu primer empleo y la estimación aparecerá aquí.",
+      "stage": "Años trabajados",
+      "stageValue": "{{years}} de {{complete}}",
+      "stageHint": "Mínimo {{minimum}} para una pensión, {{complete}} para el período completo",
+      "basis": "{{law}}, {{vpr}} por punto",
+      "view": "Ver estimación",
+      "none": "Aún no hay estimación",
+      "perMonth": "{{amount}} al mes"
+    },
+    "next": {
+      "title": "Siguiente paso",
+      "birthDate": "Indica tu fecha de nacimiento.",
+      "birthDateAction": "Indicar fecha",
+      "period": "Añade tu primer empleo.",
+      "incomplete": "Completa «{{name}}» para que cuente.",
+      "incompleteAction": "Abrir período",
+      "overlap": "Dos períodos se solapan. Corrige las fechas para ver el importe.",
+      "overlapAction": "Corregir fechas",
+      "minimum": "Añade tus otros empleos, si tienes más.",
+      "plan": "Mira qué cambiaría el importe: más años, otro salario, jubilación anticipada.",
+      "planAction": "Ver opciones"
+    },
+    "actions": {
+      "label": "Guardar y compartir",
+      "files": "Guardar o importar",
+      "print": "Imprimir",
+      "history": "Estimaciones guardadas",
+      "share": "Compartir"
+    },
+    "reset": {
+      "button": "Empezar de nuevo",
+      "question": "¿Eliminar todos tus datos?",
+      "confirm": "Eliminar datos"
+    },
+    "menu": "Ajustes",
+    "details": "Detalles de la estimación",
+    "terms": "Leer todos los términos",
+    "termsTitle": "Antes de empezar",
+    "chartsUnknown": "Sin nombre",
+    "chartsType": "Por tipo de período",
+    "chartsPeriods": "Por empresa",
+    "special": "Condiciones especiales",
+    "regular": "Condiciones normales",
+    "nonContributive": "Sin cotización"
+  },
+  "tabs": {
+    "overview": "Cómo se calcula",
+    "progress": "Tu progreso",
+    "planning": "Qué puedes cambiar",
+    "charts": "Gráficos"
   }
 }

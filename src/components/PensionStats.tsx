@@ -1,10 +1,10 @@
 import Preact, { useEffect, useRef, useState } from 'preact/compat';
-import { AlertCircle, CheckCircle, Clock, TrendingUp, Briefcase, Activity, Compass } from 'lucide-preact';
+import { AlertCircle, CheckCircle, Clock, Briefcase } from 'lucide-preact';
 import { PensionDetails, ContributionPeriod, PensionInputs } from '../types/pensionTypes';
 import { RETIREMENT_AGE, MINIMUM_CONTRIBUTION_YEARS, COMPLETE_CONTRIBUTION_YEARS, getWorkingConditionMultiplier, getWorkingConditionBonusPercentage } from '../utils/pensionCalculations';
 import { calculateHistoricalContributionPoints } from '../data/historicalSalaries';
-import { format } from 'date-fns';
 import { useTranslation } from '../i18n/useTranslation';
+import { formatMonth } from '../utils/periodDisplay';
 import { formatCurrency, formatPoints, formatYears, formatPercentage } from '../utils/formatters';
 import { useGapAnalysis } from '../hooks/useGapAnalysis';
 import ContributionGapAnalysis from './ContributionGapAnalysis';
@@ -17,12 +17,11 @@ import StabilityBonusTracker from './StabilityBonusTracker';
 import ContributionRecommendations from './ContributionRecommendations';
 import InflationAdjustment from './InflationAdjustment';
 import WhatIfScenarioPanel from './WhatIfScenarioPanel';
-import PrintButton from './PrintButton';
 import PrintHeader from './PrintHeader';
 import PrintSummary from './PrintSummary';
 import {
-  AnimatedNumber, Badge, BreakdownBar, BreakdownList, BreakdownRow, Card, CardContent,
-  CardHeader, CardTitle, MetricStrip, StatCard, Tabs, TabsContent, TabsList, TabsTrigger,
+  AnimatedNumber, Badge, Meter, BreakdownBar, BreakdownList, BreakdownRow, Card, CardContent,
+  CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger,
 } from '@pocroianu/ui/preact';
 import { debouncedAnnounce, getProgressDescription } from '../utils/accessibility';
 
@@ -30,12 +29,22 @@ interface Props {
   standardAge?: number;
   pensionDetails: PensionDetails;
   inputs: PensionInputs;
+  isSample?: boolean;
+  /** Law and point value behind the amount. */
+  basis?: string;
+  /** A new object opens that tab. */
+  requestedTab?: { tab: ResultsTab };
+  nextStep?: Preact.ReactNode;
+  actions?: Preact.ReactNode;
+  charts?: Preact.ReactNode;
+  /** Hidden until there is something to explain. */
+  showDetails?: boolean;
 }
 
-type ResultsTab = 'overview' | 'progress' | 'planning';
+export type ResultsTab = 'overview' | 'progress' | 'planning' | 'charts';
 
 const isResultsTab = (value: string | null): value is ResultsTab =>
-  value === 'overview' || value === 'progress' || value === 'planning';
+  value === 'overview' || value === 'progress' || value === 'planning' || value === 'charts';
 
 const getInitialTab = (): ResultsTab => {
   if (typeof window === 'undefined') return 'overview';
@@ -52,14 +61,25 @@ const getInitialTab = (): ResultsTab => {
 const PensionStats: Preact.FC<Props> = ({
   pensionDetails,
   standardAge = RETIREMENT_AGE,
-  inputs
+  inputs,
+  isSample = false,
+  basis,
+  requestedTab,
+  nextStep,
+  actions,
+  charts,
+  showDetails = true,
 }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { gapAnalysis, hasGaps } = useGapAnalysis(inputs);
   const previousPensionRef = useRef<number>(0);
   const [activeTab, setActiveTab] = useState<ResultsTab>(getInitialTab);
   const [isPrinting, setIsPrinting] = useState(false);
   const hasCalculationError = Boolean(pensionDetails.error);
+
+  useEffect(() => {
+    if (requestedTab) setActiveTab(requestedTab.tab);
+  }, [requestedTab]);
 
   // Persist tab selection to localStorage
   useEffect(() => {
@@ -138,15 +158,12 @@ const PensionStats: Preact.FC<Props> = ({
   // WCAG AA Compliant validation status colors
   // All text maintains minimum 4.5:1 contrast ratio on backgrounds
   const getValidationStatus = () => {
-    if (pensionDetails.error) {
-      // Check if error is due to overlapping periods
-      const isOverlapError = pensionDetails.error === 'overlappingPeriods';
+    // The only other error is "too few years", which has its own translated message below.
+    if (pensionDetails.error === 'overlappingPeriods') {
       return {
         type: 'error',
         icon: <AlertCircle className="w-5 h-5 text-a11y-error-icon" />,
-        message: isOverlapError
-          ? t('pension.contributionPeriods.validation.calculationBlockedByOverlap')
-          : pensionDetails.error,
+        message: t('pension.contributionPeriods.validation.calculationBlockedByOverlap'),
         color: 'bg-a11y-error-bg-subtle border-a11y-error-border text-a11y-error-text'
       };
     }
@@ -178,10 +195,10 @@ const PensionStats: Preact.FC<Props> = ({
 
     if (totalContributiveYears < COMPLETE_CONTRIBUTION_YEARS) {
       return {
-        type: 'warning',
-        icon: <AlertCircle className="w-5 h-5 text-a11y-warning-icon" />,
+        type: 'info',
+        icon: <CheckCircle className="w-5 h-5 text-a11y-info-icon" />,
         message: t('pension.stats.validation.completeContributionYears', { years: Math.ceil(COMPLETE_CONTRIBUTION_YEARS - totalContributiveYears), complete: COMPLETE_CONTRIBUTION_YEARS }),
-        color: 'bg-a11y-warning-bg-subtle border-a11y-warning-border text-a11y-warning-text'
+        color: 'bg-a11y-neutral-bg-subtle border-a11y-neutral-border text-a11y-neutral-text'
       };
     }
 
@@ -194,6 +211,7 @@ const PensionStats: Preact.FC<Props> = ({
   };
 
   const validationStatus = getValidationStatus();
+  const contributiveYears = pensionDetails.totalContributiveYears || 0;
 
   // Compare against the most recent employment period, regardless of entry order.
   const lastJob = inputs.contributionPeriods?.reduce<ContributionPeriod | undefined>((latest, period) => {
@@ -222,121 +240,100 @@ const PensionStats: Preact.FC<Props> = ({
       {/* Print Summary - only visible when printing, shows key results at a glance */}
       {isPrinting && <PrintSummary pensionDetails={pensionDetails} inputs={inputs} />}
 
-      <section
-        className="estimate print-no-break"
-        data-tour="pension-estimate"
-        aria-labelledby="pension-estimate-heading"
-        aria-live="polite"
-      >
-        <div className="estimate-face pui-result" style={{ '--pui-share': typeof replacement === 'number' ? Math.min(1, Math.max(0, replacement / 200)) : 0 }}>
-          <div className="relative flex items-center justify-between gap-2">
-            <h2 id="pension-estimate-heading" className="flex items-center gap-2 text-sm font-semibold">
-              <TrendingUp size={18} aria-hidden="true" />
-              {t('pension.stats.pensionEstimate.title')}
-            </h2>
-            <PrintButton />
-          </div>
-          <div className="relative mt-5">
+      <div className="estimate-column">
+        <div className="estimate-sticky">
+        <section
+          className="estimate print-no-break"
+          data-tour="pension-estimate"
+          aria-labelledby="pension-estimate-heading"
+        >
+          <div className="estimate-face pui-result" style={{ '--pui-share': typeof replacement === 'number' ? Math.min(1, Math.max(0, replacement / 200)) : 0 }}>
+            <div className="estimate-title">
+              <h2 id="pension-estimate-heading">{t(isSample ? 'guide.sample.estimate' : 'pension.stats.pensionEstimate.title')}</h2>
+              {isSample && <span className="sample-badge" data-testid="sample-badge">{t('guide.sample.badge')}</span>}
+            </div>
             {pensionDetails.monthlyPension > 0 ? (
               <>
-                <div id="monthly-pension-label">{t('pension.stats.pensionEstimate.monthlyPension')}</div>
                 <div className="estimate-amount" aria-labelledby="monthly-pension-label" role="status">
                   <AnimatedNumber instant value={pensionDetails.monthlyPension} format={formatCurrency} />
                 </div>
+                <div id="monthly-pension-label" className="estimate-period">{t('pension.stats.pensionEstimate.monthlyPension')}</div>
+                <div className="estimate-year">
+                  <span>{t('pension.stats.pensionEstimate.yearlyPension')}</span>
+                  <strong>{formatCurrency(pensionDetails.monthlyPension * 12)}</strong>
+                </div>
+                <p className="estimate-kind">{t('guide.result.gross')}</p>
               </>
             ) : (
-              <div className="flex items-start gap-4" data-testid="pension-blocked-message" role="status">
-                <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg bg-red-50 text-red-600 dark:bg-red-900/20 dark:text-red-300" aria-hidden="true">
-                  {pensionDetails.error === 'overlappingPeriods' ? (
-                    <AlertCircle className="h-6 w-6" />
-                  ) : (
-                    <Clock className="h-6 w-6" />
-                  )}
+              <p className="estimate-blocked" data-testid="pension-blocked-message" role="status">
+                {pensionDetails.error === 'overlappingPeriods'
+                  ? t('pension.contributionPeriods.validation.calculationBlockedByOverlap')
+                  : inputs.contributionPeriods?.length
+                    ? t('pension.stats.pensionEstimate.completeMinimum')
+                    : t('guide.result.empty')}
+              </p>
+            )}
+          </div>
+
+          <div className="estimate-body">
+            {!hasCalculationError || pensionDetails.error !== 'overlappingPeriods' ? (
+              <div className="stage">
+                <div className="stage-head">
+                  <span>{t('guide.result.stage')}</span>
+                  <strong>{t('guide.result.stageValue', { years: Math.floor(contributiveYears), complete: COMPLETE_CONTRIBUTION_YEARS })}</strong>
                 </div>
-                <div>
-                  <div className="text-sm font-medium text-rose-200">
-                    {t('pension.stats.pensionEstimate.monthlyPension')}
-                  </div>
-                  <p className="mt-2 max-w-xl text-base leading-7">
-                    {pensionDetails.error === 'overlappingPeriods'
-                      ? t('pension.contributionPeriods.validation.calculationBlockedByOverlap')
-                      : pensionDetails.error || t('pension.stats.pensionEstimate.completeMinimum')}
-                  </p>
-                </div>
+                <Meter
+                  label={t('guide.result.stage')}
+                  value={Math.min(COMPLETE_CONTRIBUTION_YEARS, contributiveYears)}
+                  max={COMPLETE_CONTRIBUTION_YEARS}
+                  reference={MINIMUM_CONTRIBUTION_YEARS}
+                  valueText={t('guide.result.stageValue', { years: Math.floor(contributiveYears), complete: COMPLETE_CONTRIBUTION_YEARS })}
+                />
+                <p>{t('guide.result.stageHint', { minimum: MINIMUM_CONTRIBUTION_YEARS, complete: COMPLETE_CONTRIBUTION_YEARS })}</p>
+              </div>
+            ) : null}
+
+            <div className={`status-line rounded-lg ${validationStatus.color}`} role="status">
+              <span aria-hidden="true">{validationStatus.icon}</span>
+              <p>{validationStatus.message}</p>
+            </div>
+            {inputs.birthDate && Number.isFinite(pensionDetails.yearsUntilRetirement) && (
+              <div className={`status-line rounded-lg ${(pensionDetails.yearsUntilRetirement ?? 0) <= 0 ? 'bg-a11y-info-bg-subtle border-a11y-info-border text-a11y-info-text' : 'bg-a11y-neutral-bg-subtle border-a11y-neutral-border text-a11y-neutral-text'}`}>
+                <Clock className="w-5 h-5" aria-hidden="true" />
+                <p>
+                  {(pensionDetails.yearsUntilRetirement ?? 0) <= 0
+                    ? t('pension.stats.retirementStatus.eligible')
+                    : t('pension.stats.retirementStatus.yearsRemaining', { years: pensionDetails.yearsUntilRetirement })}
+                </p>
               </div>
             )}
           </div>
 
-          <div className="estimate-year">
-            <span>{t('pension.stats.pensionEstimate.yearlyPension')}</span>
-            <strong>{formatCurrency((pensionDetails.monthlyPension || 0) * 12)}</strong>
-          </div>
-        </div>
-        <MetricStrip className="estimate-metrics">
-          <StatCard label={t('pension.stats.pointsBreakdown.totalPoints')}
-            value={<>{hasCalculationError ? '—' : <AnimatedNumber instant value={pensionDetails.totalPoints} format={points => formatPoints(points) + ' pts'} />}</>} />
-          <StatCard label={t('pension.stats.pensionEstimate.standardAge')}
-            value={<><AnimatedNumber instant value={standardAge} format={age => String(Math.round(age))} /> <small>{t('pension.stats.timeline.years')}</small></>} />
-          <StatCard label={t('pension.stats.pensionEstimate.rate')}
-            value={typeof replacement === 'number' ? <AnimatedNumber instant value={replacement} format={formatPercentage} /> : replacement} />
-        </MetricStrip>
-        <div className="estimate-note">
-          <span>{t('pension.stats.pensionEstimate.formula')}</span>
-          {replacement !== '—' && gross && (
-            <span>{t('pension.stats.pensionEstimate.salary')}, {formatCurrency(gross)}</span>
-          )}
-        </div>
-      </section>
-
-      <div className="status-pair">
-        {/* Status Card - Always visible */}
-        <div
-          className={`rounded-lg border p-4 ${validationStatus.color}`}
-          role="status"
-          aria-live="polite"
-        >
-          <div className="flex items-start gap-3">
-            <span aria-hidden="true">{validationStatus.icon}</span>
-            <p className="text-sm">{validationStatus.message}</p>
-          </div>
-        </div>
-
-        {/* Retirement Status - Always visible */}
-        <div
-          className={`${hasCalculationError ? 'bg-a11y-neutral-bg-subtle border-a11y-neutral-border text-a11y-neutral-text' : (pensionDetails.yearsUntilRetirement ?? 0) <= 0 ? 'bg-a11y-info-bg-subtle border-a11y-info-border text-a11y-info-text' : 'bg-a11y-neutral-bg-subtle border-a11y-neutral-border text-a11y-neutral-text'} rounded-lg border p-4`}
-          role="status"
-        >
-          <div className="flex items-start gap-3">
-            <Clock className="w-5 h-5 text-a11y-info-icon" aria-hidden="true" />
-            <div>
-              <h3 className="font-medium">{t('pension.stats.retirementStatus.title')}</h3>
-              <p className="text-sm">
-                {hasCalculationError
-                  ? t('pension.stats.retirementStatus.unavailable', 'Complete valid contribution periods to calculate retirement status')
-                  : (pensionDetails.yearsUntilRetirement ?? 0) <= 0
-                  ? t('pension.stats.retirementStatus.eligible')
-                  : t('pension.stats.retirementStatus.yearsRemaining', { years: pensionDetails.yearsUntilRetirement })
-                }
-              </p>
-            </div>
-          </div>
+          {nextStep}
+        </section>
+        {actions}
         </div>
       </div>
 
-      {/* Tabbed Interface - Screen only */}
-      <div className="print:hidden">
+      {showDetails && <div className="estimate-details" id="estimate-details" tabIndex={-1} aria-label={t('guide.details')} role="group">
         <Tabs value={activeTab} onValueChange={tab => setActiveTab(tab as ResultsTab)}>
-          <TabsList label={t('pension.stats.pensionEstimate.title')}>
-            <TabsTrigger value="overview"><TrendingUp size={16} />{t('tabs.overview')}</TabsTrigger>
-            <TabsTrigger value="progress"><Activity size={16} />{t('tabs.progress')}</TabsTrigger>
+          <TabsList className="print:hidden" label={t('guide.details')}>
+            <TabsTrigger value="overview">{t('tabs.overview')}</TabsTrigger>
+            <TabsTrigger value="progress">{t('tabs.progress')}</TabsTrigger>
             <TabsTrigger value="planning">
-              <Compass size={16} />{t('tabs.planning')}
-              {gapCount > 0 && <Badge tone="warning" aria-label={gapCount + ' items'}>{gapCount}</Badge>}
+              {t('tabs.planning')}
+              {gapCount > 0 && <Badge tone="warning" aria-label={t('pension.gapAnalysis.title') + ': ' + gapCount}>{gapCount}</Badge>}
             </TabsTrigger>
+            {charts && <TabsTrigger value="charts">{t('tabs.charts')}</TabsTrigger>}
           </TabsList>
           <TabsContent value={activeTab} className="mt-5">
+          <div className="print:hidden" key={activeTab}>
           {activeTab === 'overview' && (
             <div className="overview-grid">
+              <p className="estimate-formula">
+                <span>{t('pension.stats.pensionEstimate.formula')}</span>
+                {basis && <span>{basis}</span>}
+              </p>
         <div className="overview-cards">
           {/* Timeline Card */}
           <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm dark:border-dark-border dark:bg-dark-bg-secondary print-no-break">
@@ -385,6 +382,12 @@ const PensionStats: Preact.FC<Props> = ({
                   />
                 </div>
               </div>
+              {typeof replacement === 'number' && gross && (
+                <dl className="replacement">
+                  <dt>{t('pension.stats.pensionEstimate.rate')} ({formatCurrency(gross)})</dt>
+                  <dd>{formatPercentage(replacement)}</dd>
+                </dl>
+              )}
             </div>
           </div>
 
@@ -415,7 +418,7 @@ const PensionStats: Preact.FC<Props> = ({
 
           {/* Progress & Analysis Tab */}
           {activeTab === 'progress' && (
-            <div className="space-y-6">
+            <div className="progress-grid">
               {/* Retirement Countdown */}
               {inputs.birthDate && (
                 <RetirementCountdown
@@ -478,7 +481,7 @@ const PensionStats: Preact.FC<Props> = ({
                               </h3>
                             </div>
                             <p className="text-sm text-gray-500 dark:text-dark-text-muted mt-1">
-                              {format(startDate, 'MMM yyyy')} - {format(endDate, 'MMM yyyy')}
+                              {formatMonth(startDate, i18n.language)} - {formatMonth(endDate, i18n.language)}
                             </p>
                           </div>
                           <div className="text-right">
@@ -598,9 +601,12 @@ const PensionStats: Preact.FC<Props> = ({
               )}
             </div>
           )}
+          </div>
+          {/* Stays mounted so the charts are ready when printing */}
+          {charts && <div className={activeTab === 'charts' ? 'charts-panel' : 'charts-panel charts-print-only'}>{charts}</div>}
           </TabsContent>
         </Tabs>
-      </div>
+      </div>}
 
       {/* Print-only content - all tabs visible when printing */}
       {isPrinting && <div className="hidden print:block print:space-y-6">

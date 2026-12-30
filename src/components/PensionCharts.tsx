@@ -38,11 +38,11 @@ const PensionCharts: Preact.FC<Props> = ({ contributionPeriods, birthDate, class
     });
 
     return [
-      { label: 'Normal Employment', value: data.normal, color: 'var(--pui-series-1)' },
-      { label: 'Special Conditions', value: data.special, color: 'var(--pui-series-3)' },
-      { label: 'Non-contributive', value: data.nonContributive, color: 'var(--pui-series-4)' },
+      { label: t('guide.regular'), value: data.normal, color: 'var(--pui-series-1)' },
+      { label: t('guide.special'), value: data.special, color: 'var(--pui-series-3)' },
+      { label: t('guide.nonContributive'), value: data.nonContributive, color: 'var(--pui-series-4)' },
     ];
-  }, [contributionPeriods]);
+  }, [contributionPeriods, t]);
 
   // Calculate data for the period type breakdown
   const periodTypeData = Preact.useMemo(() => {
@@ -57,25 +57,13 @@ const PensionCharts: Preact.FC<Props> = ({ contributionPeriods, birthDate, class
       let label: string;
       
       if (period.nonContributiveType) {
-        if (period.nonContributiveType === 'university') {
-          key = `university_${period.company || 'Unknown'}`;
-          label = `University - ${period.company || 'Unknown'}`;
-        } else if (period.nonContributiveType === 'military') {
-          key = 'military_service';
-          label = 'Military Service';
-        } else if (period.nonContributiveType === 'childCare') {
-          key = 'child_care';
-          label = 'Child Care Leave';
-        } else if (period.nonContributiveType === 'medical') {
-          key = 'medical_leave';
-          label = 'Medical Leave';
-        } else {
-          key = period.nonContributiveType;
-          label = period.nonContributiveType;
-        }
+        // Studies are listed per institution
+        const place = period.nonContributiveType === 'university' ? period.company : '';
+        key = `${period.nonContributiveType}_${place || ''}`;
+        label = t(`pension.contributionPeriods.nonContributivePeriod.${period.nonContributiveType}`) + (place ? ` - ${place}` : '');
       } else {
-        key = `employment_${period.company || 'Unknown'}`;
-        label = `${period.company || 'Unknown'} (${period.workingCondition || 'normal'})`;
+        key = `employment_${period.company || ''}`;
+        label = `${period.company || t('guide.chartsUnknown')} (${t(`pension.contributionPeriods.workingCondition.${period.workingCondition || 'normal'}Short`)})`;
       }
       
       if (!periodData[key]) {
@@ -85,7 +73,7 @@ const PensionCharts: Preact.FC<Props> = ({ contributionPeriods, birthDate, class
     });
 
     return Object.values(periodData).map(({ label, years }) => ({ label, value: years }));
-  }, [contributionPeriods]);
+  }, [contributionPeriods, t]);
 
   const years = (value: number) => `${formatYears(value)} ${t('common.years')}`;
 
@@ -105,12 +93,12 @@ const PensionCharts: Preact.FC<Props> = ({ contributionPeriods, birthDate, class
         <div className="p-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div>
-              <h4 className="text-sm font-medium text-gray-900 mb-4 text-center">Contribution Type Distribution</h4>
-              <BreakdownBar items={contributionTypeData} label="Contribution Type Distribution" format={years} locale={i18n.language} />
+              <h4 className="text-sm font-medium text-gray-900 mb-4 text-center">{t('guide.chartsType')}</h4>
+              <BreakdownBar items={contributionTypeData} label={t('guide.chartsType')} format={years} locale={i18n.language} />
             </div>
             <div>
-              <h4 className="text-sm font-medium text-gray-900 mb-4 text-center">Period Type Distribution</h4>
-              <BreakdownBar items={periodTypeData} label="Period Type Distribution" format={years} locale={i18n.language} />
+              <h4 className="text-sm font-medium text-gray-900 mb-4 text-center">{t('guide.chartsPeriods')}</h4>
+              <BreakdownBar items={periodTypeData} label={t('guide.chartsPeriods')} format={years} locale={i18n.language} />
             </div>
           </div>
         </div>

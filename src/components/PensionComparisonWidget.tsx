@@ -15,7 +15,7 @@ interface Props {
 
 const PensionComparisonWidget: Preact.FC<Props> = ({ monthlyPension }) => {
   const { t } = useTranslation();
-  const [isExpanded, setIsExpanded] = useState(true);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   const comparison = useMemo(() => {
     if (monthlyPension <= 0) return null;
@@ -123,7 +123,7 @@ const PensionComparisonWidget: Preact.FC<Props> = ({ monthlyPension }) => {
                 </div>
                 <div className="flex items-baseline gap-2">
                   <span className={`text-2xl font-bold ${styles.textColor}`}>
-                    {comparison.percentile.toFixed(1)}%
+                    {formatPercentage(comparison.percentile)}
                   </span>
                   <span className="text-sm text-gray-500">
                     {t('pension.comparison.percentileDescription')}

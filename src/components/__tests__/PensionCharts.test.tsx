@@ -6,6 +6,20 @@ jest.mock('../../i18n/useTranslation', () => ({
   useTranslation: () => ({
     t: (key: string) => ({
       'pension.contributionAnalysis.title': 'Contribution Analysis',
+      'guide.chartsType': 'Contribution Type Distribution',
+      'guide.chartsPeriods': 'Period Type Distribution',
+      'guide.chartsUnknown': 'Unknown',
+      'guide.regular': 'Normal Employment',
+      'guide.special': 'Special Conditions',
+      'guide.nonContributive': 'Non-contributive',
+      'pension.contributionPeriods.nonContributivePeriod.university': 'University',
+      'pension.contributionPeriods.nonContributivePeriod.military': 'Military Service',
+      'pension.contributionPeriods.nonContributivePeriod.childCare': 'Child Care Leave',
+      'pension.contributionPeriods.nonContributivePeriod.medical': 'Medical Leave',
+      'pension.contributionPeriods.workingCondition.normalShort': 'normal',
+      'pension.contributionPeriods.workingCondition.groupIShort': 'groupI',
+      'pension.contributionPeriods.workingCondition.groupIIShort': 'groupII',
+      'pension.contributionPeriods.workingCondition.specialConditionsShort': 'specialConditions',
     }[key] || key),
     i18n: { language: 'en' },
   })
@@ -14,6 +28,7 @@ jest.mock('../../i18n/useTranslation', () => ({
 // Mock formatters
 jest.mock('../../utils/formatters', () => ({
   formatYears: (years: number) => String(years),
+  formatPoints: (points: number) => points.toFixed(2),
   formatCurrency: (value: number) => String(value),
 }));
 

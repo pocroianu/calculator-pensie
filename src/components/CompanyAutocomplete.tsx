@@ -27,6 +27,7 @@ interface CompanyAutocompleteProps {
   onChange: (value: string) => void;
   /** All current contribution periods (for extracting user history) */
   currentPeriods?: ContributionPeriod[];
+  id?: string;
   /** Additional CSS classes */
   className?: string;
   /** Data test id */
@@ -89,6 +90,7 @@ const CompanyAutocomplete: Preact.FC<CompanyAutocompleteProps> = ({
   value,
   onChange,
   currentPeriods = [],
+  id,
   className = '',
   'data-testid': dataTestId,
 }) => {
@@ -221,6 +223,7 @@ const CompanyAutocomplete: Preact.FC<CompanyAutocompleteProps> = ({
       <div className="relative">
         <input
           ref={inputRef}
+          id={id}
           type="text"
           value={value}
           onChange={handleInputChange}

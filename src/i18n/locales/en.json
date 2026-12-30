@@ -1,6 +1,6 @@
 {
   "keyboard": {
-    "title": "Keyboard Shortcuts",
+    "title": "Keyboard shortcuts",
     "hint": "Press Esc to close this dialog. Shortcuts are disabled when typing in input fields.",
     "categories": {
       "actions": "Actions",
@@ -23,9 +23,9 @@
     }
   },
   "help": {
-    "title": "Help Center",
+    "title": "Help center",
     "close": "Close",
-    "startTour": "Start Tour",
+    "startTour": "Start tour",
     "openHelp": "Help",
     "skipTour": "Skip",
     "nextStep": "Next",
@@ -34,36 +34,36 @@
     "stepOf": "Step {{current}} of {{total}}",
     "tour": {
       "welcome": {
-        "title": "Welcome to the Pension Calculator!",
+        "title": "Welcome to the pension calculator!",
         "description": "This guided tour will help you understand how to use the calculator to estimate your Romanian pension. Let's get started!"
       },
       "birthDate": {
-        "title": "Birth Date",
+        "title": "Birth date",
         "description": "Enter your birth date here. This is used to calculate your current age and determine when you'll be eligible for retirement (standard retirement age is 65 years)."
       },
       "retirementYear": {
-        "title": "Planned Retirement Year",
+        "title": "Planned retirement year",
         "description": "Enter the year you plan to retire. The calculator will suggest a year based on the standard retirement age of 65, but you can adjust this."
       },
       "contributionPeriods": {
-        "title": "Contribution Periods",
+        "title": "Contribution periods",
         "description": "Add your employment periods here. Each period contributes to your pension points based on salary and duration. You can also add non-contributive periods like military service or university."
       },
       "workingConditions": {
-        "title": "Working Conditions",
+        "title": "Working conditions",
         "description": "If you worked in difficult or special conditions, you may be entitled to bonus points: Group II (Difficult) gives 25% bonus, Group I (Very Difficult) and Special Conditions give 50% bonus."
       },
       "pensionEstimate": {
-        "title": "Your Pension Estimate",
+        "title": "Your pension estimate",
         "description": "This shows your estimated monthly and yearly pension based on your total points. The calculation uses the 2024 reference value of 81.03 RON per point."
       },
       "complete": {
-        "title": "Tour Complete!",
+        "title": "Tour complete!",
         "description": "You now know the basics! Feel free to explore the FAQ section for more detailed information about how pension calculations work."
       }
     },
     "faq": {
-      "title": "Frequently Asked Questions",
+      "title": "Frequently asked questions",
       "questions": {
         "howCalculated": {
           "question": "How is the pension calculated?",
@@ -150,9 +150,9 @@
     }
   },
   "periodTemplates": {
-    "title": "Period Templates",
+    "title": "Period templates",
     "available": "available",
-    "saveCustomTemplate": "Create Custom Template",
+    "saveCustomTemplate": "Create custom template",
     "categories": {
       "all": "All",
       "employment": "Employment",
@@ -161,44 +161,44 @@
     },
     "templates": {
       "standardEmployment": {
-        "name": "Standard Employment",
+        "name": "Standard employment",
         "description": "Normal working conditions with regular salary"
       },
       "difficultConditions": {
-        "name": "Difficult Conditions (Group II)",
+        "name": "Difficult conditions (Group II)",
         "description": "25% bonus on contribution points"
       },
       "veryDifficultConditions": {
-        "name": "Very Difficult (Group I)",
+        "name": "Very difficult (Group I)",
         "description": "50% bonus on contribution points"
       },
       "specialConditions": {
-        "name": "Special Conditions",
+        "name": "Special conditions",
         "description": "50% bonus on contribution points for hazardous work"
       },
       "university": {
-        "name": "University Studies",
+        "name": "University studies",
         "description": "0.25 points per year for higher education"
       },
       "military": {
-        "name": "Military Service",
+        "name": "Military service",
         "description": "0.25 points per year for military service"
       },
       "childCare": {
-        "name": "Child Care Leave",
+        "name": "Child care leave",
         "description": "0.25 points per year for child care"
       },
       "medicalLeave": {
-        "name": "Medical Leave",
+        "name": "Medical leave",
         "description": "0.20 points per year for medical leave"
       }
     },
     "form": {
-      "name": "Template Name",
-      "namePlaceholder": "e.g., My IT Job Template",
+      "name": "Template name",
+      "namePlaceholder": "e.g., my IT job template",
       "description": "Description",
       "descriptionPlaceholder": "Optional description for this template",
-      "type": "Template Type"
+      "type": "Template type"
     },
     "validation": {
       "nameRequired": "Template name is required",
@@ -270,7 +270,7 @@
     "validationError": "Validation error: {{message}}",
     "calculationResult": "Calculation result: {{value}}",
     "dateFormat": "Date format: YYYY-MM-DD",
-    "currencyFormat": "Amount in Romanian Lei (RON)",
+    "currencyFormat": "Amount in Romanian lei (RON)",
     "percentageFormat": "Value in percentage",
     "periodStatus": "Period {{index}}: {{status}}",
     "pensionEstimateUpdate": "Pension estimate updated: {{monthly}} per month",
@@ -279,12 +279,12 @@
   "error": {
     "title": "Something went wrong",
     "description": "An unexpected error occurred. Please try again or reload the page.",
-    "tryAgain": "Try Again",
-    "reloadPage": "Reload Page",
-    "details": "Error Details",
+    "tryAgain": "Try again",
+    "reloadPage": "Reload page",
+    "details": "Error details",
     "chartError": "Unable to display chart",
     "chartErrorDescription": "There was a problem rendering the chart. Please try again.",
-    "calculationError": "Calculation Error",
+    "calculationError": "Calculation error",
     "calculationErrorDescription": "There was a problem calculating your pension. Please check your inputs and try again."
   },
   "validation": {
@@ -298,26 +298,26 @@
     "retirementAgeTooOld": "Retirement age cannot be more than 90 years"
   },
   "importExport": {
-    "title": "Data Management",
+    "title": "Data management",
     "export": {
-      "button": "Export Data",
-      "title": "Export Your Data",
+      "button": "Export data",
+      "title": "Export your data",
       "description": "Download your calculation data as a JSON file for backup or transfer.",
       "success": "Data exported successfully",
       "filename": "pension-data"
     },
     "pdf": {
-      "button": "Download PDF Report",
-      "title": "PDF Report",
+      "button": "Download PDF report",
+      "title": "PDF report",
       "description": "Generate a professional PDF report with your pension calculation summary, points breakdown, and contribution period list.",
       "success": "PDF report generated successfully",
       "filename": "pension-report"
     },
     "import": {
-      "button": "Import Data",
-      "title": "Import Data",
+      "button": "Import data",
+      "title": "Import data",
       "description": "Load previously exported data from a JSON file.",
-      "selectFile": "Select File",
+      "selectFile": "Select file",
       "dragDrop": "or drag and drop a JSON file here",
       "success": "Data imported successfully",
       "confirm": "Import",
@@ -332,20 +332,20 @@
       "readError": "Could not read the file. Please try again."
     },
     "warning": {
-      "title": "Replace Current Data?",
+      "title": "Replace current data?",
       "message": "Importing will replace all your current calculation data. This action cannot be undone."
     }
   },
   "csvImport": {
     "title": "Import from CSV",
-    "button": "Import Periods from CSV",
+    "button": "Import periods from CSV",
     "description": "Import contribution periods from a CSV file exported from payroll systems or work history documents.",
     "success": "Contribution periods imported successfully",
-    "selectFile": "Select CSV File",
+    "selectFile": "Select CSV file",
     "dragDrop": "or drag and drop a CSV file here",
     "back": "Back",
     "next": "Continue",
-    "import": "Import {{count}} Periods",
+    "import": "Import {{count}} periods",
     "steps": {
       "upload": "Select a CSV file to import",
       "mapping": "Map CSV columns to period fields",
@@ -356,7 +356,7 @@
       "description": "Upload a CSV file with your work history. The file should contain columns for dates, salary, and optionally company name and working conditions."
     },
     "format": {
-      "title": "Supported CSV Format",
+      "title": "Supported CSV format",
       "headers": "First row should contain column headers",
       "dates": "Dates can be in YYYY-MM-DD, DD/MM/YYYY, or DD-MM-YYYY format",
       "salary": "Salary should be a number (currency symbols will be removed)"
@@ -368,12 +368,12 @@
       "sampleData": "Sample data ({{count}} rows total)"
     },
     "fields": {
-      "fromDate": "Start Date",
-      "toDate": "End Date",
+      "fromDate": "Start date",
+      "toDate": "End date",
       "company": "Company",
-      "salary": "Monthly Gross Salary",
-      "workingCondition": "Working Condition",
-      "nonContributiveType": "Non-contributive Type"
+      "salary": "Monthly gross salary",
+      "workingCondition": "Working condition",
+      "nonContributiveType": "Non-contributive type"
     },
     "preview": {
       "allValid": "All rows are valid and ready to import",
@@ -397,29 +397,29 @@
       "readError": "Could not read the file. Please try again.",
       "missingRequiredFields": "Please map all required fields: {{fields}}",
       "requiredFieldsNotMapped": "Please map the required fields (Start Date and End Date).",
-      "invalidDate": "Row {{row}}: Invalid date in {{field}} (\"{{value}}\")",
-      "endDateBeforeStartDate": "Row {{row}}: End date must be after start date",
-      "salaryRequired": "Row {{row}}: Salary is required for employment periods"
+      "invalidDate": "Row {{row}}: invalid date in {{field}} (\"{{value}}\")",
+      "endDateBeforeStartDate": "Row {{row}}: end date must be after start date",
+      "salaryRequired": "Row {{row}}: salary is required for employment periods"
     }
   },
   "vprAdmin": {
-    "title": "VPR Configuration",
-    "currentValue": "Current VPR Value",
+    "title": "VPR configuration",
+    "currentValue": "Current VPR value",
     "edit": "Edit",
     "year": "Year",
     "value": "Value",
-    "effectiveDate": "Effective Date",
+    "effectiveDate": "Effective date",
     "description": "Description",
     "optional": "optional",
-    "descriptionPlaceholder": "e.g., Annual government update",
+    "descriptionPlaceholder": "e.g., annual government update",
     "saving": "Saving...",
-    "historicalValues": "Historical Values",
-    "addHistorical": "Add Historical Value",
+    "historicalValues": "Historical values",
+    "addHistorical": "Add historical value",
     "current": "Current",
     "actions": "Actions",
-    "export": "Export Config",
-    "import": "Import Config",
-    "reset": "Reset to Defaults",
+    "export": "Export config",
+    "import": "Import config",
+    "reset": "Reset to defaults",
     "confirmReset": "Click again to confirm reset",
     "lastUpdated": "Last updated",
     "info": "The VPR (Pension Point Reference Value) is updated annually by the Romanian government. Changes here will immediately affect all pension calculations.",
@@ -431,7 +431,7 @@
     "resetSuccess": "Configuration reset to defaults",
     "importError": "Failed to import configuration",
     "readError": "Failed to read file",
-    "openAdmin": "VPR Settings"
+    "openAdmin": "VPR settings"
   },
   "toast": {
     "actions": {
@@ -454,48 +454,49 @@
     }
   },
   "tabs": {
-    "overview": "Overview",
-    "progress": "Progress & Analysis",
-    "planning": "Planning & Scenarios"
+    "overview": "How it adds up",
+    "progress": "Your progress",
+    "planning": "What you can change",
+    "charts": "Charts"
   },
   "pension": {
-    "title": "Romanian Pension Calculator",
+    "title": "Your pension calculator",
     "description": "Calculate your pension according to the 2024 Romanian pension system",
     "personalInfo": {
-      "title": "Personal Information",
-      "birthDate": "Birth Date",
-      "plannedRetirementYear": "Planned Retirement Year",
-      "use2061": "Use 2061"
+      "title": "About you",
+      "birthDate": "Date of birth",
+      "plannedRetirementYear": "Year you want to retire",
+      "use2061": "Use {{year}}"
     },
     "contributionPeriods": {
-      "title": "Contribution Periods",
-      "addPeriod": "Add Period",
-      "removePeriod": "Remove Period",
-      "expand": "Expand period",
-      "collapse": "Collapse period",
-      "expandAll": "Expand all periods",
-      "collapseAll": "Collapse all periods",
-      "monthlyGrossSalary": "Monthly Gross Salary",
-      "startDate": "Start Date",
-      "endDate": "End Date",
-      "company": "Company",
-      "employmentPeriod": "Employment Period",
+      "title": "Where and when you worked",
+      "addPeriod": "Add a period",
+      "removePeriod": "Delete period",
+      "expand": "Open period",
+      "collapse": "Close period",
+      "expandAll": "Open all",
+      "collapseAll": "Close all",
+      "monthlyGrossSalary": "Monthly gross salary",
+      "startDate": "From",
+      "endDate": "To",
+      "company": "Employer",
+      "employmentPeriod": "Job",
       "dateSection": "When",
-      "periodType": "Period Type",
-      "typeEmployment": "Employment",
+      "periodType": "What did you do in this period?",
+      "typeEmployment": "I worked",
       "employmentDetails": "Details",
       "durationYear": "year",
       "durationYears": "years",
       "durationMonth": "month",
       "durationMonths": "months",
       "lessThanMonth": "Less than a month",
-      "progressLabel": "Contribution Progress",
+      "progressLabel": "Contribution progress",
       "minimumLabel": "minimum",
       "emptyTitle": "No contribution periods yet",
       "emptyDescription": "Add your employment history and non-contributive periods to calculate your pension.",
-      "addEmployment": "Add Employment Period",
-      "addNonContributive": "Add Non-Contributive Period",
-      "quickFill": "Quick fill",
+      "addEmployment": "Add employment period",
+      "addNonContributive": "Add non-contributive period",
+      "quickFill": "Length",
       "vsNationalAvg": "vs national avg",
       "completionLabel": "{{percent}}% complete",
       "validation": {
@@ -508,18 +509,18 @@
         "endDateBeforeStartDate": "End date must be after start date",
         "dateTooOld": "Date cannot be more than 100 years ago",
         "salaryOutOfRange": "Salary must be between {{min}} and {{max}} RON",
-        "periodsOverlap": "This period overlaps with Period {{period1}} and {{period2}}",
-        "overlapWarningTitle": "Overlapping Periods Detected",
-        "overlapWarningDescription": "Some contribution periods overlap. Please fix the overlapping dates to enable pension calculation.",
-        "overlapSummary": "Period {{period1}} and Period {{period2}} have overlapping dates",
-        "calculationBlockedByOverlap": "Pension calculation is disabled until overlapping periods are resolved"
+        "periodsOverlap": "These dates overlap with another period. Correct the start or end.",
+        "overlapWarningTitle": "Some of your periods overlap",
+        "overlapWarningDescription": "Two periods cannot share the same days.",
+        "overlapSummary": "“{{period1}}” and “{{period2}}” share some days",
+        "calculationBlockedByOverlap": "Correct the overlapping periods to see your estimate"
       },
       "workingCondition": {
-        "label": "Working Conditions",
-        "normal": "Normal Conditions",
-        "groupII": "Group II - Difficult (25% bonus)",
-        "groupI": "Group I - Very Difficult (50% bonus)",
-        "specialConditions": "Special Conditions (50% bonus)",
+        "label": "Working conditions",
+        "normal": "Normal conditions",
+        "groupII": "Group II - difficult (25% bonus)",
+        "groupI": "Group I - very difficult (50% bonus)",
+        "specialConditions": "Special conditions (50% bonus)",
         "bonusApplied": "{{bonus}} bonus will be applied to contribution points",
         "normalShort": "Normal",
         "groupIIShort": "Group II",
@@ -527,90 +528,90 @@
         "specialConditionsShort": "Special"
       },
       "nonContributivePeriod": {
-        "label": "Non-contributive Period",
-        "military": "Military Service",
+        "label": "Non-contributive period",
+        "military": "Military service",
         "university": "University",
-        "childCare": "Child Care",
-        "medical": "Medical Leave"
+        "childCare": "Child care",
+        "medical": "Medical leave"
       }
     },
     "contributionAnalysis": {
-      "title": "Contribution Analysis",
-      "totalPoints": "Total Points",
-      "monthlyPension": "Monthly Pension",
-      "yearlyPension": "Yearly Pension",
-      "retirementAge": "Retirement Age",
-      "contributionYears": "Contribution Years",
-      "minimumRequired": "Minimum Required",
-      "completeContribution": "Complete Contribution",
-      "stabilityPoints": "Stability Points",
-      "nonContributivePoints": "Non-contributive Points"
+      "title": "Contribution analysis",
+      "totalPoints": "Total points",
+      "monthlyPension": "Monthly pension",
+      "yearlyPension": "Yearly pension",
+      "retirementAge": "Retirement age",
+      "contributionYears": "Contribution years",
+      "minimumRequired": "Minimum required",
+      "completeContribution": "Complete contribution",
+      "stabilityPoints": "Stability points",
+      "nonContributivePoints": "Non-contributive points"
     },
     "stats": {
       "validation": {
-        "noContributionPeriods": "Add your contribution periods to calculate your pension",
-        "minimumContributionYears": "You need {{years}} more years to reach the minimum contribution period of {{minimum}} years",
-        "completeContributionYears": "You need {{years}} more years to reach the complete contribution period of {{complete}} years",
-        "allConditionsMet": "All pension conditions are met"
+        "noContributionPeriods": "You have not added any periods yet",
+        "minimumContributionYears": "You need {{years}} more years of work to reach the minimum of {{minimum}}",
+        "completeContributionYears": "You need {{years}} more years of work to reach the full {{complete}}",
+        "allConditionsMet": "You have the full contribution period"
       },
       "retirementStatus": {
-        "title": "Retirement Status",
-        "eligible": "Eligible for retirement",
-        "yearsRemaining": "{{years}} years remaining"
+        "title": "Time to retirement",
+        "eligible": "You have reached the standard retirement age",
+        "yearsRemaining": "{{years}} years until the standard age"
       },
       "timeline": {
-        "title": "Timeline",
-        "currentAge": "Current Age",
-        "retirementAge": "Retirement Age",
+        "title": "Age and years worked",
+        "currentAge": "Your age",
+        "retirementAge": "Retirement age",
         "years": "years"
       },
       "contributionProgress": {
-        "title": "Contribution Progress",
-        "years": "YEARS"
+        "title": "Years worked",
+        "years": "years"
       },
       "pointsBreakdown": {
-        "title": "Points Breakdown",
-        "contribution": "Contribution",
-        "stability": "Stability",
-        "nonContributive": "Non-contributive",
-        "totalPoints": "Total Points"
+        "title": "Your points",
+        "contribution": "From salaries",
+        "stability": "From long service",
+        "nonContributive": "From other periods",
+        "totalPoints": "Total points"
       },
       "periodBreakdown": {
-        "title": "Period Breakdown",
+        "title": "Points for each period",
         "noPeriodsYet": "No contribution periods added yet",
-        "monthlyGrossSalary": "Monthly Gross Salary",
-        "workingCondition": "Working Condition",
-        "nonContributiveType": "Non-contributive Type",
+        "monthlyGrossSalary": "Monthly gross salary",
+        "workingCondition": "Working condition",
+        "nonContributiveType": "Non-contributive type",
         "percentageOfTotal": "of total points"
       },
       "pensionEstimate": {
-        "title": "Pension Estimate",
-        "monthlyPension": "Monthly Pension",
-        "yearlyPension": "Yearly Pension",
+        "title": "Your estimated pension",
+        "monthlyPension": "Per month",
+        "yearlyPension": "Per year",
         "pillar": "Pillar I",
-        "rate": "Gross replacement rate",
+        "rate": "Pension compared with latest gross salary",
         "salary": "Latest gross salary",
         "standardAge": "Standard age",
         "basedOn": "Based on {{points}} total points",
-        "formula": "Based on the 2024 Romanian pension calculation formula",
-        "completeMinimum": "Complete the minimum contribution period to see your estimated pension"
+        "formula": "Your monthly pension is your points multiplied by the value of one point.",
+        "completeMinimum": "You need at least 15 years of work to see an amount"
       }
     },
     "gapAnalysis": {
-      "title": "Contribution Gap Analysis",
+      "title": "Contribution gap analysis",
       "noGapsFound": "No significant gaps detected in your contribution timeline. Great job maintaining continuous employment!",
       "gap": "gap",
       "gaps": "gaps",
       "months": "months",
-      "totalDuration": "Total Gap Duration",
-      "pointsLost": "Estimated Points Lost",
-      "pensionImpact": "Pension Impact",
-      "identifiedGaps": "Identified Gaps",
+      "totalDuration": "Total gap duration",
+      "pointsLost": "Estimated points lost",
+      "pensionImpact": "Pension impact",
+      "identifiedGaps": "Identified gaps",
       "gapLabel": "Gap",
-      "viewStrategies": "View Strategies to Fill Gaps",
-      "suggestedStrategies": "Suggested Strategies",
-      "estimatedGain": "Est. Point Gain",
-      "pensionIncrease": "Pension Increase",
+      "viewStrategies": "View strategies to fill gaps",
+      "suggestedStrategies": "Suggested strategies",
+      "estimatedGain": "Est. point gain",
+      "pensionIncrease": "Pension increase",
       "feasibility": {
         "high": "High",
         "medium": "Medium",
@@ -618,23 +619,23 @@
       },
       "strategies": {
         "voluntaryContributions": {
-          "title": "Voluntary Contributions",
+          "title": "Voluntary contributions",
           "description": "Make retroactive voluntary pension contributions to cover gap periods. Contact CNPP for eligibility."
         },
         "extendPreviousEmployment": {
-          "title": "Extend Previous Employment",
+          "title": "Extend previous employment",
           "description": "If possible, negotiate to have previous employment periods extended or corrected in records."
         },
         "partTimeWork": {
-          "title": "Part-Time Work",
+          "title": "Part-time work",
           "description": "Consider part-time employment to start accumulating contribution points for current/recent gaps."
         },
         "childCareCredit": {
-          "title": "Child Care Credit",
+          "title": "Child care credit",
           "description": "If you have children, you may be eligible for child care credits to cover some gap periods."
         },
         "universityCredit": {
-          "title": "University/Education Credit",
+          "title": "University or education credit",
           "description": "University study periods may qualify as non-contributive periods worth 0.25 points per year."
         }
       }
@@ -651,28 +652,28 @@
       "nonContributive": "Non-contrib.",
       "disclaimer": "This is an estimate only. For official information, consult CNPP.",
       "charts": {
-        "sectionTitle": "Charts & Visualizations",
+        "sectionTitle": "Charts & visualizations",
         "sectionDescription": "Visual representation of your pension calculation data",
-        "normalEmployment": "Normal Employment",
-        "specialConditions": "Special Conditions",
+        "normalEmployment": "Normal employment",
+        "specialConditions": "Special conditions",
         "nonContributive": "Non-Contributive",
-        "contributionTypeTitle": "Contribution Type Distribution",
-        "periodTypeTitle": "Period Type Distribution"
+        "contributionTypeTitle": "Contribution type distribution",
+        "periodTypeTitle": "Period type distribution"
       }
     },
     "earlyRetirement": {
-      "title": "Early Retirement Scenarios",
+      "title": "Early retirement scenarios",
       "scenariosAvailable": "{{count}} scenarios available",
       "notEligible": "Not eligible",
-      "infoTitle": "Early Retirement Penalties",
+      "infoTitle": "Early retirement penalties",
       "infoDescription": "Retiring before age 65 incurs a {{penalty}}% pension reduction per year. Minimum early retirement age is {{minAge}}.",
-      "eligibilityRequired": "Eligibility Requirements",
+      "eligibilityRequired": "Eligibility requirements",
       "completeContributionRequired": "Early retirement requires {{required}} years of contributions. You currently have {{current}} years.",
-      "standardRetirement": "Standard Retirement (Full Pension)",
+      "standardRetirement": "Standard retirement (full pension)",
       "atAge": "At age {{age}}",
       "perMonth": "per month",
       "retireAt": "Retire at",
-      "yearsEarly": "Years Early",
+      "yearsEarly": "Years early",
       "penalty": "Penalty",
       "monthlyPension": "Monthly",
       "monthlyLoss": "Loss",
@@ -686,26 +687,26 @@
       }
     },
     "periodSummary": {
-      "title": "Career Timeline",
+      "title": "Career timeline",
       "noPeriods": "Add contribution periods to see your career timeline",
       "period": "period",
       "periods": "periods",
       "employment": "Employment",
       "nonContributive": "Non-contributive",
-      "totalYears": "Total Years",
+      "totalYears": "Total years",
       "legend": "Legend",
       "legendGroupII": "Group II",
       "legendGroupI": "Group I",
       "legendSpecial": "Special"
     },
     "countdown": {
-      "title": "Retirement Countdown",
+      "title": "Retirement countdown",
       "years": "Years",
       "months": "Months",
       "days": "Days",
       "totalDays": "{{days}} total days remaining",
-      "progressToRetirement": "Progress to Retirement",
-      "careerStart": "Career Start",
+      "progressToRetirement": "Progress to retirement",
+      "careerStart": "Career start",
       "retirement": "Retirement",
       "alreadyEligible": "You've reached retirement age!",
       "congratulations": "Congratulations on reaching this milestone. You are now eligible for retirement benefits.",
@@ -725,32 +726,32 @@
       }
     },
     "salaryHistory": {
-      "title": "Salary Progression Over Time",
+      "title": "Salary progression over time",
       "description": "Compare your salary history with the national average",
       "noData": "Add employment periods with salary data to see your salary progression chart",
-      "yourSalary": "Your Salary",
-      "nationalAverage": "National Average",
+      "yourSalary": "Your salary",
+      "nationalAverage": "National average",
       "year": "Year",
       "salaryRON": "Salary (RON)",
       "vsAverage": "vs average",
-      "avgRatio": "Avg. vs National",
-      "yearsAbove": "Years Above Avg.",
-      "yearsBelow": "Years Below Avg.",
+      "avgRatio": "Avg. vs national",
+      "yearsAbove": "Years above avg.",
+      "yearsBelow": "Years below avg.",
       "aboveAverage": "Above average",
       "belowAverage": "Below average",
       "nationalAverageLine": "National average"
     },
     "pointsAccumulation": {
-      "title": "Pension Points Accumulation",
+      "title": "Pension points accumulation",
       "description": "Track how your pension points grow over your career timeline",
       "noData": "Add contribution periods to see your points accumulation chart",
       "year": "Year",
       "points": "Points",
-      "totalPoints": "Total Points",
-      "contributionPoints": "Contribution Points",
-      "stabilityPoints": "Stability Points",
-      "nonContributivePoints": "Non-Contributive Points",
-      "totalPointsLabel": "Total Points",
+      "totalPoints": "Total points",
+      "contributionPoints": "Contribution points",
+      "stabilityPoints": "Stability points",
+      "nonContributivePoints": "Non-contributive points",
+      "totalPointsLabel": "Total points",
       "contributionLabel": "Contribution",
       "stabilityLabel": "Stability",
       "nonContributiveLabel": "Non-Contrib.",
@@ -760,66 +761,66 @@
       "legendNonContributive": "Points from non-work periods"
     },
     "specialRetirement": {
-      "title": "Special Working Conditions Retirement",
+      "title": "Special working conditions retirement",
       "earliestAge": "Earliest: {{age}} years",
       "standardAge": "Standard: 65 years",
-      "infoTitle": "Reduced Retirement Age for Special Conditions",
+      "infoTitle": "Reduced retirement age for special conditions",
       "infoDescription": "Workers who have spent time in Group I (very difficult), Group II (difficult), or special working conditions may be eligible to retire earlier than the standard retirement age of 65.",
-      "standardRetirement": "Standard Retirement Age",
+      "standardRetirement": "Standard retirement age",
       "withoutSpecialConditions": "Without special working conditions",
-      "yourCategories": "Your Special Working Conditions",
-      "retirementAge": "Retirement Age",
-      "yearsWorked": "Years Worked",
-      "yearsRequired": "Years Required",
+      "yourCategories": "Your special working conditions",
+      "retirementAge": "Retirement age",
+      "yearsWorked": "Years worked",
+      "yearsRequired": "Years required",
       "currentlyEligible": "You are currently eligible for this reduced retirement age!",
       "yearsUntilEligible": "{{years}} years until you reach this retirement age",
       "needsMinimumContribution": "You need to meet the minimum 15 years contribution requirement",
       "needsMoreYearsInCondition": "Need {{needed}} more years in this condition for full reduction",
       "progressToMinimum": "Progress to minimum requirement",
-      "bestOption": "Best Early Retirement Option",
+      "bestOption": "Best early retirement option",
       "bestOptionDetails": "Based on your work history, you can retire at age {{age}} ({{reduction}} years earlier than standard)",
       "disclaimer": "These calculations are estimates based on Romanian pension law (Legea 263/2010). Actual eligibility may depend on additional factors. Please consult with Casa Nationala de Pensii Publice (CNPP) for official information.",
       "categories": {
         "groupI": {
-          "name": "Group I - Very Difficult Conditions",
+          "name": "Group I - very difficult conditions",
           "description": "Underground mining, nuclear, chemical industries, and other hazardous work with 50% bonus and up to 10 years earlier retirement"
         },
         "groupII": {
-          "name": "Group II - Difficult Conditions",
+          "name": "Group II - difficult conditions",
           "description": "Heavy industry, construction, metallurgy with 25% bonus and up to 5 years earlier retirement"
         },
         "specialConditions": {
-          "name": "Special Conditions",
+          "name": "Special conditions",
           "description": "Other hazardous work environments with 50% bonus and up to 10 years earlier retirement"
         }
       }
     },
     "stabilityTracker": {
-      "title": "Stability Bonus Progress",
+      "title": "Stability bonus progress",
       "tier1": "Tier 1 (26-30 years)",
       "tier2": "Tier 2 (31-35 years)",
       "tier3": "Tier 3 (36-40 years)",
-      "overallProgress": "Overall Stability Progress",
-      "minimumRequired": "Minimum Contribution Required",
+      "overallProgress": "Overall stability progress",
+      "minimumRequired": "Minimum contribution required",
       "needMoreYears": "You need {{years}} more years of contributions to start earning stability points.",
       "current": "Current",
       "pointsPerYear": "pts/year",
       "yearsRange": "Years {{start}}-{{end}}",
-      "nextTier": "Next Tier",
+      "nextTier": "Next tier",
       "yearsToNextTier": "{{years}} years to reach next tier",
-      "maxTierReached": "Maximum Tier Reached!",
+      "maxTierReached": "Maximum tier reached!",
       "congratulations": "You have reached the maximum stability bonus tier. Excellent work!",
-      "totalStabilityPoints": "Total Stability Points",
-      "contributionYears": "Contribution Years"
+      "totalStabilityPoints": "Total stability points",
+      "contributionYears": "Contribution years"
     },
     "comparison": {
-      "title": "National Pension Comparison",
-      "percentileRanking": "Percentile Ranking",
+      "title": "National pension comparison",
+      "percentileRanking": "Percentile ranking",
       "percentileDescription": "of Romanian pensioners earn less",
-      "visualComparison": "Visual Comparison",
-      "yourPension": "Your Pension",
-      "nationalAverage": "National Average",
-      "minimumPension": "Minimum Pension",
+      "visualComparison": "Visual comparison",
+      "yourPension": "Your pension",
+      "nationalAverage": "National average",
+      "minimumPension": "Minimum pension",
       "aboveAverage": "above average",
       "belowAverage": "below average",
       "aboveMinimum": "above minimum",
@@ -830,9 +831,9 @@
       "category": {
         "excellent": "Excellent",
         "good": "Good",
-        "above_average": "Above Average",
+        "above_average": "Above average",
         "average": "Average",
-        "below_average": "Below Average",
+        "below_average": "Below average",
         "low": "Low"
       },
       "percentileContext": {
@@ -845,26 +846,26 @@
       }
     },
     "inflationAdjustment": {
-      "title": "Inflation Impact Analysis",
+      "title": "Inflation impact analysis",
       "description": "See how inflation could affect your pension's purchasing power over time",
-      "inflationRate": "Annual Inflation Rate",
-      "projectionYears": "Projection Period",
+      "inflationRate": "Annual inflation rate",
+      "projectionYears": "Projection period",
       "yearsLabel": "years",
-      "currentPension": "Current Pension Value",
-      "futureValue": "Future Purchasing Power",
-      "purchasingPowerLoss": "Purchasing Power Loss",
+      "currentPension": "Current pension value",
+      "futureValue": "Future purchasing power",
+      "purchasingPowerLoss": "Purchasing power loss",
       "afterYears": "After {{years}} years",
       "perMonth": "/month",
-      "realValue": "Real Value",
-      "nominalValue": "Nominal Value",
-      "cumulativeInflation": "Cumulative Inflation",
-      "yearByYear": "Year-by-Year Projection",
+      "realValue": "Real value",
+      "nominalValue": "Nominal value",
+      "cumulativeInflation": "Cumulative inflation",
+      "yearByYear": "Year-by-year projection",
       "year": "Year",
-      "realPurchasingPower": "Real Value",
+      "realPurchasingPower": "Real value",
       "loss": "Loss",
       "lossPercent": "Loss %",
       "summary": "After {{years}} years at {{rate}}% annual inflation, your pension of {{pension}} would have the purchasing power of {{realValue}} in today's money - a loss of {{lossPercent}}%.",
-      "averageAnnualLoss": "Average Annual Loss",
+      "averageAnnualLoss": "Average annual loss",
       "presets": {
         "optimistic": "Optimistic (2.5%)",
         "moderate": "Moderate (4%)",
@@ -873,19 +874,19 @@
         "custom": "Custom"
       },
       "severity": {
-        "low": "Low Impact",
-        "moderate": "Moderate Impact",
-        "high": "High Impact",
-        "severe": "Severe Impact"
+        "low": "Low impact",
+        "moderate": "Moderate impact",
+        "high": "High impact",
+        "severe": "Severe impact"
       },
       "note": "This projection assumes no pension indexation. In practice, Romanian pensions are periodically adjusted by the government, which may partially offset inflation.",
       "disclaimer": "These projections are estimates for planning purposes only. Actual inflation rates will vary. Consult a financial advisor for personalized retirement planning."
     },
     "recommendations": {
-      "title": "Personalized Recommendations",
+      "title": "Personalized recommendations",
       "highPriorityCount": "important",
       "recommendationCount": "{{count}} tips",
-      "potentialGain": "Potential Pension Increase",
+      "potentialGain": "Potential pension increase",
       "perMonth": "/month",
       "showMore": "Show {{count}} more tips",
       "showLess": "Show less",
@@ -896,56 +897,56 @@
         "low": "Tip"
       },
       "milestones": {
-        "minimumTitle": "Reach Minimum Contribution Period",
+        "minimumTitle": "Reach minimum contribution period",
         "minimumDescription": "You need {{years}} more years of contributions to reach the minimum {{minimum}}-year requirement and become eligible for a pension.",
-        "completeTitle": "Reach Complete Contribution Period",
+        "completeTitle": "Reach complete contribution period",
         "completeDescription": "Contributing for {{years}} more years to reach {{complete}} years would unlock early retirement eligibility and add approximately {{additionalPension}} RON/month."
       },
       "stability": {
-        "nextTierTitle": "Unlock Stability Tier {{tier}}",
+        "nextTierTitle": "Unlock stability tier {{tier}}",
         "nextTierDescription": "In {{years}} more years of contributions, you will enter stability Tier {{tier}} earning {{pointsPerYear}} bonus points/year, worth up to {{potentialPension}} RON/month extra.",
-        "currentTierTitle": "Complete Stability Tier {{tier}}",
+        "currentTierTitle": "Complete stability tier {{tier}}",
         "currentTierDescription": "You are currently in Tier {{tier}}. {{years}} more years will complete this tier, earning {{remainingPoints}} additional stability points (+{{remainingPension}} RON/month).",
-        "maxReachedTitle": "Maximum Stability Achieved!",
+        "maxReachedTitle": "Maximum stability achieved!",
         "maxReachedDescription": "Congratulations! You have reached the maximum stability bonus tier. Your long career is fully rewarded with the highest stability points."
       },
       "salary": {
-        "belowAverageTitle": "Your Salary is Below National Average",
+        "belowAverageTitle": "Your salary is below national average",
         "belowAverageDescription": "Your current salary ({{currentSalary}} RON) is below the national average ({{nationalAverage}} RON). Reaching the average would add {{additionalPointsPerYear}} points per year (+{{additionalPensionPerYear}} RON/month).",
-        "increaseImpactTitle": "Impact of a 20% Salary Increase",
+        "increaseImpactTitle": "Impact of a 20% salary increase",
         "increaseImpactDescription": "A salary increase of {{increaseAmount}} RON would add {{additionalPointsPerYear}} extra contribution points per year, increasing your pension by approximately {{additionalPensionPerYear}} RON/month."
       },
       "conditions": {
-        "awarenessTitle": "Check Your Working Conditions",
+        "awarenessTitle": "Check your working conditions",
         "awarenessDescription": "All your periods are set to normal conditions. If you work in difficult, hazardous, or special conditions, updating this could add 25-50% bonus points and enable earlier retirement."
       },
       "retirement": {
-        "canReachCompleteTitle": "Complete Contribution Within Reach",
+        "canReachCompleteTitle": "Complete contribution within reach",
         "canReachCompleteDescription": "With {{yearsToRetirement}} years until retirement and {{currentYears}} years contributed, you can reach the complete {{target}}-year period. Continue working to maximize your pension.",
-        "maximizeRemainingTitle": "Maximize Your Remaining Years",
+        "maximizeRemainingTitle": "Maximize your remaining years",
         "maximizeRemainingDescription": "With {{yearsToRetirement}} years until retirement, focus on maximizing contributions. You can accumulate up to {{maxYears}} total years (target: {{complete}} years).",
-        "earlyStartTitle": "Great Early Start!",
+        "earlyStartTitle": "Great early start!",
         "earlyStartDescription": "Starting contributions early gives you a strong advantage. With {{yearsToRetirement}} years until retirement, you could accumulate up to {{projectedYears}} contribution years."
       }
     }
   },
   "print": {
-    "button": "Print Results",
+    "button": "Print results",
     "buttonLabel": "Print calculation results",
     "generatedOn": "Printed on {{date}} at {{time}}",
     "disclaimer": "This is an estimate only. For official pension information, consult Casa Nationala de Pensii Publice (CNPP).",
-    "summaryTitle": "Pension Calculation Summary",
-    "monthlyPension": "Monthly Pension (estimated)",
-    "yearlyPension": "Yearly Pension (estimated)",
-    "totalPoints": "Total Points",
-    "contributionPoints": "Contribution Points",
-    "stabilityPoints": "Stability Points",
-    "nonContributivePoints": "Non-contributive Points",
-    "contributiveYears": "Contributive Years",
-    "currentAge": "Current Age / Retirement Age",
-    "totalPeriods": "Contribution Periods",
+    "summaryTitle": "Pension calculation summary",
+    "monthlyPension": "Monthly pension (estimated)",
+    "yearlyPension": "Yearly pension (estimated)",
+    "totalPoints": "Total points",
+    "contributionPoints": "Contribution points",
+    "stabilityPoints": "Stability points",
+    "nonContributivePoints": "Non-contributive points",
+    "contributiveYears": "Contributive years",
+    "currentAge": "Current age / retirement age",
+    "totalPeriods": "Contribution periods",
     "nonContributive": "non-contributive",
-    "birthDate": "Birth Date"
+    "birthDate": "Birth date"
   },
   "theme": {
     "light": "Light",
@@ -957,31 +958,31 @@
     "switchToDark": "Switch to dark mode"
   },
   "history": {
-    "title": "Calculation History",
-    "saveCurrentCalculation": "Save Current Calculation",
-    "snapshotName": "Snapshot Name",
-    "namePlaceholder": "e.g., Before salary increase",
+    "title": "Calculation history",
+    "saveCurrentCalculation": "Save current calculation",
+    "snapshotName": "Snapshot name",
+    "namePlaceholder": "e.g., before salary increase",
     "notes": "Notes",
     "notesPlaceholder": "Add any notes about this calculation...",
-    "unnamedSnapshot": "Unnamed Snapshot",
+    "unnamedSnapshot": "Unnamed snapshot",
     "month": "month",
     "noChange": "No change",
-    "totalPoints": "Total Points",
+    "totalPoints": "Total points",
     "periods": "Periods",
-    "viewDetails": "View Details",
+    "viewDetails": "View details",
     "restore": "Restore",
-    "restoreSnapshot": "Restore Snapshot",
-    "restoreWarningTitle": "Replace Current Data?",
+    "restoreSnapshot": "Restore snapshot",
+    "restoreWarningTitle": "Replace current data?",
     "restoreWarningMessage": "Restoring this snapshot will replace all your current calculation data. This action cannot be undone.",
-    "monthlyPension": "Monthly Pension",
+    "monthlyPension": "Monthly pension",
     "employmentPeriods": "employment",
     "nonContributive": "non-contributive",
     "noSnapshots": "No saved calculations yet",
     "noSnapshotsHint": "Save your current calculation to compare it with future versions",
     "capacityWarning": "History is at maximum capacity. Oldest entries will be removed when saving new ones.",
-    "clearAll": "Clear All History",
+    "clearAll": "Clear all history",
     "clearConfirm": "Are you sure you want to delete all saved calculations?",
-    "clearAllConfirm": "Yes, Clear All",
+    "clearAllConfirm": "Yes, clear all",
     "saveSuccess": "Calculation saved to history",
     "deleteSuccess": "Snapshot deleted",
     "restoreSuccess": "Calculation restored successfully",
@@ -989,7 +990,7 @@
     "openHistory": "History"
   },
   "lawVersions": {
-    "title": "Pension Law Version",
+    "title": "Pension law version",
     "tooltip": "Romanian pension law has changed over the years. Select a law version to calculate your pension based on that specific legislative framework.",
     "expand": "Show law version options",
     "current": "Current",
@@ -998,20 +999,20 @@
     "until": "until",
     "historicalWarning": "You are calculating with a historical law version. Results reflect past legislation and may differ from current pension calculations.",
     "switchToCurrent": "Switch to current law version",
-    "availableVersions": "Available Law Versions",
+    "availableVersions": "Available law versions",
     "selectVersion": "Select a pension law version",
-    "keyChanges": "Key Changes in This Law",
+    "keyChanges": "Key changes in this law",
     "showComparison": "Compare with current law",
     "hideComparison": "Hide comparison",
     "noChanges": "No significant parameter changes between these versions.",
-    "parameters": "Calculation Parameters",
+    "parameters": "Calculation parameters",
     "paramLabels": {
-      "retirementAge": "Retirement Age",
+      "retirementAge": "Retirement age",
       "vpr": "VPR",
       "minContribution": "Min. Contribution",
-      "completeContribution": "Complete Contribution",
-      "earlyPenalty": "Early Retirement Penalty",
-      "minEarlyAge": "Min. Early Retirement Age"
+      "completeContribution": "Complete contribution",
+      "earlyPenalty": "Early retirement penalty",
+      "minEarlyAge": "Min. early retirement age"
     },
     "descriptions": {
       "legea_360_2023": "September 2024 pension reform with new VPR-based calculation formula",
@@ -1021,7 +1022,7 @@
       "legea_19_2000": "First modern pension law introducing the contribution point system"
     },
     "changes": {
-      "360_vpr": "Introduced VPR (Pension Point Reference Value) = 81.03 RON",
+      "360_vpr": "Introduced VPR (pension point reference value) = 81.03 RON",
       "360_formula": "New calculation formula: Monthly Pension = Total Points x VPR",
       "360_stabilityPoints": "Enhanced stability points system with three tiers",
       "360_recalculation": "Mandatory recalculation of all existing pensions",
@@ -1033,23 +1034,23 @@
       "127_specialConditions": "Updated special working conditions criteria",
       "263_unifiedSystem": "Unified all public pension schemes into one system",
       "263_retirementAge": "Standard retirement age set to 65 years",
-      "263_contributionYears": "Minimum contribution: 15 years, Complete: 35 years",
+      "263_contributionYears": "Minimum contribution: 15 years, complete: 35 years",
       "263_pointSystem": "Refined pension point calculation methodology",
       "19_firstModernLaw": "First modern pension law establishing a point-based system",
       "19_pointSystem": "Introduced contribution points based on salary/average ratio",
       "19_retirementAge": "Initial retirement age set to 63 years",
-      "19_workingConditions": "Defined working condition categories (Group I, II, Special)"
+      "19_workingConditions": "Defined working condition categories (Group I, II, special)"
     },
     "comparison": {
-      "retirementAge": "Retirement Age",
-      "minimumContributionYears": "Minimum Contribution Years",
-      "completeContributionYears": "Complete Contribution Years",
-      "vprValue": "Pension Point Reference Value",
-      "earlyRetirementPenalty": "Early Retirement Penalty",
-      "minimumEarlyRetirementAge": "Minimum Early Retirement Age"
+      "retirementAge": "Retirement age",
+      "minimumContributionYears": "Minimum contribution years",
+      "completeContributionYears": "Complete contribution years",
+      "vprValue": "Pension point reference value",
+      "earlyRetirementPenalty": "Early retirement penalty",
+      "minimumEarlyRetirementAge": "Minimum early retirement age"
     },
     "timeline": {
-      "title": "Legislative Timeline"
+      "title": "Legislative timeline"
     },
     "toast": {
       "versionChanged": "Law version changed to {{name}}"
@@ -1057,15 +1058,15 @@
   },
   "pwa": {
     "install": {
-      "title": "Install Pension Calculator",
+      "title": "Install pension calculator",
       "description": "Install the app for quick access and offline use on your device.",
       "installButton": "Install",
       "notNow": "Not now"
     },
     "update": {
-      "title": "Update Available",
+      "title": "Update available",
       "description": "A new version of the app is available with improvements and fixes.",
-      "updateButton": "Update Now",
+      "updateButton": "Update now",
       "later": "Later"
     },
     "offline": {
@@ -1075,53 +1076,53 @@
     }
   },
   "scenarios": {
-    "title": "What-If Scenarios",
+    "title": "What if",
     "count": "{{count}} scenarios",
     "baseline": "Baseline",
-    "currentSituation": "Current Situation",
+    "currentSituation": "Current situation",
     "perMonth": "/month",
     "noChange": "No change",
     "percentChange": "Change %",
     "pointsDiff": "Points diff",
-    "pensionDetails": "Pension Details",
-    "comparedToBaseline": "Compared to Baseline",
-    "monthlyDiff": "Monthly Diff",
-    "yearlyDiff": "Yearly Diff",
-    "totalPointsDiff": "Points Diff",
+    "pensionDetails": "Pension details",
+    "comparedToBaseline": "Compared to baseline",
+    "monthlyDiff": "Monthly diff",
+    "yearlyDiff": "Yearly diff",
+    "totalPointsDiff": "Points diff",
     "salary": "salary",
     "retireAt": "Retire at",
-    "createNew": "Create Scenario",
-    "quickScenarios": "Quick Scenarios",
-    "viewCards": "View as Cards",
-    "viewTable": "View as Table",
+    "createNew": "Create scenario",
+    "quickScenarios": "Quick scenarios",
+    "viewCards": "View as cards",
+    "viewTable": "View as table",
     "atCapacity": "Maximum {{max}} scenarios allowed. Delete one to create new.",
-    "clearAll": "Clear All Scenarios",
+    "clearAll": "Clear all scenarios",
     "noScenarios": "Create scenarios above to compare different pension outcomes",
     "needContributions": "Add contribution periods first to create scenarios",
     "intro": {
-      "title": "Explore Different Possibilities",
+      "title": "Explore different possibilities",
       "description": "Create what-if scenarios to see how changes like salary increases or working longer could affect your pension."
     },
     "comparison": {
       "metric": "Metric"
     },
     "modifications": {
-      "title": "Applied Changes",
+      "title": "Applied changes",
       "salaryChange": "{{percent}}% salary change",
       "additionalYears": "Work {{years}} more years",
       "workingConditionChange": "Change to {{condition}} conditions",
       "retirementAgeChange": "Retire at age {{age}}"
     },
     "modTypes": {
-      "salaryChange": "Salary Change",
-      "additionalYears": "Additional Years",
-      "workingConditionChange": "Working Conditions",
-      "retirementAgeChange": "Retirement Age"
+      "salaryChange": "Salary change",
+      "additionalYears": "Additional years",
+      "workingConditionChange": "Working conditions",
+      "retirementAgeChange": "Retirement age"
     },
     "createForm": {
-      "title": "Create New Scenario",
-      "name": "Scenario Name",
-      "namePlaceholder": "e.g., With salary increase",
+      "title": "Create new scenario",
+      "name": "Scenario name",
+      "namePlaceholder": "e.g., with salary increase",
       "description": "Description",
       "descriptionPlaceholder": "Optional notes about this scenario",
       "modifications": "What changes to apply?",
@@ -1131,51 +1132,51 @@
       "newCondition": "Condition",
       "targetAge": "Age"
     },
-    "createScenario": "Create Scenario",
+    "createScenario": "Create scenario",
     "templates": {
-      "title": "Quick Scenario Templates",
+      "title": "Quick scenario templates",
       "salaryIncrease10": {
-        "name": "10% Salary Increase",
+        "name": "10% salary increase",
         "description": "See the impact of a 10% raise on all periods"
       },
       "salaryIncrease20": {
-        "name": "20% Salary Increase",
+        "name": "20% salary increase",
         "description": "See the impact of a 20% raise on all periods"
       },
       "work2MoreYears": {
-        "name": "Work 2 More Years",
+        "name": "Work 2 more years",
         "description": "Extend your career by 2 years"
       },
       "work5MoreYears": {
-        "name": "Work 5 More Years",
+        "name": "Work 5 more years",
         "description": "Extend your career by 5 years"
       },
       "groupIIConditions": {
-        "name": "Group II Conditions",
+        "name": "Group II conditions",
         "description": "Apply 25% bonus for difficult conditions"
       },
       "salaryIncreaseAndWorkLonger": {
-        "name": "15% Raise + 3 More Years",
+        "name": "15% raise + 3 more years",
         "description": "Combined salary increase and extended career"
       }
     }
   },
   "sharing": {
-    "title": "Pension Calculation Results",
+    "title": "Pension calculation results",
     "shareText": "Check out my pension calculation results from Romanian Pension Calculator",
-    "shareResults": "Share Results",
+    "shareResults": "Share results",
     "buttonLabel": "Share your pension calculation results",
-    "sharedResults": "Shared Pension Results",
-    "pensionEstimate": "Pension Estimate",
-    "copied": "Link Copied!",
+    "sharedResults": "Shared pension results",
+    "pensionEstimate": "Pension estimate",
+    "copied": "Link copied!",
     "linkCopied": "Shareable link copied to clipboard",
     "sharedSuccessfully": "Results shared successfully",
     "privacyNotice": "This shared result contains only anonymized calculation data. No personal information (birth date, company names, or specific employment dates) is included.",
-    "contributionYears": "Contribution Years",
-    "yearsToRetirement": "Years to Retirement",
+    "contributionYears": "Contribution years",
+    "yearsToRetirement": "Years to retirement",
     "calculatedWith": "Calculated with",
     "calculateYourOwn": "Want to calculate your own pension?",
-    "startCalculating": "Start Calculating",
+    "startCalculating": "Start calculating",
     "timestamp": {
       "justNow": "Shared just now",
       "minutesAgo": "Shared {{minutes}} minutes ago",
@@ -1190,5 +1191,104 @@
       "copyFailed": "Failed to copy link to clipboard",
       "shareFailed": "Failed to share results"
     }
+  },
+  "guide": {
+    "brand": "Pension calculator",
+    "welcome": {
+      "title": "Find out what pension you could get",
+      "lead": "Tell us when you were born and where you worked. Your estimate appears right away.",
+      "start": "Start with my data",
+      "sample": "See an example",
+      "restore": "I have a saved file",
+      "needTitle": "What you need",
+      "need1": "Your date of birth",
+      "need2": "The years you worked, even roughly",
+      "need3": "Your monthly gross salary in each period",
+      "privacy": "Your data stays in this browser. The result is a guide, not a decision by the pension office."
+    },
+    "sample": {
+      "title": "This is an example",
+      "text": "The person, employers and salaries are made up. Change anything to see how the amount moves.",
+      "mixed": "Your estimate still includes example employers",
+      "mixedText": "Remove them so only your own data counts.",
+      "useMine": "Use my data",
+      "remove": "Remove the example",
+      "badge": "Example",
+      "estimate": "Estimated pension"
+    },
+    "saved": "Saved automatically in this browser.",
+    "steps": {
+      "aboutText": "The estimate uses the standard retirement age of 65.",
+      "periodsText": "Add each job. You can also include university, military service, child care or medical leave.",
+      "yearNote": "This year does not change the amount. Only the periods you add below count."
+    },
+    "period": {
+      "add": "Add a job",
+      "addAnother": "Add another period",
+      "addOther": "Add something else",
+      "newTitle": "New period",
+      "incomplete": "Not finished",
+      "overlap": "Overlaps",
+      "done": "Done",
+      "now": "Until today",
+      "conditions": "Special working conditions",
+      "conditionsHint": "Only if you worked in Group I, Group II or special conditions.",
+      "salaryHint": "Use an average for this period. For amounts before July 2005, divide old lei by 10,000.",
+      "confirmDelete": "Delete this period?",
+      "aboveAverage": "{{ratio}} times the average gross salary in {{year}}",
+      "overlapHelp": "Open the marked periods below and correct the dates."
+    },
+    "templates": "Period templates",
+    "advanced": {
+      "title": "Advanced settings",
+      "text": "The law and point value used in the estimate",
+      "vpr": "Change the reference point value"
+    },
+    "result": {
+      "gross": "Gross estimate, based on the periods you added",
+      "empty": "Add your first job and the estimate appears here.",
+      "stage": "Years worked",
+      "stageValue": "{{years}} of {{complete}}",
+      "stageHint": "At least {{minimum}} for a pension, {{complete}} for the full period",
+      "basis": "{{law}}, {{vpr}} for each point",
+      "view": "See estimate",
+      "none": "No estimate yet",
+      "perMonth": "{{amount}} a month"
+    },
+    "next": {
+      "title": "What to do next",
+      "birthDate": "Fill in your date of birth.",
+      "birthDateAction": "Fill in date",
+      "period": "Add your first job.",
+      "incomplete": "Finish “{{name}}” so it counts in the estimate.",
+      "incompleteAction": "Open period",
+      "overlap": "Two periods overlap. Correct the dates to see the amount.",
+      "overlapAction": "Correct dates",
+      "minimum": "Add your other jobs, if you have more.",
+      "plan": "See what would change the amount: more years, a different salary, early retirement.",
+      "planAction": "See options"
+    },
+    "actions": {
+      "label": "Save and share",
+      "files": "Save or import",
+      "print": "Print",
+      "history": "Saved estimates",
+      "share": "Share"
+    },
+    "reset": {
+      "button": "Start over",
+      "question": "Delete everything you entered?",
+      "confirm": "Delete data"
+    },
+    "menu": "Settings",
+    "details": "Estimate details",
+    "terms": "Read the full terms",
+    "termsTitle": "Before you start",
+    "chartsUnknown": "Unnamed",
+    "chartsType": "By kind of period",
+    "chartsPeriods": "By employer",
+    "special": "Special conditions",
+    "regular": "Normal conditions",
+    "nonContributive": "Without contributions"
   }
 }

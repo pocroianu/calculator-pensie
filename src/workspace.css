@@ -1,0 +1,259 @@
+/* First-use flow, form and result layout. Colors come from the @pocroianu/ui tokens. */
+@media screen {
+.planner { --step-radius: var(--pui-radius) }
+.planner .pui-header-inner { flex-wrap: nowrap; min-height: 64px }
+.planner .quick-tools { gap: 2px }
+.header-button, .planner .quick-tools button[aria-haspopup] {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px;
+  border: 0; border-radius: 10px; background: transparent; box-shadow: none;
+  color: var(--ink); font-size: .9375rem; font-weight: 500; white-space: nowrap;
+}
+.planner .pui-badge, .planner [data-testid=pension-comparison-widget] h3 + span { flex: none; white-space: nowrap }
+.header-menu { position: relative }
+.header-menu-panel {
+  position: absolute; z-index: 60; top: calc(100% + 6px); right: 0; width: max-content; max-width: calc(100vw - 32px);
+  padding: 14px; border: 1px solid var(--rule); border-radius: 16px; background: var(--paper); box-shadow: var(--pui-shadow-lg);
+  transform-origin: top right;
+  transition: opacity 150ms var(--pui-ease), transform 150ms var(--pui-ease), visibility 150ms;
+}
+.header-menu-panel[data-open=false] { opacity: 0; transform: scale(.97); visibility: hidden }
+.header-menu-panel > p { margin-bottom: 8px; font-size: .875rem; color: var(--muted) }
+.header-menu-panel > .header-button { width: 100%; margin-top: 10px; padding-inline: 8px }
+
+.planner .text-button {
+  display: inline-flex; align-items: center; min-height: 44px; min-width: 0; color: var(--accent);
+  font-size: .9375rem; font-weight: 550; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px;
+}
+.planner .text-button:disabled { color: var(--muted); opacity: .6 }
+
+/* Welcome */
+.welcome { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(300px,.75fr); gap: clamp(32px,6vw,88px); align-items: center; padding-block: clamp(24px,8vh,96px) }
+.planner .welcome h1 { font-size: clamp(2.25rem,5.2vw,4rem); font-weight: 700; line-height: 1.04; letter-spacing: -.045em; text-wrap: balance }
+.welcome-lead { max-width: 34ch; margin: 20px 0 30px; font-size: clamp(1.1rem,1.6vw,1.3rem); line-height: 1.5; color: var(--muted) }
+.welcome-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px }
+.welcome-needs { padding: 28px; border: 1px solid var(--rule); border-radius: var(--pui-radius-lg); background: var(--paper) }
+.welcome-needs h2 { font-size: 1.15rem; font-weight: 650 }
+.welcome-needs ul { display: grid; gap: 16px; margin: 18px 0 22px }
+.welcome-needs :is(li,p) { display: flex; gap: 12px; line-height: 1.45 }
+.welcome-needs svg { flex: none; margin-top: 2px; color: var(--accent) }
+.welcome-needs p { padding-top: 18px; border-top: 1px solid var(--rule); font-size: .9rem; color: var(--muted) }
+.welcome-intro, .welcome-needs { animation: rise 300ms var(--pui-ease) backwards }
+.welcome-needs { animation-delay: 60ms }
+@keyframes rise { from { opacity: 0; transform: translateY(10px) } }
+
+/* Workspace */
+.workspace-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; margin-bottom: 20px }
+.planner .workspace-heading h1 { font-size: clamp(1.6rem,2.6vw,2.1rem); font-weight: 700; line-height: 1.15; letter-spacing: -.035em }
+.workspace-heading h1:focus { outline: none }
+.workspace-heading p { font-size: .9rem; color: var(--muted) }
+.sample-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px 28px; margin-bottom: 20px; padding: 16px 20px;
+  border: 1px solid var(--pui-line-strong); border-radius: 16px; background: var(--wash);
+}
+.sample-banner h2 { font-size: 1.05rem; font-weight: 650 }
+.sample-banner p { margin-top: 2px; font-size: .9375rem; color: var(--pui-ink-secondary) }
+.sample-banner .pui-btn { flex: none }
+
+.planner-grid { display: grid; grid-template-columns: minmax(0,1.12fr) minmax(360px,.88fr); gap: 32px 28px; align-items: start }
+.results-stack { display: contents }
+.planner-grid > *, .results-stack > * { min-width: 0 }
+/* The column spans its row, so the sticky part can never slide over the details below */
+.estimate-column { align-self: stretch }
+.estimate-sticky { position: sticky; top: 20px }
+.estimate-details { grid-column: 1 / -1; scroll-margin-top: 16px }
+.estimate-details:focus { outline: none }
+.input-stack { display: grid; gap: 20px }
+
+/* Tool headers: titles wrap to the left, counts and badges never break */
+.estimate-details button h3, .estimate-details [role=button] h3 { min-width: 0; text-align: left }
+.estimate-details [aria-expanded] .rounded-full, .estimate-details [aria-expanded] .rounded,
+.estimate-details [aria-expanded] h3 ~ span, .estimate-details [aria-expanded] .gap-3 > span { flex: none; white-space: nowrap }
+.estimate-details [aria-expanded] svg { flex: none }
+.estimate-details [aria-expanded] .justify-between { gap: 12px }
+
+/* Steps */
+.planner .step-card { padding: 24px; border-radius: var(--step-radius) }
+.step-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; margin-bottom: 18px }
+.planner .step-head h2 { display: flex; align-items: center; gap: 12px; font-size: 1.25rem; font-weight: 650; letter-spacing: -.02em }
+.step-number { display: grid; flex: none; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--wash); color: var(--accent); font-size: .95rem }
+.step-tools { display: flex; gap: 16px }
+.planner .step-tools .text-button { font-size: .875rem }
+.step-text { margin: -6px 0 18px; line-height: 1.5; color: var(--muted) }
+.about-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px 16px; align-items: start }
+.about-fields > .field-hint { grid-column: 1 / -1; margin: 0 }
+.field-label { display: flex; align-items: center; gap: 8px; min-height: 26px; margin-bottom: 6px }
+.input-stack :is(label,legend) { font-size: .9375rem; font-weight: 550 }
+.period-content label { display: block; margin-bottom: 6px }
+.period-content legend { margin-bottom: 8px }
+.planner .input-stack .touch-input, .planner .input-stack [data-testid$=-date-input], .planner .input-stack [data-testid*=date-input] { min-height: 48px; padding: 0 14px }
+.field-hint { margin-top: 8px; font-size: .875rem; line-height: 1.5; color: var(--muted) }
+.field-hint strong { color: var(--ink); font-weight: 600 }
+.field-error { display: flex; align-items: flex-start; gap: 6px; margin-top: 6px; font-size: .875rem; line-height: 1.4 }
+.field-error svg { flex: none; margin-top: 2px }
+.optional { font-weight: 400; color: var(--muted) }
+.salary-field { position: relative }
+.salary-field input { padding-right: 60px !important }
+.salary-field span { position: absolute; inset-block: 0; right: 14px; display: grid; place-items: center; color: var(--muted); font-size: .9rem; pointer-events: none }
+
+.choice-row { display: flex; flex-wrap: wrap; gap: 8px }
+.date-pair + .choice-row { margin-top: 10px }
+.choice {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px; min-width: 0; padding: 0 13px;
+  border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--pui-ink-secondary); font-size: .9rem; font-weight: 500;
+}
+.choice[aria-pressed=true] { border-color: var(--accent); background: var(--wash); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent) }
+.choice small { font-size: .8rem }
+
+/* Periods */
+.period-list { display: grid; margin-bottom: 16px; border: 1px solid var(--rule); border-radius: 14px; overflow: clip }
+.period-card { scroll-margin-top: 16px; background: var(--paper); overflow: visible }
+.period-card + .period-card { border-top: 1px solid var(--rule) }
+.period-card[data-invalid=true] { background: var(--pui-destructive-soft) }
+.period-toggle { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 68px; padding: 12px 14px; text-align: left; scroll-margin-top: 16px }
+.planner .period-toggle:focus-visible { outline-offset: -3px; border-radius: 14px }
+.period-icon { display: grid; flex: none; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--pui-soft); color: var(--accent) }
+.period-text { flex: 1; min-width: 0 }
+.period-title { display: block; font-size: 1rem; font-weight: 600; letter-spacing: -.01em }
+.period-summary { display: flex; flex-wrap: wrap; gap: 1px 14px; margin-top: 2px; font-size: .875rem; font-weight: 400; letter-spacing: normal; color: var(--muted) }
+.period-toggle .pui-badge { flex: none }
+.period-chevron, .more-options > summary > svg:last-child { flex: none; color: var(--muted); transition: transform 180ms var(--pui-ease) }
+.period-toggle[aria-expanded=true] .period-chevron, .more-options[open] > summary > svg:last-child { transform: rotate(180deg) }
+.period-content { display: grid; gap: 20px; padding: 6px 16px 16px }
+.period-content > *, .more-options-body > * { min-width: 0 }
+.period-content > *, .more-options-body, .charts-panel { animation: reveal 180ms var(--pui-ease) }
+@keyframes reveal { from { opacity: 0; transform: translateY(-4px) } }
+.date-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px }
+.period-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 14px; border-top: 1px solid var(--rule) }
+.period-footer p { flex: 1 1 100%; font-weight: 550 }
+.planner .add-period { width: 100%; min-height: 48px }
+
+.overlap-banner { display: flex; gap: 12px; margin-bottom: 16px; padding: 14px 16px; border-radius: 12px; font-size: .9375rem; line-height: 1.5 }
+.overlap-banner svg { flex: none; margin-top: 3px }
+.overlap-banner h3 { font-weight: 650 }
+
+.more-options > summary { display: flex; align-items: center; gap: 12px; min-height: 44px; list-style: none; cursor: pointer; font-size: .9375rem; font-weight: 550 }
+.more-options > summary::-webkit-details-marker { display: none }
+.more-options > summary > span { flex: 1 }
+.more-options > summary:focus-visible { outline: 3px solid var(--pui-focus); outline-offset: 2px; border-radius: 8px }
+.more-options-body { display: grid; gap: 12px; padding-top: 6px }
+.more-options-body .field-hint { margin: 0 }
+.advanced { margin-top: 20px; padding: 12px 24px; border: 1px solid var(--rule); border-radius: var(--step-radius) }
+.advanced > summary > svg:first-child { color: var(--muted) }
+.advanced > summary small { display: block; font-size: .875rem; font-weight: 400; color: var(--muted) }
+.advanced > .more-options-body { padding-block: 14px 8px }
+.reset-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 52px; padding: 8px 24px }
+.reset-row p { font-weight: 550 }
+.templates { margin-top: 10px }
+.templates-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; font-size: .9375rem }
+
+/* Result */
+.estimate { overflow: hidden; border: 1px solid var(--rule); border-radius: var(--pui-radius-lg); background: var(--paper); box-shadow: var(--lift); container-type: inline-size }
+.planner .estimate-face { padding: 24px 26px 26px; border-radius: 0; box-shadow: none }
+.estimate-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 28px }
+.planner .estimate-title h2 { font-size: 1.05rem; font-weight: 600; letter-spacing: -.01em; color: var(--pui-result-ink) }
+.sample-badge { padding: 4px 11px; border-radius: 99px; background: var(--pui-result-ink); color: var(--pui-result-bg); font-size: .85rem; font-weight: 650 }
+.estimate-amount { margin-top: 18px; font-size: clamp(2.3rem,13.5cqw,4rem); font-weight: 650; line-height: 1.04; letter-spacing: -.055em }
+.estimate-period, .estimate-year { color: var(--pui-result-muted) }
+.estimate-year { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 16px }
+.estimate-year strong { color: var(--pui-result-ink); font-size: 1.1rem; font-weight: 600 }
+.estimate-kind { margin-top: 6px; font-size: .9rem; color: var(--pui-result-muted) }
+.estimate-blocked { max-width: 26ch; margin: 22px 0 8px; font-size: 1.3rem; font-weight: 550; line-height: 1.35; letter-spacing: -.015em }
+.estimate-body { display: grid; gap: 10px; padding: 20px 26px }
+.stage { padding-bottom: 6px }
+.stage-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 9px }
+.stage-head strong { font-weight: 650 }
+.stage > p { margin-top: 9px; font-size: .875rem; color: var(--muted) }
+.status-line { display: flex; gap: 10px; font-size: .9375rem; line-height: 1.45 }
+.status-line svg { flex: none; width: 20px; height: 20px; margin-top: 1px }
+.status-line:is(.bg-a11y-warning-bg-subtle,.bg-a11y-error-bg-subtle) { padding: 11px 12px }
+.status-line:is(.bg-a11y-neutral-bg-subtle,.bg-a11y-info-bg-subtle,.bg-a11y-success-bg-subtle) { background: none }
+.next-step { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 26px; border-top: 1px solid var(--rule); background: var(--canvas) }
+.planner .next-step h3 { font-size: .9375rem; font-weight: 650 }
+.next-step p { font-size: .9375rem; line-height: 1.45; color: var(--pui-ink-secondary) }
+.next-step .pui-btn { flex: none; min-height: 44px }
+.result-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2px 8px; margin-top: 10px }
+.planner .result-actions button {
+  display: flex; align-items: center; justify-content: flex-start; gap: 9px; min-height: 44px; padding: 0 12px;
+  border: 0; border-radius: 10px; background: transparent; box-shadow: none; color: var(--pui-ink-secondary); font-size: .9rem; font-weight: 500; text-align: left; line-height: 1.25;
+}
+.result-actions button span { font: inherit }
+
+/* Details */
+.planner .estimate-details [role=tablist] { padding: 5px; gap: 4px; align-items: stretch; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper) }
+.planner .estimate-details [role=tab] { flex: 1 1 auto; justify-content: center; align-items: center; min-height: 46px; padding-inline: 12px; border-radius: 10px }
+.planner .estimate-details [role=tab] .pui-tab-indicator { display: none }
+.planner .estimate-details [role=tab][aria-selected=true] { background: var(--wash); color: var(--accent) }
+.planner .estimate-details [role=tab]:focus-visible { outline-offset: -3px }
+.estimate-formula { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px 20px; color: var(--muted) }
+.overview-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+.overview-cards { display: contents }
+.overview-grid > [data-testid=pension-comparison-widget] { grid-column: 1 / -1 }
+.replacement { display: flex; justify-content: space-between; gap: 16px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: .9375rem }
+.replacement dt { color: var(--muted) }
+.replacement dd { flex: none; font-weight: 650 }
+.progress-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; align-items: start }
+.progress-grid > *, .overview-grid > *, .overview-cards > * { min-width: 0 }
+.charts-print-only { display: none }
+
+.estimate-bar {
+  position: fixed; z-index: 30; inset: auto 0 0; display: none; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); background: var(--paper); box-shadow: var(--pui-shadow-lg);
+  transition: transform 220ms var(--pui-ease), visibility 220ms;
+}
+.estimate-bar[data-visible=false] { transform: translateY(100%); visibility: hidden }
+.estimate-bar p { min-width: 0; line-height: 1.3 }
+.estimate-bar span { display: block; font-size: .85rem; color: var(--muted) }
+.estimate-bar strong { font-size: 1.05rem; font-weight: 650 }
+
+/* Notice before starting */
+.legal-summary ul { display: grid; gap: 14px; margin-bottom: 10px }
+.legal-summary li { display: flex; gap: 12px; line-height: 1.5 }
+.legal-summary svg { flex: none; margin-top: 3px; color: var(--accent) }
+
+@media (hover: hover) and (pointer: fine) {
+  .header-button:hover, .planner .quick-tools button[aria-haspopup]:hover, .planner .result-actions button:hover { background: var(--pui-soft); color: var(--ink) }
+  .planner .text-button:not(:disabled):hover { text-decoration-color: currentColor }
+  .choice:hover { border-color: var(--pui-line-strong); color: var(--ink) }
+  .choice[aria-pressed=true]:hover { border-color: var(--accent); color: var(--accent) }
+  .period-toggle:hover { background: var(--pui-paper-hover) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .planner :is(.choice,.header-button):not(:focus-visible):active { scale: .97 }
+  .planner button:is(.choice,.header-button) { transition: background-color 140ms var(--pui-ease), color 140ms var(--pui-ease), border-color 140ms var(--pui-ease), scale 140ms var(--pui-ease) }
+}
+
+@media (max-width: 959px) {
+  .planner-grid { grid-template-columns: minmax(0,1fr); gap: 20px }
+  .estimate-sticky { position: static }
+  .estimate-bar { display: flex }
+  .planner:has(.estimate-bar) { padding-bottom: 72px }
+  .welcome { grid-template-columns: minmax(0,1fr); padding-block: 20px }
+}
+@media (max-width: 639px) {
+  .planner .pui-header-inner { padding-inline: 14px }
+  .planner .pui-brand { min-width: 0; gap: 8px; font-size: .84rem; line-height: 1.2; white-space: nowrap }
+  .header-button { min-width: 44px; justify-content: center; padding-inline: 8px }
+  .quick-tools > .header-button > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .planner .quick-tools button[aria-haspopup] { padding-inline: 8px }
+  .welcome-actions .pui-btn { width: 100% }
+  .welcome-needs { padding: 22px 20px }
+  .sample-banner { flex-direction: column; align-items: stretch }
+  .planner .step-card { padding: 18px 16px }
+  .about-fields, .overview-grid, .progress-grid { grid-template-columns: minmax(0,1fr) }
+  .period-toggle { padding: 12px 10px; gap: 10px }
+  .period-content { padding-inline: 12px }
+  .advanced { padding-inline: 16px }
+  .reset-row { padding-inline: 16px }
+  .planner .estimate-details [role=tablist] { display: grid; grid-template-columns: 1fr 1fr }
+  .planner .estimate-details [role=tab] { padding-inline: 6px; font-size: .9rem; line-height: 1.25 }
+  .planner .estimate-face, .estimate-body, .next-step { padding-inline: 20px }
+}
+@media (max-width: 400px) {
+  .date-pair { grid-template-columns: minmax(0,1fr) }
+  .next-step { flex-direction: column; align-items: stretch }
+}
+}
+@media print {
+  .estimate-bar { display: none }
+  .estimate-details { border: 0 }
+}

@@ -99,7 +99,7 @@ const RecommendationCard: Preact.FC<{
           {/* Title and Priority Badge */}
           <div className="flex items-start justify-between gap-2 mb-1">
             <h4 className="text-sm font-semibold text-gray-900 dark:text-dark-text">
-              {t(recommendation.titleKey)}
+              {t(recommendation.titleKey, recommendation.descriptionParams)}
             </h4>
             <span
               className={`flex-shrink-0 px-2 py-0.5 text-xs font-medium rounded-full ${styles.badge}`}
@@ -245,7 +245,6 @@ const ContributionRecommendations: Preact.FC<Props> = ({ inputs, pensionDetails 
           </div>
           <div className="flex items-center gap-3">
             <span className="text-sm text-gray-500 dark:text-dark-text-muted">
-              {result.summary.totalRecommendations}{' '}
               {t('pension.recommendations.recommendationCount', {
                 count: result.summary.totalRecommendations,
               })}

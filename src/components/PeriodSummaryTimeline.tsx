@@ -1,8 +1,9 @@
 import Preact, { useMemo } from 'preact/compat';
 import { Calendar, Briefcase, Clock, GraduationCap, Heart, Shield, Stethoscope } from 'lucide-preact';
 import { useTranslation } from '../i18n/useTranslation';
+import { formatMonth } from '../utils/periodDisplay';
 import { ContributionPeriod } from '../types/pensionTypes';
-import { format, differenceInMonths } from 'date-fns';
+import { differenceInMonths } from 'date-fns';
 import { Hint } from './Tooltip';
 import { formatCurrency, formatYears } from '../utils/formatters';
 
@@ -70,7 +71,7 @@ const getPeriodIcon = (period: ContributionPeriod): Preact.ReactNode => {
 };
 
 const PeriodSummaryTimeline: Preact.FC<Props> = ({ contributionPeriods }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   // Process and sort periods chronologically
   const timelineEntries = useMemo((): TimelineEntry[] => {
@@ -176,8 +177,8 @@ const PeriodSummaryTimeline: Preact.FC<Props> = ({ contributionPeriods }) => {
         {timelineSpan && (
           <div className="mb-6">
             <div className="flex justify-between text-xs text-gray-500 mb-2">
-              <span>{format(timelineSpan.firstStart, 'MMM yyyy')}</span>
-              <span>{format(timelineSpan.lastEnd, 'MMM yyyy')}</span>
+              <span>{formatMonth(timelineSpan.firstStart, i18n.language)}</span>
+              <span>{formatMonth(timelineSpan.lastEnd, i18n.language)}</span>
             </div>
             <div className="relative h-8 bg-gray-100 rounded-full overflow-hidden">
               {timelineEntries.map((entry, index) => {
@@ -192,7 +193,7 @@ const PeriodSummaryTimeline: Preact.FC<Props> = ({ contributionPeriods }) => {
                               ? t(`pension.contributionPeriods.nonContributivePeriod.${entry.period.nonContributiveType}`)
                               : entry.period.company || t('pension.contributionPeriods.employmentPeriod')}
                           </div>
-                          <div>{format(entry.startDate, 'MMM yyyy')} - {format(entry.endDate, 'MMM yyyy')}</div>
+                          <div>{formatMonth(entry.startDate, i18n.language)} - {formatMonth(entry.endDate, i18n.language)}</div>
                           </>}>
                     <button type="button" aria-label={entry.period.company || t('pension.contributionPeriods.employmentPeriod')}
                           className={`absolute h-full ${colors.dot} opacity-80 hover:opacity-100 transition-opacity cursor-pointer`}
@@ -243,7 +244,7 @@ const PeriodSummaryTimeline: Preact.FC<Props> = ({ contributionPeriods }) => {
                       : entry.period.company || t('pension.contributionPeriods.employmentPeriod')}
                   </div>
                   <div className="text-xs text-gray-500">
-                    {format(entry.startDate, 'MMM yyyy')} - {format(entry.endDate, 'MMM yyyy')}
+                    {formatMonth(entry.startDate, i18n.language)} - {formatMonth(entry.endDate, i18n.language)}
                   </div>
                 </div>
 

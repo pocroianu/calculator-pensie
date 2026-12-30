@@ -1,15 +1,16 @@
 import Preact, { useState, useCallback, useRef, useEffect, lazy, Suspense } from 'preact/compat';
 import PensionCalculator from './components/PensionCalculator';
-import { Landmark, HelpCircle, Keyboard, Settings } from 'lucide-preact';
+import { Landmark, HelpCircle, Keyboard } from 'lucide-preact';
 import { useTranslation } from './i18n/useTranslation';
 import LanguageSwitcher from './components/LanguageSwitcher';
 import LegalDisclaimer from './components/LegalDisclaimer';
 import HelpPanel from './components/HelpPanel';
+import HeaderMenu from './components/HeaderMenu';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
 import { ModalLoadingFallback } from './components/LoadingSpinner';
 import { ToastProvider } from './contexts/ToastContext';
 import { ToastContainer } from './components/Toast';
-import { AppShell, Header, Footer, Button, ThemeProvider, ThemeToggle, SegmentedControl, useTheme } from '@pocroianu/ui/preact';
+import { AppShell, Header, Footer, ThemeProvider, ThemeToggle, SegmentedControl, useTheme } from '@pocroianu/ui/preact';
 import { AnalyticsProvider } from './contexts/AnalyticsContext';
 import { getNextLanguage } from './i18n/config';
 import PWAInstallPrompt from './components/PWAInstallPrompt';
@@ -17,6 +18,7 @@ import OfflineIndicator from './components/OfflineIndicator';
 import PWAUpdateNotification from './components/PWAUpdateNotification';
 import SharedResultsModal from './components/SharedResultsModal';
 import { getSharedDataFromUrl, ShareableData } from './utils/socialSharing';
+import { hasSavedInputs } from './utils/sampleData';
 
 // Lazy load heavy modal components
 const VPRAdmin = lazy(() => import('./components/VPRAdmin'));
@@ -70,6 +72,26 @@ function App() {
   const [hasAcceptedLegal, setHasAcceptedLegal] = useState(() => {
     return localStorage.getItem('legal_disclaimer_accepted') === '1.0';
   });
+
+  // First-time visitors see the welcome screen first and accept the notice when they start.
+  const [deferLegal] = useState(() => !hasSavedInputs() && !getSharedDataFromUrl()?.success);
+  const [legalRequest, setLegalRequest] = useState(0);
+  const pendingAction = useRef<(() => void) | null>(null);
+
+  const requireLegal = useCallback((action: () => void) => {
+    if (hasAcceptedLegal) {
+      action();
+      return;
+    }
+    pendingAction.current = action;
+    setLegalRequest(id => id + 1);
+  }, [hasAcceptedLegal]);
+
+  const handleLegalAccepted = useCallback(() => {
+    setHasAcceptedLegal(true);
+    pendingAction.current?.();
+    pendingAction.current = null;
+  }, []);
 
   // Check for shared data in URL on mount
   useEffect(() => {
@@ -138,44 +160,45 @@ function App() {
               <Header className="masthead print:hidden" brand={
                 <div className="flex items-center gap-3">
                   <span className="brand-mark"><Landmark size={21} aria-hidden="true" /></span>
-                  <span className="font-semibold tracking-tight">{t('pension.stats.pensionEstimate.pillar')}</span>
-                  <span className="country">România</span>
+                  <span className="font-semibold tracking-tight">{t('guide.brand')}</span>
                 </div>
               } actions={
                 <nav
                   className="quick-tools flex items-center gap-1"
                   aria-label={t('nav.quickActions')}
                 >
-                  <ThemePicker />
-                  <Button variant="ghost" size="icon"
+                  <button
+                    type="button"
+                    className="header-button"
                     onClick={() => helpPanelRef.current?.openHelpPanel()}
-                    aria-label={t('help.openHelp')}
                     data-testid="open-help-panel"
                   >
-                    <HelpCircle className="h-4 w-4" aria-hidden="true" />
-                    <span className="sr-only">{t('help.openHelp')}</span>
-                  </Button>
-                  <Button variant="ghost" size="icon"
-                    onClick={() => setIsShortcutsModalOpen(true)}
-                    aria-label={t('keyboard.title')}
-                    data-testid="open-shortcuts-modal"
-                  >
-                    <Keyboard className="h-4 w-4" aria-hidden="true" />
-                    <span className="sr-only">{t('keyboard.title')}</span>
-                  </Button>
-                  <Button variant="ghost" size="icon"
-                    onClick={() => setIsVPRAdminOpen(true)}
-                    aria-label={t('vprAdmin.openAdmin')}
-                    data-testid="open-vpr-admin"
-                  >
-                    <Settings className="h-4 w-4" aria-hidden="true" />
-                    <span className="sr-only">{t('vprAdmin.openAdmin')}</span>
-                  </Button>
+                    <HelpCircle size={18} aria-hidden="true" />
+                    <span>{t('help.openHelp')}</span>
+                  </button>
                   <LanguageSwitcher />
+                  <HeaderMenu>
+                    {close => (
+                      <>
+                        <p>{t('theme.themeOptions')}</p>
+                        <ThemePicker />
+                        <button
+                          type="button"
+                          className="header-button"
+                          onClick={() => { close(); setIsShortcutsModalOpen(true); }}
+                          data-testid="open-shortcuts-modal"
+                        >
+                          <Keyboard size={18} aria-hidden="true" />
+                          <span>{t('keyboard.title')}</span>
+                        </button>
+                      </>
+                    )}
+                  </HeaderMenu>
                 </nav>
               } />
             }
-            footer={<Footer><LegalDisclaimer onAccept={() => setHasAcceptedLegal(true)} /></Footer>}
+            footer={<Footer><LegalDisclaimer deferred={deferLegal} requestId={legalRequest} onAccept={handleLegalAccepted}
+              onCancel={() => { pendingAction.current = null; }} /></Footer>}
           >
             {/* Toast Notifications */}
             <ToastContainer />
@@ -195,12 +218,12 @@ function App() {
 
             {/* Main Content Area */}
             <div id="main-content" className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-              <PensionCalculator ref={pensionCalculatorRef} />
+              <PensionCalculator ref={pensionCalculatorRef} requireLegal={requireLegal} onOpenPointValue={() => setIsVPRAdminOpen(true)} />
             </div>
 
             {/* Help Panel with FAQ and Guided Tour - Complementary Region */}
             <aside aria-label={t('help.title')}>
-              <HelpPanel ref={helpPanelRef} deferTourPrompt={!hasAcceptedLegal} showFloatingButton={false} />
+              <HelpPanel ref={helpPanelRef} showFloatingButton={false} />
             </aside>
 
             {/* Keyboard Shortcuts Modal - Lazy loaded */}

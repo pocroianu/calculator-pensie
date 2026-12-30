@@ -12,6 +12,9 @@ import { useLocalStorage } from './useLocalStorage';
 import { VPR_CONFIG_STORAGE_KEY } from '../config/vprConfig';
 import { clearGapAnalysisCache } from '../utils/gapAnalysis';
 import { useLawVersion } from './useLawVersion';
+import { createBlankInputs, createSampleInputs, hasSavedInputs, withoutSampleData } from '../utils/sampleData';
+
+const DEFAULT_INPUTS: PensionInputs = createBlankInputs();
 
 /**
  * Local storage key for pension calculator inputs
@@ -25,37 +28,6 @@ const SAVE_DEBOUNCE_DELAY = 500;
 
 export type { PensionDetails } from '../types/pensionTypes';
 
-/**
- * Default initial values for the pension calculator
- */
-const todayIso = new Date().toISOString().split('T')[0];
-
-const DEFAULT_INPUTS: PensionInputs = {
-  birthDate: '1970-08-26',
-  retirementYear: 2035,
-  contributionPeriods: [
-    {
-      fromDate: '1990-09-01',
-      toDate: '1994-06-30',
-      nonContributiveType: 'university',
-    },
-    {
-      fromDate: '1994-07-01',
-      toDate: '2012-12-31',
-      company: 'Exemplu Angajator 1',
-      monthlyGrossSalary: 6000,
-      workingCondition: 'normal'
-    },
-    {
-      fromDate: '2013-01-01',
-      toDate: todayIso,
-      company: 'Exemplu Angajator 2',
-      monthlyGrossSalary: 10000,
-      workingCondition: 'normal'
-    }
-  ]
-};
-
 export const usePensionCalculator = () => {
   // Use localStorage for persistent storage with debounced saving
   const [inputs, setInputs, isStorageLoaded] = useLocalStorage<PensionInputs>(
@@ -63,6 +35,9 @@ export const usePensionCalculator = () => {
     DEFAULT_INPUTS,
     SAVE_DEBOUNCE_DELAY
   );
+
+  // Someone with saved data goes straight to it. Everyone else chooses how to start.
+  const [hasStarted, setHasStarted] = useState(hasSavedInputs);
 
   const [monthlyPension, setMonthlyPension] = useState<number>(0);
   const [yearlyPension, setYearlyPension] = useState<number>(0);
@@ -146,11 +121,18 @@ export const usePensionCalculator = () => {
     }));
   }, [setInputs]);
 
-  /**
-   * Reset inputs to default values and clear stored data
-   */
-  const resetToDefaults = useCallback(() => {
-    setInputs(DEFAULT_INPUTS);
+  const startBlank = useCallback(() => {
+    setInputs(createBlankInputs());
+    setHasStarted(true);
+  }, [setInputs]);
+
+  const startWithSample = useCallback(() => {
+    setInputs(createSampleInputs());
+    setHasStarted(true);
+  }, [setInputs]);
+
+  const removeSample = useCallback(() => {
+    setInputs(withoutSampleData);
   }, [setInputs]);
 
   // Function to trigger VPR recalculation (used when VPR is updated in the same tab)
@@ -181,7 +163,10 @@ export const usePensionCalculator = () => {
     getAverageSalaryForYear,
     hasOverlaps: validationResult.hasOverlaps,
     isStorageLoaded,
-    resetToDefaults,
+    hasStarted,
+    startBlank,
+    startWithSample,
+    removeSample,
     vprInfo,
     refreshVPR,
     clearAllCaches,

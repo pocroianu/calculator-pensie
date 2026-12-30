@@ -81,7 +81,7 @@ const Toast: Preact.FC<ToastProps> = ({ toast, onDismiss }) => {
       onKeyDown={handleKeyDown}
       className={`
         flex items-center gap-3 px-4 py-3 rounded-lg shadow-lg border
-        transform transition-colors duration-200 ease-out
+        transition-[transform,opacity] duration-200 [transition-timing-function:var(--pui-ease)]
         focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500
         ${styles.container}
         ${isVisible && !isExiting ? 'translate-x-0 opacity-100' : 'translate-x-4 opacity-0'}

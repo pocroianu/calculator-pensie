@@ -113,7 +113,7 @@ const ShareButton: Preact.FC<ShareButtonProps> = ({
           ) : (
             <Share2 className="w-4 h-4" aria-hidden="true" />
           )}
-          <span className="text-sm font-medium">{t('sharing.shareResults')}</span>
+          <span className="text-sm font-medium">{t('guide.actions.share')}</span>
         </>
       )}
     </button>

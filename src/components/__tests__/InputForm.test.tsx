@@ -78,8 +78,12 @@ describe('InputForm', () => {
 
     renderInputForm(inputsWithPeriod);
 
-    const removeButton = screen.getByLabelText('pension.contributionPeriods.removePeriod');
-    fireEvent.click(removeButton);
+    // Delete lives inside the open period and asks before removing filled-in data
+    expect(screen.queryByTestId('remove-period-0')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('collapse-toggle-0'));
+    fireEvent.click(screen.getByTestId('remove-period-0'));
+    expect(mockOnChange).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByTestId('confirm-remove-0'));
 
     expect(mockOnChange).toHaveBeenCalledWith('contributionPeriods', []);
   });
@@ -91,5 +95,17 @@ describe('InputForm', () => {
     fireEvent.change(retirementYearInput, { target: { value: '2060' } });
 
     expect(mockOnChange).toHaveBeenCalledWith('retirementYear', 2060);
+  });
+
+  it('suggests the retirement year from the birth date until one is chosen', () => {
+    renderInputForm({ birthDate: '', retirementYear: 0, contributionPeriods: [] });
+    fireEvent.change(screen.getByTestId('birth-date-input'), { target: { value: '1980-05-10' } });
+    expect(mockOnChange).toHaveBeenCalledWith('retirementYear', 2045);
+  });
+
+  it('keeps a retirement year the person picked', () => {
+    renderInputForm({ birthDate: '1980-05-10', retirementYear: 2043, contributionPeriods: [] });
+    fireEvent.change(screen.getByTestId('birth-date-input'), { target: { value: '1981-05-10' } });
+    expect(mockOnChange).not.toHaveBeenCalledWith('retirementYear', expect.anything());
   });
 });

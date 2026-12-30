@@ -172,20 +172,21 @@ const PeriodTemplatesPanel: Preact.FC<PeriodTemplatesPanelProps> = ({
   }
 
   return (
-    <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm dark:border-dark-border dark:bg-dark-bg-secondary">
+    <div className="templates">
       {/* Header - Click to expand/collapse */}
       <button
         onClick={() => {
           lightTap();
           setIsExpanded(!isExpanded);
         }}
-        className="flex w-full items-center justify-between bg-slate-50 p-4 transition-colors hover:bg-slate-100 dark:bg-dark-bg dark:hover:bg-dark-bg-tertiary"
+        className="templates-toggle"
+        aria-expanded={isExpanded}
         data-testid="templates-panel-toggle"
       >
         <div className="flex items-center gap-2">
           <Bookmark className="w-5 h-5 text-indigo-600" />
           <span className="font-medium text-gray-900">
-            {t('periodTemplates.title')}
+            {t('guide.templates')}
           </span>
           <span className="text-sm text-gray-500">
             ({allTemplates.length} {t('periodTemplates.available')})
@@ -200,7 +201,7 @@ const PeriodTemplatesPanel: Preact.FC<PeriodTemplatesPanelProps> = ({
 
       {/* Expanded Content */}
       {isExpanded && (
-        <div className="p-4 space-y-4" data-testid="templates-panel-content">
+        <div className="space-y-4 pt-3" data-testid="templates-panel-content">
           {/* Category Filter */}
           <div className="flex flex-wrap gap-2">
             <button

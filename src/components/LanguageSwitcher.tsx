@@ -1,7 +1,6 @@
 import Preact, { useState, useRef, useEffect } from 'preact/compat';
 import { useTranslation } from '../i18n/useTranslation';
 import { Languages, ChevronDown } from 'lucide-preact';
-import ShortcutHint from './ShortcutHint';
 import { useAnalytics } from '../hooks/useAnalytics';
 import { SUPPORTED_LANGUAGES, type SupportedLanguage } from '../i18n/config';
 
@@ -80,7 +79,6 @@ const LanguageSwitcher: Preact.FC = () => {
           className={`w-3 h-3 text-gray-400 dark:text-dark-text-muted transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
           aria-hidden="true"
         />
-        <ShortcutHint shortcutId="toggleLanguage" className="hidden sm:inline-flex" />
       </button>
 
       {isOpen && (

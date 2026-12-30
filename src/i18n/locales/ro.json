@@ -1,6 +1,6 @@
 {
   "keyboard": {
-    "title": "Comenzi Rapide de Tastatură",
+    "title": "Comenzi rapide de tastatură",
     "hint": "Apăsați Esc pentru a închide acest dialog. Comenzile rapide sunt dezactivate când scrieți în câmpuri.",
     "categories": {
       "actions": "Acțiuni",
@@ -23,94 +23,94 @@
     }
   },
   "help": {
-    "title": "Centru de Ajutor",
-    "close": "Inchide",
-    "startTour": "Incepe Turul",
+    "title": "Centru de ajutor",
+    "close": "Închide",
+    "startTour": "Începe turul",
     "openHelp": "Ajutor",
-    "skipTour": "Sari",
-    "nextStep": "Urmator",
+    "skipTour": "Sări",
+    "nextStep": "Următor",
     "prevStep": "Anterior",
     "finishTour": "Termina",
     "stepOf": "Pasul {{current}} din {{total}}",
     "tour": {
       "welcome": {
-        "title": "Bine ati venit la Calculatorul de Pensie!",
-        "description": "Acest tur ghidat va va ajuta sa intelegeti cum sa folositi calculatorul pentru a estima pensia romaneasca. Sa incepem!"
+        "title": "Bine ați venit la calculatorul de pensie!",
+        "description": "Acest tur ghidat vă va ajuta să înțelegeți cum să folosiți calculatorul pentru a estima pensia românească. Să începem!"
       },
       "birthDate": {
-        "title": "Data Nasterii",
-        "description": "Introduceti data nasterii aici. Aceasta este folosita pentru a calcula varsta curenta si pentru a determina cand veti fi eligibil pentru pensionare (varsta standard de pensionare este de 65 de ani)."
+        "title": "Data nașterii",
+        "description": "Introduceți data nașterii aici. Aceasta este folosită pentru a calcula vârsta curentă și pentru a determina când veți fi eligibil pentru pensionare (vârsta standard de pensionare este de 65 de ani)."
       },
       "retirementYear": {
-        "title": "Anul Planificat pentru Pensionare",
-        "description": "Introduceti anul in care planificati sa va pensionati. Calculatorul va sugera un an bazat pe varsta standard de pensionare de 65 de ani, dar puteti ajusta acest lucru."
+        "title": "Anul planificat pentru pensionare",
+        "description": "Introduceți anul în care planificați să vă pensionați. Calculatorul va sugera un an pe baza vârstei standard de pensionare de 65 de ani, dar puteți ajusta acest lucru."
       },
       "contributionPeriods": {
-        "title": "Perioade de Contributie",
-        "description": "Adaugati perioadele de angajare aici. Fiecare perioada contribuie la punctele de pensie bazat pe salariu si durata. Puteti adauga si perioade necontributive precum stagiul militar sau universitatea."
+        "title": "Perioade de contribuție",
+        "description": "Adăugați perioadele de angajare aici. Fiecare perioadă aduce puncte de pensie, în funcție de salariu și durată. Puteți adăuga și perioade necontributive precum stagiul militar sau universitatea."
       },
       "workingConditions": {
-        "title": "Conditii de Munca",
-        "description": "Daca ati lucrat in conditii dificile sau speciale, puteti avea dreptul la puncte bonus: Grupa II (Dificile) ofera bonus de 25%, Grupa I (Foarte Dificile) si Conditii Speciale ofera bonus de 50%."
+        "title": "Condiții de muncă",
+        "description": "Dacă ați lucrat în condiții dificile sau speciale, puteți avea dreptul la puncte bonus: Grupa II (Dificile) oferă bonus de 25%, Grupa I (Foarte Dificile) și Condiții Speciale oferă bonus de 50%."
       },
       "pensionEstimate": {
-        "title": "Estimarea Pensiei",
-        "description": "Aceasta arata pensia lunara si anuala estimata bazata pe punctele totale. Calculul foloseste valoarea de referinta din 2024 de 81.03 RON pe punct."
+        "title": "Estimarea pensiei",
+        "description": "Aceasta arată pensia lunară și anuală estimată pe baza punctelor totale. Calculul folosește valoarea de referință din 2024 de 81.03 RON pe punct."
       },
       "complete": {
-        "title": "Tur Complet!",
-        "description": "Acum cunoasteti bazele! Nu ezitati sa explorati sectiunea FAQ pentru informatii mai detaliate despre cum functioneaza calculele de pensie."
+        "title": "Tur complet!",
+        "description": "Acum cunoașteți bazele! Nu ezitați să explorați secțiunea FAQ pentru informații mai detaliate despre cum funcționează calculele de pensie."
       }
     },
     "faq": {
-      "title": "Intrebari Frecvente",
+      "title": "Întrebări frecvente",
       "questions": {
         "howCalculated": {
-          "question": "Cum se calculeaza pensia?",
-          "answer": "Pensia se calculeaza folosind formula: Pensie Lunara = Total Puncte x Valoare de Referinta (81.03 RON). Total Puncte include puncte de contributie (bazate pe raportul salariului la salariul mediu), puncte de stabilitate (bazate pe anii lucrati) si puncte necontributive."
+          "question": "Cum se calculează pensia?",
+          "answer": "Pensia se calculează folosind formula: Pensie Lunară = Total Puncte x Valoare de Referință (81.03 RON). Total Puncte include puncte de contribuție (bazate pe raportul salariului la salariul mediu), puncte de stabilitate (bazate pe anii lucrați) și puncte necontributive."
         },
         "contributionPoints": {
-          "question": "Ce sunt punctele de contributie?",
-          "answer": "Punctele de contributie sunt calculate bazat pe raportul salariului brut la salariul mediu national pentru fiecare an lucrat. Daca salariul egal cu media, castigi 1 punct pe an. Salariile mai mari castiga proportional mai multe puncte."
+          "question": "Ce sunt punctele de contribuție?",
+          "answer": "Punctele de contribuție sunt calculate pe baza raportului salariului brut la salariul mediu național pentru fiecare an lucrat. Dacă salariul este egal cu media, câștigi 1 punct pe an. Salariile mai mari câștigă proporțional mai multe puncte."
         },
         "stabilityPoints": {
           "question": "Ce sunt punctele de stabilitate?",
-          "answer": "Punctele de stabilitate recompenseaza angajarea pe termen lung. Castigi 0.5 puncte pentru fiecare an lucrat peste perioada minima de contributie de 15 ani, pana la perioada completa de contributie de 35 ani."
+          "answer": "Punctele de stabilitate recompensează angajarea pe termen lung. Câștigi 0.5 puncte pentru fiecare an lucrat peste perioada minimă de contribuție de 15 ani, până la perioada completă de contribuție de 35 ani."
         },
         "nonContributive": {
           "question": "Ce sunt perioadele necontributive?",
-          "answer": "Perioadele necontributive sunt perioade de timp care se iau in calcul pentru pensie chiar si fara contributii salariale. Acestea includ: Stagiul Militar (0.25 puncte/an), Studii Universitare (0.25 puncte/an), Ingrijire Copil (0.25 puncte/an) si Concediu Medical (0.20 puncte/an)."
+          "answer": "Perioadele necontributive sunt perioade de timp care se iau în calcul pentru pensie chiar și fără contribuții salariale. Acestea includ: Stagiul Militar (0.25 puncte/an), Studii Universitare (0.25 puncte/an), Îngrijire Copil (0.25 puncte/an) și Concediu Medical (0.20 puncte/an)."
         },
         "workingConditions": {
-          "question": "Cum afecteaza conditiile de munca pensia mea?",
-          "answer": "Daca ati lucrat in conditii speciale, primiti puncte bonus: Conditii Normale - fara bonus, Grupa II (Conditii dificile) - bonus 25% la punctele de contributie, Grupa I (Conditii foarte dificile) - bonus 50%, Conditii Speciale - bonus 50%."
+          "question": "Cum afectează condițiile de muncă pensia mea?",
+          "answer": "Dacă ați lucrat în condiții speciale, primiți puncte bonus: Condiții Normale - fără bonus, Grupa II (Condiții dificile) - bonus 25% la punctele de contribuție, Grupa I (Condiții foarte dificile) - bonus 50%, Condiții Speciale - bonus 50%."
         },
         "minimumContribution": {
-          "question": "Care este perioada minima de contributie?",
-          "answer": "Perioada minima de contributie in Romania este de 15 ani. Aveti nevoie de cel putin atatia ani de contributii pentru a fi eligibil pentru pensie. Perioada completa de contributie este de 35 ani."
+          "question": "Care este perioada minimă de contribuție?",
+          "answer": "Perioada minimă de contribuție în România este de 15 ani. Aveți nevoie de cel puțin atâția ani de contribuții pentru a fi eligibil pentru pensie. Perioada completă de contribuție este de 35 ani."
         },
         "retirementAge": {
-          "question": "Care este varsta standard de pensionare?",
-          "answer": "Varsta standard de pensionare in Romania este de 65 de ani. Aceasta este varsta la care deveniti eligibil sa primiti beneficiile complete de pensie, presupunand ca ati indeplinit cerintele minime de contributie."
+          "question": "Care este vârsta standard de pensionare?",
+          "answer": "Vârsta standard de pensionare în România este de 65 de ani. Aceasta este vârsta la care deveniți eligibil să primiți beneficiile complete de pensie, presupunând că ați îndeplinit cerințele minime de contribuție."
         },
         "referenceValue": {
           "question": "Ce este valoarea punctului de pensie?",
-          "answer": "Valoarea de referinta (valoarea punctului de pensie) este suma in RON pe care o valoreaza fiecare punct de pensie. Incepand cu 2024, aceasta valoare este de 81.03 RON. Aceasta valoare este ajustata periodic de guvern."
+          "answer": "Valoarea de referință (valoarea punctului de pensie) este suma în RON pe care o valorează fiecare punct de pensie. Începând cu 2024, această valoare este de 81.03 RON. Această valoare este ajustată periodic de guvern."
         }
       }
     },
     "tooltips": {
-      "birthDate": "Data nasterii este folosita pentru a calcula varsta curenta si pentru a determina eligibilitatea pentru pensionare. Varsta standard de pensionare este de 65 de ani.",
-      "retirementYear": "Anul in care planificati sa va pensionati. Va puteti pensiona dupa implinirea varstei de 65 de ani, presupunand ca sunt indeplinite cerintele minime de contributie.",
-      "monthlyGrossSalary": "Salariul brut lunar inainte de taxe. Acesta este comparat cu media nationala pentru a calcula punctele de contributie.",
-      "startDate": "Data de inceput a acestei perioade de angajare sau necontributive.",
-      "endDate": "Data de sfarsit a acestei perioade de angajare sau necontributive.",
-      "company": "Optional: Numele companiei sau organizatiei unde ati lucrat.",
-      "workingCondition": "Selectati conditiile de munca pentru aceasta perioada. Conditiile speciale acorda puncte bonus: Grupa II +25%, Grupa I +50%, Speciale +50%.",
-      "nonContributiveType": "Tipul perioadei necontributive. Diferite tipuri castiga rate diferite de puncte pe an.",
-      "contributionPoints": "Puncte castigate bazat pe salariul comparat cu media nationala. Salariu mai mare = mai multe puncte.",
-      "stabilityPoints": "Puncte bonus pentru angajare pe termen lung. Castigate pentru anii peste minimul de 15 ani, pana la 35 ani.",
-      "totalPoints": "Suma tuturor punctelor: contributie + stabilitate + necontributive. Inmultita cu 81.03 RON pentru a obtine pensia."
+      "birthDate": "Data nașterii este folosită pentru a calcula vârsta curentă și pentru a determina eligibilitatea pentru pensionare. Vârsta standard de pensionare este de 65 de ani.",
+      "retirementYear": "Anul în care planificați să vă pensionați. Vă puteți pensiona după împlinirea vârstei de 65 de ani, presupunând că sunt îndeplinite cerințele minime de contribuție.",
+      "monthlyGrossSalary": "Salariul brut lunar înainte de taxe. Acesta este comparat cu media națională pentru a calcula punctele de contribuție.",
+      "startDate": "Data de început a acestei perioade de angajare sau necontributive.",
+      "endDate": "Data de sfârșit a acestei perioade de angajare sau necontributive.",
+      "company": "Opțional: Numele companiei sau organizației unde ați lucrat.",
+      "workingCondition": "Selectați condițiile de muncă pentru această perioadă. Condițiile speciale acordă puncte bonus: Grupa II +25%, Grupa I +50%, Speciale +50%.",
+      "nonContributiveType": "Tipul perioadei necontributive. Diferite tipuri câștigă rate diferite de puncte pe an.",
+      "contributionPoints": "Puncte câștigate în funcție de salariul comparat cu media națională. Salariu mai mare = mai multe puncte.",
+      "stabilityPoints": "Puncte bonus pentru angajare pe termen lung. Câștigate pentru anii peste minimul de 15 ani, până la 35 ani.",
+      "totalPoints": "Suma tuturor punctelor: contribuție + stabilitate + necontributive. Înmulțită cu 81.03 RON pentru a obține pensia."
     }
   },
   "legal": {
@@ -150,9 +150,9 @@
     }
   },
   "periodTemplates": {
-    "title": "Șabloane de Perioade",
+    "title": "Șabloane de perioade",
     "available": "disponibile",
-    "saveCustomTemplate": "Creează Șablon Personalizat",
+    "saveCustomTemplate": "Creează șablon personalizat",
     "categories": {
       "all": "Toate",
       "employment": "Angajare",
@@ -161,44 +161,44 @@
     },
     "templates": {
       "standardEmployment": {
-        "name": "Angajare Standard",
+        "name": "Angajare standard",
         "description": "Condiții normale de muncă cu salariu regulat"
       },
       "difficultConditions": {
-        "name": "Condiții Dificile (Grupa II)",
+        "name": "Condiții dificile (grupa II)",
         "description": "Bonus de 25% la punctele de contribuție"
       },
       "veryDifficultConditions": {
-        "name": "Foarte Dificile (Grupa I)",
+        "name": "Foarte dificile (grupa I)",
         "description": "Bonus de 50% la punctele de contribuție"
       },
       "specialConditions": {
-        "name": "Condiții Speciale",
+        "name": "Condiții speciale",
         "description": "Bonus de 50% la punctele de contribuție pentru muncă periculoasă"
       },
       "university": {
-        "name": "Studii Universitare",
+        "name": "Studii universitare",
         "description": "0.25 puncte pe an pentru studii superioare"
       },
       "military": {
-        "name": "Stagiu Militar",
+        "name": "Stagiu militar",
         "description": "0.25 puncte pe an pentru serviciul militar"
       },
       "childCare": {
-        "name": "Concediu de Îngrijire Copil",
+        "name": "Concediu de îngrijire copil",
         "description": "0.25 puncte pe an pentru îngrijirea copilului"
       },
       "medicalLeave": {
-        "name": "Concediu Medical",
+        "name": "Concediu medical",
         "description": "0.20 puncte pe an pentru concediu medical"
       }
     },
     "form": {
-      "name": "Nume Șablon",
-      "namePlaceholder": "ex: Șablonul Meu pentru Job IT",
+      "name": "Nume șablon",
+      "namePlaceholder": "ex: șablonul meu pentru job IT",
       "description": "Descriere",
       "descriptionPlaceholder": "Descriere opțională pentru acest șablon",
-      "type": "Tip Șablon"
+      "type": "Tip șablon"
     },
     "validation": {
       "nameRequired": "Numele șablonului este obligatoriu",
@@ -270,7 +270,7 @@
     "validationError": "Eroare de validare: {{message}}",
     "calculationResult": "Rezultatul calculului: {{value}}",
     "dateFormat": "Format dată: YYYY-MM-DD",
-    "currencyFormat": "Sumă în Lei românești (RON)",
+    "currencyFormat": "Sumă în lei românești (RON)",
     "percentageFormat": "Valoare în procente",
     "periodStatus": "Perioada {{index}}: {{status}}",
     "pensionEstimateUpdate": "Estimare pensie actualizată: {{monthly}} pe lună",
@@ -298,26 +298,26 @@
     "retirementAgeTooOld": "Vârsta de pensionare nu poate fi mai mare de 90 de ani"
   },
   "importExport": {
-    "title": "Gestionare Date",
+    "title": "Gestionare date",
     "export": {
-      "button": "Exportă Date",
-      "title": "Exportă Datele Tale",
+      "button": "Exportă date",
+      "title": "Exportă datele tale",
       "description": "Descarcă datele de calcul ca fișier JSON pentru backup sau transfer.",
       "success": "Datele au fost exportate cu succes",
       "filename": "date-pensie"
     },
     "pdf": {
-      "button": "Descarcă Raport PDF",
+      "button": "Descarcă raport PDF",
       "title": "Raport PDF",
       "description": "Generează un raport PDF profesional cu rezumatul calculului pensiei, detalierea punctelor și lista perioadelor de contribuție.",
       "success": "Raportul PDF a fost generat cu succes",
       "filename": "raport-pensie"
     },
     "import": {
-      "button": "Importă Date",
-      "title": "Importă Date",
+      "button": "Importă date",
+      "title": "Importă date",
       "description": "Încarcă date exportate anterior dintr-un fișier JSON.",
-      "selectFile": "Selectează Fișier",
+      "selectFile": "Selectează fișier",
       "dragDrop": "sau trage și plasează un fișier JSON aici",
       "success": "Datele au fost importate cu succes",
       "confirm": "Importă",
@@ -332,20 +332,20 @@
       "readError": "Nu s-a putut citi fișierul. Vă rugăm să încercați din nou."
     },
     "warning": {
-      "title": "Înlocuiți Datele Curente?",
+      "title": "Înlocuiți datele curente?",
       "message": "Importarea va înlocui toate datele de calcul curente. Această acțiune nu poate fi anulată."
     }
   },
   "csvImport": {
     "title": "Import din CSV",
-    "button": "Importă Perioade din CSV",
+    "button": "Importă perioade din CSV",
     "description": "Importați perioade de contribuție dintr-un fișier CSV exportat din sistemele de salarizare sau documente cu istoricul muncii.",
     "success": "Perioadele de contribuție au fost importate cu succes",
-    "selectFile": "Selectează Fișier CSV",
+    "selectFile": "Selectează fișier CSV",
     "dragDrop": "sau trage și plasează un fișier CSV aici",
     "back": "Înapoi",
     "next": "Continuă",
-    "import": "Importă {{count}} Perioade",
+    "import": "Importă {{count}} perioade",
     "steps": {
       "upload": "Selectați un fișier CSV pentru import",
       "mapping": "Asociați coloanele CSV cu câmpurile perioadei",
@@ -356,7 +356,7 @@
       "description": "Încărcați un fișier CSV cu istoricul muncii. Fișierul trebuie să conțină coloane pentru date, salariu și opțional numele companiei și condițiile de muncă."
     },
     "format": {
-      "title": "Format CSV Acceptat",
+      "title": "Format CSV acceptat",
       "headers": "Prima linie trebuie să conțină antetele coloanelor",
       "dates": "Datele pot fi în format YYYY-MM-DD, DD/MM/YYYY sau DD-MM-YYYY",
       "salary": "Salariul trebuie să fie un număr (simbolurile valutare vor fi eliminate)"
@@ -368,12 +368,12 @@
       "sampleData": "Date exemplu ({{count}} rânduri în total)"
     },
     "fields": {
-      "fromDate": "Data Început",
-      "toDate": "Data Sfârșit",
+      "fromDate": "Data început",
+      "toDate": "Data sfârșit",
       "company": "Companie",
-      "salary": "Salariu Brut Lunar",
-      "workingCondition": "Condiții de Muncă",
-      "nonContributiveType": "Tip Perioadă Necontributivă"
+      "salary": "Salariu brut lunar",
+      "workingCondition": "Condiții de muncă",
+      "nonContributiveType": "Tip perioadă necontributivă"
     },
     "preview": {
       "allValid": "Toate rândurile sunt valide și gata de import",
@@ -397,29 +397,29 @@
       "readError": "Nu s-a putut citi fișierul. Vă rugăm să încercați din nou.",
       "missingRequiredFields": "Vă rugăm să asociați toate câmpurile obligatorii: {{fields}}",
       "requiredFieldsNotMapped": "Vă rugăm să asociați câmpurile obligatorii (Data Început și Data Sfârșit).",
-      "invalidDate": "Rândul {{row}}: Dată invalidă în {{field}} (\"{{value}}\")",
+      "invalidDate": "Rândul {{row}}: dată invalidă în {{field}} (\"{{value}}\")",
       "endDateBeforeStartDate": "Rândul {{row}}: Data de sfârșit trebuie să fie după data de început",
       "salaryRequired": "Rândul {{row}}: Salariul este obligatoriu pentru perioadele de angajare"
     }
   },
   "vprAdmin": {
     "title": "Configurare VPR",
-    "currentValue": "Valoarea VPR Curentă",
+    "currentValue": "Valoarea VPR curentă",
     "edit": "Editare",
     "year": "An",
     "value": "Valoare",
-    "effectiveDate": "Data Efectivă",
+    "effectiveDate": "Data efectivă",
     "description": "Descriere",
     "optional": "opțional",
-    "descriptionPlaceholder": "ex: Actualizare anuală guvernamentală",
+    "descriptionPlaceholder": "ex: actualizare anuală guvernamentală",
     "saving": "Se salvează...",
-    "historicalValues": "Valori Istorice",
-    "addHistorical": "Adaugă Valoare Istorică",
+    "historicalValues": "Valori istorice",
+    "addHistorical": "Adaugă valoare istorică",
     "current": "Curent",
     "actions": "Acțiuni",
-    "export": "Exportă Config",
-    "import": "Importă Config",
-    "reset": "Resetare la Valori Implicite",
+    "export": "Exportă config",
+    "import": "Importă config",
+    "reset": "Resetare la valori implicite",
     "confirmReset": "Click din nou pentru confirmare",
     "lastUpdated": "Ultima actualizare",
     "info": "VPR (Valoarea Punctului de Referință) este actualizată anual de către guvernul României. Modificările de aici vor afecta imediat toate calculele de pensie.",
@@ -439,7 +439,7 @@
       "periodAdded": "Perioadă de contribuție nouă adăugată",
       "periodRemoved": "Perioadă de contribuție eliminată",
       "formReset": "Formularul a fost resetat la valorile implicite",
-      "languageChanged": "Limba a fost schimbată în Română"
+      "languageChanged": "Limba a fost schimbată în română"
     },
     "validation": {
       "hasErrors": "Vă rugăm să corectați erorile de validare",
@@ -454,48 +454,49 @@
     }
   },
   "tabs": {
-    "overview": "Prezentare generală",
-    "progress": "Progres și analiză",
-    "planning": "Planificare și scenarii"
+    "overview": "Cum s-a calculat",
+    "progress": "Parcursul tău",
+    "planning": "Ce poți schimba",
+    "charts": "Grafice"
   },
   "pension": {
-    "title": "Calculator Pensie România",
+    "title": "Calculatorul tău de pensie",
     "description": "Calculează-ți pensia conform sistemului de pensii din România 2024",
     "personalInfo": {
-      "title": "Informații Personale",
-      "birthDate": "Data Nașterii",
-      "plannedRetirementYear": "Anul Planificat pentru Pensionare",
-      "use2061": "Folosește 2061"
+      "title": "Despre tine",
+      "birthDate": "Data nașterii",
+      "plannedRetirementYear": "Anul în care vrei să te pensionezi",
+      "use2061": "Folosește {{year}}"
     },
     "contributionPeriods": {
-      "title": "Perioade de Contribuție",
-      "addPeriod": "Adaugă Perioadă",
-      "removePeriod": "Șterge Perioadă",
-      "expand": "Extinde perioada",
-      "collapse": "Restrânge perioada",
-      "expandAll": "Extinde toate perioadele",
-      "collapseAll": "Restrânge toate perioadele",
-      "monthlyGrossSalary": "Salariu Brut Lunar",
-      "startDate": "Data Început",
-      "endDate": "Data Sfârșit",
-      "company": "Companie",
-      "employmentPeriod": "Perioadă de Angajare",
+      "title": "Unde și când ai lucrat",
+      "addPeriod": "Adaugă o perioadă",
+      "removePeriod": "Șterge perioada",
+      "expand": "Deschide perioada",
+      "collapse": "Închide perioada",
+      "expandAll": "Deschide toate",
+      "collapseAll": "Închide toate",
+      "monthlyGrossSalary": "Salariul brut lunar",
+      "startDate": "De la",
+      "endDate": "Până la",
+      "company": "Angajator",
+      "employmentPeriod": "Loc de muncă",
       "dateSection": "Când",
-      "periodType": "Tip Perioadă",
-      "typeEmployment": "Angajare",
+      "periodType": "Ce ai făcut în această perioadă?",
+      "typeEmployment": "Am lucrat",
       "employmentDetails": "Detalii",
       "durationYear": "an",
       "durationYears": "ani",
       "durationMonth": "lună",
       "durationMonths": "luni",
       "lessThanMonth": "Mai puțin de o lună",
-      "progressLabel": "Progres Contribuție",
+      "progressLabel": "Progres contribuție",
       "minimumLabel": "minimum",
       "emptyTitle": "Nu aveți perioade de contribuție",
       "emptyDescription": "Adăugați istoricul de angajare și perioadele necontributive pentru a calcula pensia.",
-      "addEmployment": "Adaugă Perioadă de Angajare",
-      "addNonContributive": "Adaugă Perioadă Necontributivă",
-      "quickFill": "Completare rapidă",
+      "addEmployment": "Adaugă perioadă de angajare",
+      "addNonContributive": "Adaugă perioadă necontributivă",
+      "quickFill": "Durată",
       "vsNationalAvg": "vs media națională",
       "completionLabel": "{{percent}}% completat",
       "validation": {
@@ -508,18 +509,18 @@
         "endDateBeforeStartDate": "Data de sfârșit trebuie să fie după data de început",
         "dateTooOld": "Data nu poate fi mai veche de 100 de ani",
         "salaryOutOfRange": "Salariul trebuie să fie între {{min}} și {{max}} RON",
-        "periodsOverlap": "Această perioadă se suprapune cu Perioada {{period1}} și {{period2}}",
-        "overlapWarningTitle": "Perioade Suprapuse Detectate",
-        "overlapWarningDescription": "Unele perioade de contribuție se suprapun. Vă rugăm să corectați datele pentru a permite calculul pensiei.",
-        "overlapSummary": "Perioada {{period1}} și Perioada {{period2}} au date suprapuse",
-        "calculationBlockedByOverlap": "Calculul pensiei este dezactivat până la rezolvarea perioadelor suprapuse"
+        "periodsOverlap": "Datele se suprapun cu altă perioadă. Corectează începutul sau sfârșitul.",
+        "overlapWarningTitle": "Ai perioade care se suprapun",
+        "overlapWarningDescription": "Două perioade nu pot avea zile comune.",
+        "overlapSummary": "„{{period1}}” și „{{period2}}” au zile comune",
+        "calculationBlockedByOverlap": "Corectează perioadele suprapuse ca să vezi estimarea"
       },
       "workingCondition": {
-        "label": "Condiții de Muncă",
-        "normal": "Condiții Normale",
-        "groupII": "Grupa II - Dificile (bonus 25%)",
-        "groupI": "Grupa I - Foarte Dificile (bonus 50%)",
-        "specialConditions": "Condiții Speciale (bonus 50%)",
+        "label": "Condiții de muncă",
+        "normal": "Condiții normale",
+        "groupII": "Grupa II - dificile (bonus 25%)",
+        "groupI": "Grupa I - foarte dificile (bonus 50%)",
+        "specialConditions": "Condiții speciale (bonus 50%)",
         "bonusApplied": "Bonus de {{bonus}} va fi aplicat la punctele de contributivitate",
         "normalShort": "Normale",
         "groupIIShort": "Grupa II",
@@ -527,90 +528,90 @@
         "specialConditionsShort": "Speciale"
       },
       "nonContributivePeriod": {
-        "label": "Perioadă Necontributivă",
-        "military": "Stagiu Militar",
-        "university": "Universitate",
-        "childCare": "Îngrijire Copil",
-        "medical": "Concediu Medical"
+        "label": "Perioadă necontributivă",
+        "military": "Serviciu militar",
+        "university": "Facultate",
+        "childCare": "Creșterea copilului",
+        "medical": "Concediu medical"
       }
     },
     "contributionAnalysis": {
-      "title": "Analiza Contribuției",
-      "totalPoints": "Total Puncte",
-      "monthlyPension": "Pensie Lunară",
-      "yearlyPension": "Pensie Anuală",
-      "retirementAge": "Vârsta de Pensionare",
-      "contributionYears": "Ani de Contribuție",
-      "minimumRequired": "Minim Necesar",
-      "completeContribution": "Contribuție Completă",
-      "stabilityPoints": "Puncte de Stabilitate",
-      "nonContributivePoints": "Puncte Necontributive"
+      "title": "Analiza contribuției",
+      "totalPoints": "Total puncte",
+      "monthlyPension": "Pensie lunară",
+      "yearlyPension": "Pensie anuală",
+      "retirementAge": "Vârsta de pensionare",
+      "contributionYears": "Ani de contribuție",
+      "minimumRequired": "Minim necesar",
+      "completeContribution": "Contribuție completă",
+      "stabilityPoints": "Puncte de stabilitate",
+      "nonContributivePoints": "Puncte necontributive"
     },
     "stats": {
       "validation": {
-        "noContributionPeriods": "Adaugă perioadele tale de contribuție pentru a-ți calcula pensia",
-        "minimumContributionYears": "Mai ai nevoie de {{years}} ani pentru a atinge perioada minimă de contribuție de {{minimum}} ani",
-        "completeContributionYears": "Mai ai nevoie de {{years}} ani pentru a atinge perioada completă de contribuție de {{complete}} ani",
-        "allConditionsMet": "Toate condițiile de pensionare sunt îndeplinite"
+        "noContributionPeriods": "Nu ai adăugat încă nicio perioadă",
+        "minimumContributionYears": "Îți mai trebuie {{years}} ani lucrați ca să ajungi la minimul de {{minimum}}",
+        "completeContributionYears": "Îți mai trebuie {{years}} ani lucrați până la stagiul complet de {{complete}}",
+        "allConditionsMet": "Ai stagiul complet de cotizare"
       },
       "retirementStatus": {
-        "title": "Status Pensionare",
-        "eligible": "Eligibil pentru pensionare",
-        "yearsRemaining": "{{years}} ani rămași"
+        "title": "Până la pensie",
+        "eligible": "Ai vârsta standard de pensionare",
+        "yearsRemaining": "Mai ai {{years}} ani până la vârsta standard"
       },
       "timeline": {
-        "title": "Cronologie",
-        "currentAge": "Vârsta Actuală",
-        "retirementAge": "Vârsta de Pensionare",
+        "title": "Vârsta și anii lucrați",
+        "currentAge": "Vârsta ta",
+        "retirementAge": "Vârsta de pensionare",
         "years": "ani"
       },
       "contributionProgress": {
-        "title": "Progres Contribuție",
-        "years": "ANI"
+        "title": "Ani lucrați",
+        "years": "ani"
       },
       "pointsBreakdown": {
-        "title": "Detaliere Puncte",
-        "contribution": "Contribuție",
-        "stability": "Stabilitate",
-        "nonContributive": "Necontributiv",
-        "totalPoints": "Total Puncte"
+        "title": "Punctele tale",
+        "contribution": "Din salarii",
+        "stability": "Din vechime",
+        "nonContributive": "Din alte perioade",
+        "totalPoints": "Total puncte"
       },
       "periodBreakdown": {
-        "title": "Detaliere Perioade",
+        "title": "Puncte pe fiecare perioadă",
         "noPeriodsYet": "Nu există încă perioade de contribuție",
-        "monthlyGrossSalary": "Salariu Lunar Brut",
-        "workingCondition": "Condiție de Muncă",
-        "nonContributiveType": "Tip Perioadă Necontributivă",
-        "percentageOfTotal": "% din punctajul total"
+        "monthlyGrossSalary": "Salariu lunar brut",
+        "workingCondition": "Condiție de muncă",
+        "nonContributiveType": "Tip perioadă necontributivă",
+        "percentageOfTotal": "din punctajul total"
       },
       "pensionEstimate": {
-        "title": "Estimare Pensie",
-        "monthlyPension": "Pensie Lunară",
-        "yearlyPension": "Pensie Anuală",
+        "title": "Pensia ta estimată",
+        "monthlyPension": "Pe lună",
+        "yearlyPension": "Pe an",
         "pillar": "Pilonul I",
-        "rate": "Rata brută de înlocuire",
+        "rate": "Pensia față de ultimul salariu brut",
         "salary": "Ultimul salariu brut",
         "standardAge": "Vârsta standard",
         "basedOn": "Bazat pe {{points}} puncte totale",
-        "formula": "Conform formulei de calcul a pensiei din 2024",
-        "completeMinimum": "Completează perioada minimă de contribuție pentru a vedea pensia estimată"
+        "formula": "Pensia lunară este numărul de puncte înmulțit cu valoarea unui punct.",
+        "completeMinimum": "Ai nevoie de cel puțin 15 ani lucrați ca să vezi o sumă"
       }
     },
     "gapAnalysis": {
-      "title": "Analiza Lacunelor de Contribuție",
+      "title": "Analiza lacunelor de contribuție",
       "noGapsFound": "Nu s-au detectat lacune semnificative în cronologia contribuțiilor tale. Felicitări pentru menținerea unei angajări continue!",
       "gap": "lacună",
       "gaps": "lacune",
       "months": "luni",
-      "totalDuration": "Durata Totală a Lacunelor",
-      "pointsLost": "Puncte Pierdute Estimate",
-      "pensionImpact": "Impact asupra Pensiei",
-      "identifiedGaps": "Lacune Identificate",
-      "gapLabel": "Lacuna",
-      "viewStrategies": "Vezi Strategii pentru Acoperirea Lacunelor",
-      "suggestedStrategies": "Strategii Sugerate",
-      "estimatedGain": "Câștig Est. Puncte",
-      "pensionIncrease": "Creștere Pensie",
+      "totalDuration": "Durata totală a lacunelor",
+      "pointsLost": "Puncte pierdute estimate",
+      "pensionImpact": "Impact asupra pensiei",
+      "identifiedGaps": "Lacune identificate",
+      "gapLabel": "Lacună",
+      "viewStrategies": "Vezi strategii pentru acoperirea lacunelor",
+      "suggestedStrategies": "Strategii sugerate",
+      "estimatedGain": "Puncte câștigate (est.)",
+      "pensionIncrease": "Creștere pensie",
       "feasibility": {
         "high": "Ridicată",
         "medium": "Medie",
@@ -618,23 +619,23 @@
       },
       "strategies": {
         "voluntaryContributions": {
-          "title": "Contribuții Voluntare",
+          "title": "Contribuții voluntare",
           "description": "Efectuați contribuții voluntare retroactive la pensie pentru a acoperi perioadele de lacună. Contactați CNPP pentru eligibilitate."
         },
         "extendPreviousEmployment": {
-          "title": "Extindere Angajare Anterioară",
+          "title": "Extindere angajare anterioară",
           "description": "Dacă este posibil, negociați extinderea sau corectarea perioadelor de angajare anterioare în evidențe."
         },
         "partTimeWork": {
-          "title": "Muncă Part-Time",
+          "title": "Muncă part-time",
           "description": "Luați în considerare angajarea part-time pentru a începe acumularea de puncte de contribuție pentru lacunele actuale/recente."
         },
         "childCareCredit": {
-          "title": "Credit pentru Îngrijire Copil",
+          "title": "Credit pentru îngrijire copil",
           "description": "Dacă aveți copii, este posibil să fiți eligibil pentru credite de îngrijire a copilului pentru a acoperi unele perioade de lacună."
         },
         "universityCredit": {
-          "title": "Credit pentru Universitate/Educație",
+          "title": "Credit pentru studii",
           "description": "Perioadele de studii universitare pot fi calificate ca perioade necontributive în valoare de 0.25 puncte pe an."
         }
       }
@@ -651,28 +652,28 @@
       "nonContributive": "Necontrib.",
       "disclaimer": "Aceasta este doar o estimare. Pentru informații oficiale, consultați CNPP.",
       "charts": {
-        "sectionTitle": "Grafice si Vizualizari",
-        "sectionDescription": "Reprezentarea vizuala a datelor de calcul al pensiei",
-        "normalEmployment": "Angajare Normala",
-        "specialConditions": "Conditii Speciale",
+        "sectionTitle": "Grafice și vizualizări",
+        "sectionDescription": "Reprezentarea vizuală a datelor de calcul al pensiei",
+        "normalEmployment": "Angajare normală",
+        "specialConditions": "Condiții speciale",
         "nonContributive": "Necontributiv",
-        "contributionTypeTitle": "Distributia Tipurilor de Contributie",
-        "periodTypeTitle": "Distributia Tipurilor de Perioade"
+        "contributionTypeTitle": "Distribuția tipurilor de contribuție",
+        "periodTypeTitle": "Distribuția tipurilor de perioade"
       }
     },
     "earlyRetirement": {
-      "title": "Scenarii de Pensionare Anticipată",
+      "title": "Scenarii de pensionare anticipată",
       "scenariosAvailable": "{{count}} scenarii disponibile",
       "notEligible": "Nu este eligibil",
-      "infoTitle": "Penalizări pentru Pensionare Anticipată",
+      "infoTitle": "Penalizări pentru pensionare anticipată",
       "infoDescription": "Pensionarea înainte de 65 de ani implică o reducere de {{penalty}}% din pensie pe an. Vârsta minimă de pensionare anticipată este {{minAge}}.",
-      "eligibilityRequired": "Cerințe de Eligibilitate",
+      "eligibilityRequired": "Cerințe de eligibilitate",
       "completeContributionRequired": "Pensionarea anticipată necesită {{required}} ani de contribuții. În prezent aveți {{current}} ani.",
-      "standardRetirement": "Pensionare Standard (Pensie Completă)",
+      "standardRetirement": "Pensionare standard (pensie completă)",
       "atAge": "La vârsta de {{age}}",
       "perMonth": "pe lună",
       "retireAt": "Pensionare la",
-      "yearsEarly": "Ani Devreme",
+      "yearsEarly": "Ani devreme",
       "penalty": "Penalizare",
       "monthlyPension": "Lunar",
       "monthlyLoss": "Pierdere",
@@ -686,26 +687,26 @@
       }
     },
     "periodSummary": {
-      "title": "Cronologia Carierei",
+      "title": "Cronologia carierei",
       "noPeriods": "Adaugă perioade de contribuție pentru a vedea cronologia carierei tale",
       "period": "perioadă",
       "periods": "perioade",
       "employment": "Angajare",
       "nonContributive": "Necontributiv",
-      "totalYears": "Total Ani",
+      "totalYears": "Total ani",
       "legend": "Legendă",
       "legendGroupII": "Grupa II",
       "legendGroupI": "Grupa I",
       "legendSpecial": "Speciale"
     },
     "countdown": {
-      "title": "Numărătoare Inversă până la Pensionare",
+      "title": "Numărătoare inversă până la pensionare",
       "years": "Ani",
       "months": "Luni",
       "days": "Zile",
       "totalDays": "{{days}} zile totale rămase",
-      "progressToRetirement": "Progres spre Pensionare",
-      "careerStart": "Început Carieră",
+      "progressToRetirement": "Progres spre pensionare",
+      "careerStart": "Început carieră",
       "retirement": "Pensionare",
       "alreadyEligible": "Ai atins vârsta de pensionare!",
       "congratulations": "Felicitări pentru atingerea acestei etape. Acum ești eligibil pentru beneficii de pensie.",
@@ -725,32 +726,32 @@
       }
     },
     "salaryHistory": {
-      "title": "Evoluția Salariului în Timp",
+      "title": "Evoluția salariului în timp",
       "description": "Compară istoricul salariului tău cu media națională",
       "noData": "Adaugă perioade de angajare cu date salariale pentru a vedea graficul evoluției salariului",
-      "yourSalary": "Salariul Tău",
-      "nationalAverage": "Media Națională",
+      "yourSalary": "Salariul tău",
+      "nationalAverage": "Media națională",
       "year": "An",
       "salaryRON": "Salariu (RON)",
       "vsAverage": "vs medie",
-      "avgRatio": "Medie vs Național",
-      "yearsAbove": "Ani Peste Medie",
-      "yearsBelow": "Ani Sub Medie",
+      "avgRatio": "Medie vs național",
+      "yearsAbove": "Ani peste medie",
+      "yearsBelow": "Ani sub medie",
       "aboveAverage": "Peste medie",
       "belowAverage": "Sub medie",
       "nationalAverageLine": "Media națională"
     },
     "pointsAccumulation": {
-      "title": "Acumularea Punctelor de Pensie",
+      "title": "Acumularea punctelor de pensie",
       "description": "Urmărește cum cresc punctele tale de pensie de-a lungul carierei",
       "noData": "Adaugă perioade de contribuție pentru a vedea graficul acumulării punctelor",
       "year": "An",
       "points": "Puncte",
-      "totalPoints": "Total Puncte",
-      "contributionPoints": "Puncte de Contribuție",
-      "stabilityPoints": "Puncte de Stabilitate",
-      "nonContributivePoints": "Puncte Necontributive",
-      "totalPointsLabel": "Total Puncte",
+      "totalPoints": "Total puncte",
+      "contributionPoints": "Puncte de contribuție",
+      "stabilityPoints": "Puncte de stabilitate",
+      "nonContributivePoints": "Puncte necontributive",
+      "totalPointsLabel": "Total puncte",
       "contributionLabel": "Contribuție",
       "stabilityLabel": "Stabilitate",
       "nonContributiveLabel": "Necontrib.",
@@ -760,66 +761,66 @@
       "legendNonContributive": "Puncte din perioade fără muncă"
     },
     "specialRetirement": {
-      "title": "Pensionare pentru Condiții Speciale de Muncă",
+      "title": "Pensionare pentru condiții speciale de muncă",
       "earliestAge": "Cea mai devreme: {{age}} ani",
       "standardAge": "Standard: 65 ani",
-      "infoTitle": "Vârstă de Pensionare Redusă pentru Condiții Speciale",
+      "infoTitle": "Vârstă de pensionare redusă pentru condiții speciale",
       "infoDescription": "Lucrătorii care au activat în Grupa I (foarte dificile), Grupa II (dificile) sau condiții speciale de muncă pot fi eligibili pentru pensionare anticipată față de vârsta standard de 65 de ani.",
-      "standardRetirement": "Vârsta Standard de Pensionare",
+      "standardRetirement": "Vârsta standard de pensionare",
       "withoutSpecialConditions": "Fără condiții speciale de muncă",
-      "yourCategories": "Condițiile Tale Speciale de Muncă",
-      "retirementAge": "Vârsta de Pensionare",
-      "yearsWorked": "Ani Lucrați",
-      "yearsRequired": "Ani Necesari",
+      "yourCategories": "Condițiile tale speciale de muncă",
+      "retirementAge": "Vârsta de pensionare",
+      "yearsWorked": "Ani lucrați",
+      "yearsRequired": "Ani necesari",
       "currentlyEligible": "Ești eligibil în prezent pentru această vârstă redusă de pensionare!",
       "yearsUntilEligible": "{{years}} ani până atingi această vârstă de pensionare",
       "needsMinimumContribution": "Trebuie să îndeplinești cerința minimă de 15 ani de contribuție",
       "needsMoreYearsInCondition": "Mai ai nevoie de {{needed}} ani în această condiție pentru reducerea completă",
       "progressToMinimum": "Progres către cerința minimă",
-      "bestOption": "Cea Mai Bună Opțiune de Pensionare Anticipată",
+      "bestOption": "Cea mai bună opțiune de pensionare anticipată",
       "bestOptionDetails": "Pe baza istoricului tău de muncă, poți ieși la pensie la {{age}} ani (cu {{reduction}} ani mai devreme decât standardul)",
       "disclaimer": "Aceste calcule sunt estimări bazate pe legislația română a pensiilor (Legea 263/2010). Eligibilitatea efectivă poate depinde de factori suplimentari. Vă rugăm să consultați Casa Națională de Pensii Publice (CNPP) pentru informații oficiale.",
       "categories": {
         "groupI": {
-          "name": "Grupa I - Condiții Foarte Dificile",
+          "name": "Grupa I - condiții foarte dificile",
           "description": "Minerit subteran, industria nucleară, chimică și alte activități periculoase cu bonus de 50% și pensionare cu până la 10 ani mai devreme"
         },
         "groupII": {
-          "name": "Grupa II - Condiții Dificile",
+          "name": "Grupa II - condiții dificile",
           "description": "Industrie grea, construcții, metalurgie cu bonus de 25% și pensionare cu până la 5 ani mai devreme"
         },
         "specialConditions": {
-          "name": "Condiții Speciale",
+          "name": "Condiții speciale",
           "description": "Alte medii de lucru periculoase cu bonus de 50% și pensionare cu până la 10 ani mai devreme"
         }
       }
     },
     "stabilityTracker": {
-      "title": "Progres Bonus de Stabilitate",
+      "title": "Progres bonus de stabilitate",
       "tier1": "Nivel 1 (26-30 ani)",
       "tier2": "Nivel 2 (31-35 ani)",
       "tier3": "Nivel 3 (36-40 ani)",
-      "overallProgress": "Progres General Stabilitate",
-      "minimumRequired": "Contribuție Minimă Necesară",
+      "overallProgress": "Progres general stabilitate",
+      "minimumRequired": "Contribuție minimă necesară",
       "needMoreYears": "Mai aveți nevoie de {{years}} ani de contribuții pentru a începe să câștigați puncte de stabilitate.",
       "current": "Actual",
       "pointsPerYear": "pct/an",
       "yearsRange": "Anii {{start}}-{{end}}",
-      "nextTier": "Următorul Nivel",
+      "nextTier": "Următorul nivel",
       "yearsToNextTier": "{{years}} ani până la următorul nivel",
-      "maxTierReached": "Nivel Maxim Atins!",
+      "maxTierReached": "Nivel maxim atins!",
       "congratulations": "Ați atins nivelul maxim de bonus de stabilitate. Excelent!",
-      "totalStabilityPoints": "Total Puncte de Stabilitate",
-      "contributionYears": "Ani de Contribuție"
+      "totalStabilityPoints": "Total puncte de stabilitate",
+      "contributionYears": "Ani de contribuție"
     },
     "comparison": {
-      "title": "Comparație cu Pensiile Naționale",
-      "percentileRanking": "Clasament Percentilă",
+      "title": "Comparație cu pensiile naționale",
+      "percentileRanking": "Clasament percentilă",
       "percentileDescription": "dintre pensionarii români câștigă mai puțin",
-      "visualComparison": "Comparație Vizuală",
-      "yourPension": "Pensia Ta",
-      "nationalAverage": "Media Națională",
-      "minimumPension": "Pensia Minimă",
+      "visualComparison": "Comparație vizuală",
+      "yourPension": "Pensia ta",
+      "nationalAverage": "Media națională",
+      "minimumPension": "Pensia minimă",
       "aboveAverage": "peste medie",
       "belowAverage": "sub medie",
       "aboveMinimum": "peste minim",
@@ -830,9 +831,9 @@
       "category": {
         "excellent": "Excelent",
         "good": "Bine",
-        "above_average": "Peste Medie",
+        "above_average": "Peste medie",
         "average": "Medie",
-        "below_average": "Sub Medie",
+        "below_average": "Sub medie",
         "low": "Scăzută"
       },
       "percentileContext": {
@@ -845,26 +846,26 @@
       }
     },
     "inflationAdjustment": {
-      "title": "Analiza Impactului Inflatiei",
-      "description": "Vedeti cum inflatia ar putea afecta puterea de cumparare a pensiei dvs. in timp",
-      "inflationRate": "Rata Anuala a Inflatiei",
-      "projectionYears": "Perioada de Proiectie",
+      "title": "Analiza impactului inflației",
+      "description": "Vedeți cum inflația ar putea afecta puterea de cumpărare a pensiei dvs. în timp",
+      "inflationRate": "Rata anuală a inflației",
+      "projectionYears": "Perioada de proiecție",
       "yearsLabel": "ani",
-      "currentPension": "Valoarea Curenta a Pensiei",
-      "futureValue": "Puterea de Cumparare Viitoare",
-      "purchasingPowerLoss": "Pierderea Puterii de Cumparare",
-      "afterYears": "Dupa {{years}} ani",
-      "perMonth": "/luna",
-      "realValue": "Valoare Reala",
-      "nominalValue": "Valoare Nominala",
-      "cumulativeInflation": "Inflatie Cumulata",
-      "yearByYear": "Proiectie An cu An",
+      "currentPension": "Valoarea curentă a pensiei",
+      "futureValue": "Puterea de cumpărare viitoare",
+      "purchasingPowerLoss": "Pierderea puterii de cumpărare",
+      "afterYears": "După {{years}} ani",
+      "perMonth": "/lună",
+      "realValue": "Valoare reală",
+      "nominalValue": "Valoare nominală",
+      "cumulativeInflation": "Inflație cumulată",
+      "yearByYear": "Proiecție an cu an",
       "year": "An",
-      "realPurchasingPower": "Valoare Reala",
+      "realPurchasingPower": "Valoare reală",
       "loss": "Pierdere",
       "lossPercent": "Pierdere %",
-      "summary": "Dupa {{years}} ani la o inflatie anuala de {{rate}}%, pensia dvs. de {{pension}} ar avea puterea de cumparare de {{realValue}} in banii de astazi - o pierdere de {{lossPercent}}%.",
-      "averageAnnualLoss": "Pierdere Medie Anuala",
+      "summary": "După {{years}} ani la o inflație anuală de {{rate}}%, pensia dvs. de {{pension}} ar avea puterea de cumpărare de {{realValue}} în banii de astăzi - o pierdere de {{lossPercent}}%.",
+      "averageAnnualLoss": "Pierdere medie anuală",
       "presets": {
         "optimistic": "Optimist (2,5%)",
         "moderate": "Moderat (4%)",
@@ -873,79 +874,79 @@
         "custom": "Personalizat"
       },
       "severity": {
-        "low": "Impact Redus",
-        "moderate": "Impact Moderat",
-        "high": "Impact Ridicat",
-        "severe": "Impact Sever"
+        "low": "Impact redus",
+        "moderate": "Impact moderat",
+        "high": "Impact ridicat",
+        "severe": "Impact sever"
       },
-      "note": "Aceasta proiectie presupune ca nu exista indexare a pensiei. In practica, pensiile romanesti sunt ajustate periodic de guvern, ceea ce poate compensa partial inflatia.",
-      "disclaimer": "Aceste proiectii sunt estimari doar in scop de planificare. Ratele reale ale inflatiei vor varia. Consultati un consilier financiar pentru planificarea personalizata a pensionarii."
+      "note": "Această proiecție presupune că nu există indexare a pensiei. În practică, pensiile românești sunt ajustate periodic de guvern, ceea ce poate compensa parțial inflația.",
+      "disclaimer": "Aceste proiecții sunt estimări doar în scop de planificare. Ratele reale ale inflației vor varia. Consultați un consilier financiar pentru planificarea personalizată a pensionării."
     },
     "recommendations": {
-      "title": "Recomandari Personalizate",
-      "highPriorityCount": "importante",
+      "title": "Recomandări personalizate",
+      "highPriorityCount": "important",
       "recommendationCount": "{{count}} sfaturi",
-      "potentialGain": "Crestere Potentiala a Pensiei",
-      "perMonth": "/luna",
-      "showMore": "Afiseaza inca {{count}} sfaturi",
-      "showLess": "Afiseaza mai putin",
-      "disclaimer": "Aceste recomandari sunt estimari bazate pe legislatia actuala. Rezultatele reale pot varia. Consultati CNPP pentru informatii oficiale.",
+      "potentialGain": "Creștere potențială a pensiei",
+      "perMonth": "/lună",
+      "showMore": "Afișează încă {{count}} sfaturi",
+      "showLess": "Afișează mai puțin",
+      "disclaimer": "Aceste recomandări sunt estimări bazate pe legislația actuală. Rezultatele reale pot varia. Consultați CNPP pentru informații oficiale.",
       "priority": {
         "high": "Important",
         "medium": "Sugerat",
         "low": "Sfat"
       },
       "milestones": {
-        "minimumTitle": "Atingeti Perioada Minima de Contributie",
-        "minimumDescription": "Mai aveti nevoie de {{years}} ani de contributii pentru a atinge cerinta minima de {{minimum}} ani si a deveni eligibil pentru pensie.",
-        "completeTitle": "Atingeti Perioada Completa de Contributie",
-        "completeDescription": "Contribuind inca {{years}} ani pentru a atinge {{complete}} ani ar debloca eligibilitatea pentru pensionare anticipata si ar adauga aproximativ {{additionalPension}} RON/luna."
+        "minimumTitle": "Atingeți perioada minimă de contribuție",
+        "minimumDescription": "Mai aveți nevoie de {{years}} ani de contribuții pentru a atinge cerința minimă de {{minimum}} ani și a deveni eligibil pentru pensie.",
+        "completeTitle": "Atingeți perioada completă de contribuție",
+        "completeDescription": "Contribuind încă {{years}} ani pentru a atinge {{complete}} ani ar debloca eligibilitatea pentru pensionare anticipată și ar adăuga aproximativ {{additionalPension}} RON/lună."
       },
       "stability": {
-        "nextTierTitle": "Deblocati Nivelul de Stabilitate {{tier}}",
-        "nextTierDescription": "In inca {{years}} ani de contributii, veti intra in Nivelul de stabilitate {{tier}} castigand {{pointsPerYear}} puncte bonus/an, in valoare de pana la {{potentialPension}} RON/luna in plus.",
-        "currentTierTitle": "Completati Nivelul de Stabilitate {{tier}}",
-        "currentTierDescription": "Sunteti in prezent in Nivelul {{tier}}. Inca {{years}} ani vor completa acest nivel, castigand {{remainingPoints}} puncte suplimentare de stabilitate (+{{remainingPension}} RON/luna).",
-        "maxReachedTitle": "Stabilitate Maxima Atinsa!",
-        "maxReachedDescription": "Felicitari! Ati atins nivelul maxim de bonus de stabilitate. Cariera dvs. lunga este pe deplin recompensata cu cele mai mari puncte de stabilitate."
+        "nextTierTitle": "Deblocați nivelul de stabilitate {{tier}}",
+        "nextTierDescription": "În încă {{years}} ani de contribuții, veți intra în Nivelul de stabilitate {{tier}} câștigând {{pointsPerYear}} puncte bonus/an, în valoare de până la {{potentialPension}} RON/lună în plus.",
+        "currentTierTitle": "Completați nivelul de stabilitate {{tier}}",
+        "currentTierDescription": "Sunteți în prezent în Nivelul {{tier}}. Încă {{years}} ani vor completa acest nivel, câștigând {{remainingPoints}} puncte suplimentare de stabilitate (+{{remainingPension}} RON/lună).",
+        "maxReachedTitle": "Stabilitate maximă atinsă!",
+        "maxReachedDescription": "Felicitări! Ați atins nivelul maxim de bonus de stabilitate. Cariera dvs. lungă este pe deplin recompensată cu cele mai mari puncte de stabilitate."
       },
       "salary": {
-        "belowAverageTitle": "Salariul Sub Media Nationala",
-        "belowAverageDescription": "Salariul actual ({{currentSalary}} RON) este sub media nationala ({{nationalAverage}} RON). Atingerea mediei ar adauga {{additionalPointsPerYear}} puncte pe an (+{{additionalPensionPerYear}} RON/luna).",
-        "increaseImpactTitle": "Impactul unei Cresteri Salariale de 20%",
-        "increaseImpactDescription": "O crestere salariala de {{increaseAmount}} RON ar adauga {{additionalPointsPerYear}} puncte suplimentare de contributie pe an, crescand pensia cu aproximativ {{additionalPensionPerYear}} RON/luna."
+        "belowAverageTitle": "Salariul sub media națională",
+        "belowAverageDescription": "Salariul actual ({{currentSalary}} RON) este sub media națională ({{nationalAverage}} RON). Atingerea mediei ar adăuga {{additionalPointsPerYear}} puncte pe an (+{{additionalPensionPerYear}} RON/lună).",
+        "increaseImpactTitle": "Impactul unei creșteri salariale de 20%",
+        "increaseImpactDescription": "O creștere salarială de {{increaseAmount}} RON ar adăuga {{additionalPointsPerYear}} puncte suplimentare de contribuție pe an, crescând pensia cu aproximativ {{additionalPensionPerYear}} RON/lună."
       },
       "conditions": {
-        "awarenessTitle": "Verificati Conditiile de Munca",
-        "awarenessDescription": "Toate perioadele sunt setate pe conditii normale. Daca lucrati in conditii dificile, periculoase sau speciale, actualizarea ar putea adauga 25-50% puncte bonus si ar permite pensionarea anticipata."
+        "awarenessTitle": "Verificați condițiile de muncă",
+        "awarenessDescription": "Toate perioadele sunt setate pe condiții normale. Dacă lucrați în condiții dificile, periculoase sau speciale, actualizarea ar putea adăuga 25-50% puncte bonus și ar permite pensionarea anticipată."
       },
       "retirement": {
-        "canReachCompleteTitle": "Contributie Completa la Indemana",
-        "canReachCompleteDescription": "Cu {{yearsToRetirement}} ani pana la pensionare si {{currentYears}} ani contribuiti, puteti atinge perioada completa de {{target}} ani. Continuati sa lucrati pentru a maximiza pensia.",
-        "maximizeRemainingTitle": "Maximizati Anii Ramasi",
-        "maximizeRemainingDescription": "Cu {{yearsToRetirement}} ani pana la pensionare, concentrati-va pe maximizarea contributiilor. Puteti acumula pana la {{maxYears}} ani totali (tinta: {{complete}} ani).",
-        "earlyStartTitle": "Inceput Timpuriu Excelent!",
-        "earlyStartDescription": "Inceperea contributiilor devreme va ofera un avantaj puternic. Cu {{yearsToRetirement}} ani pana la pensionare, ati putea acumula pana la {{projectedYears}} ani de contributie."
+        "canReachCompleteTitle": "Contribuție completă la îndemână",
+        "canReachCompleteDescription": "Cu {{yearsToRetirement}} ani până la pensionare și {{currentYears}} ani contribuiți, puteți atinge perioada completă de {{target}} ani. Continuați să lucrați pentru a maximiza pensia.",
+        "maximizeRemainingTitle": "Maximizați anii rămași",
+        "maximizeRemainingDescription": "Cu {{yearsToRetirement}} ani până la pensionare, concentrați-vă pe maximizarea contribuțiilor. Puteți acumula până la {{maxYears}} ani totali (țintă: {{complete}} ani).",
+        "earlyStartTitle": "Început timpuriu excelent!",
+        "earlyStartDescription": "Începerea contribuțiilor devreme vă oferă un avantaj puternic. Cu {{yearsToRetirement}} ani până la pensionare, ați putea acumula până la {{projectedYears}} ani de contribuție."
       }
     }
   },
   "print": {
-    "button": "Tipărire Rezultate",
+    "button": "Tipărire rezultate",
     "buttonLabel": "Tipărire rezultatele calculului",
     "generatedOn": "Tipărit pe {{date}} la {{time}}",
     "disclaimer": "Acesta este doar un estimat. Pentru informații oficiale despre pensii, consultați Casa Națională de Pensii Publice (CNPP).",
-    "summaryTitle": "Rezumatul Calculului de Pensie",
-    "monthlyPension": "Pensie Lunară (estimat)",
-    "yearlyPension": "Pensie Anuală (estimat)",
-    "totalPoints": "Puncte Totale",
-    "contributionPoints": "Puncte de Contribuție",
-    "stabilityPoints": "Puncte de Stabilitate",
-    "nonContributivePoints": "Puncte Necontributive",
-    "contributiveYears": "Ani Contributivi",
-    "currentAge": "Vârsta Actuală / Vârsta de Pensionare",
-    "totalPeriods": "Perioade de Contribuție",
+    "summaryTitle": "Rezumatul calculului de pensie",
+    "monthlyPension": "Pensie lunară (estimat)",
+    "yearlyPension": "Pensie anuală (estimat)",
+    "totalPoints": "Puncte totale",
+    "contributionPoints": "Puncte de contribuție",
+    "stabilityPoints": "Puncte de stabilitate",
+    "nonContributivePoints": "Puncte necontributive",
+    "contributiveYears": "Ani contributivi",
+    "currentAge": "Vârsta actuală / vârsta de pensionare",
+    "totalPeriods": "Perioade de contribuție",
     "nonContributive": "necontributive",
-    "birthDate": "Data Nașterii"
+    "birthDate": "Data nașterii"
   },
   "theme": {
     "light": "Luminos",
@@ -957,31 +958,31 @@
     "switchToDark": "Treceți la modul întunecat"
   },
   "history": {
-    "title": "Istoricul Calculelor",
-    "saveCurrentCalculation": "Salvează Calculul Curent",
-    "snapshotName": "Nume Versiune",
-    "namePlaceholder": "ex: Înainte de mărirea salariului",
+    "title": "Istoricul calculelor",
+    "saveCurrentCalculation": "Salvează calculul curent",
+    "snapshotName": "Nume versiune",
+    "namePlaceholder": "ex: înainte de mărirea salariului",
     "notes": "Note",
     "notesPlaceholder": "Adaugă note despre acest calcul...",
-    "unnamedSnapshot": "Versiune Fără Nume",
+    "unnamedSnapshot": "Versiune fără nume",
     "month": "lună",
     "noChange": "Fără modificări",
-    "totalPoints": "Total Puncte",
+    "totalPoints": "Total puncte",
     "periods": "Perioade",
-    "viewDetails": "Vezi Detalii",
+    "viewDetails": "Vezi detalii",
     "restore": "Restaurează",
-    "restoreSnapshot": "Restaurează Versiunea",
-    "restoreWarningTitle": "Înlocuiești Datele Curente?",
+    "restoreSnapshot": "Restaurează versiunea",
+    "restoreWarningTitle": "Înlocuiești datele curente?",
     "restoreWarningMessage": "Restaurarea acestei versiuni va înlocui toate datele de calcul curente. Această acțiune nu poate fi anulată.",
-    "monthlyPension": "Pensie Lunară",
+    "monthlyPension": "Pensie lunară",
     "employmentPeriods": "angajare",
     "nonContributive": "necontributive",
     "noSnapshots": "Niciun calcul salvat încă",
     "noSnapshotsHint": "Salvează calculul curent pentru a-l compara cu versiuni viitoare",
     "capacityWarning": "Istoricul este la capacitate maximă. Cele mai vechi înregistrări vor fi eliminate la salvarea altora noi.",
-    "clearAll": "Șterge Tot Istoricul",
+    "clearAll": "Șterge tot istoricul",
     "clearConfirm": "Sigur doriți să ștergeți toate calculele salvate?",
-    "clearAllConfirm": "Da, Șterge Tot",
+    "clearAllConfirm": "Da, șterge tot",
     "saveSuccess": "Calcul salvat în istoric",
     "deleteSuccess": "Versiune ștearsă",
     "restoreSuccess": "Calcul restaurat cu succes",
@@ -989,193 +990,193 @@
     "openHistory": "Istoric"
   },
   "lawVersions": {
-    "title": "Versiunea Legii Pensiilor",
-    "tooltip": "Legea pensiilor din Romania s-a schimbat de-a lungul anilor. Selectati o versiune a legii pentru a calcula pensia pe baza acelui cadru legislativ.",
-    "expand": "Afiseaza optiunile versiunii legii",
-    "current": "Actuala",
-    "selected": "Selectata",
-    "effectiveFrom": "In vigoare de la",
-    "until": "pana la",
-    "historicalWarning": "Calculati cu o versiune istorica a legii. Rezultatele reflecta legislatia anterioara si pot diferi de calculele actuale ale pensiei.",
-    "switchToCurrent": "Treci la legea actuala",
-    "availableVersions": "Versiuni Disponibile ale Legii",
-    "selectVersion": "Selectati o versiune a legii pensiilor",
-    "keyChanges": "Modificari Cheie in Aceasta Lege",
-    "showComparison": "Compara cu legea actuala",
-    "hideComparison": "Ascunde comparatia",
-    "noChanges": "Nu exista modificari semnificative ale parametrilor intre aceste versiuni.",
-    "parameters": "Parametri de Calcul",
+    "title": "Versiunea legii pensiilor",
+    "tooltip": "Legea pensiilor din România s-a schimbat de-a lungul anilor. Selectați o versiune a legii pentru a calcula pensia pe baza acelui cadru legislativ.",
+    "expand": "Afișează opțiunile versiunii legii",
+    "current": "Actuală",
+    "selected": "Selectată",
+    "effectiveFrom": "În vigoare de la",
+    "until": "până la",
+    "historicalWarning": "Calculați cu o versiune istorică a legii. Rezultatele reflectă legislația anterioară și pot diferi de calculele actuale ale pensiei.",
+    "switchToCurrent": "Treci la legea actuală",
+    "availableVersions": "Versiuni disponibile ale legii",
+    "selectVersion": "Selectați o versiune a legii pensiilor",
+    "keyChanges": "Modificări cheie în această lege",
+    "showComparison": "Compară cu legea actuală",
+    "hideComparison": "Ascunde comparația",
+    "noChanges": "Nu există modificări semnificative ale parametrilor între aceste versiuni.",
+    "parameters": "Parametri de calcul",
     "paramLabels": {
-      "retirementAge": "Varsta de Pensionare",
+      "retirementAge": "Vârsta de pensionare",
       "vpr": "VPR",
-      "minContribution": "Contributie Min.",
-      "completeContribution": "Contributie Completa",
-      "earlyPenalty": "Penalizare Pensionare Anticipata",
-      "minEarlyAge": "Varsta Min. Pensionare Anticipata"
+      "minContribution": "Contribuție min.",
+      "completeContribution": "Contribuție completă",
+      "earlyPenalty": "Penalizare pensionare anticipată",
+      "minEarlyAge": "Vârsta min. de pensionare anticipată"
     },
     "descriptions": {
-      "legea_360_2023": "Reforma pensiilor din septembrie 2024 cu noua formula de calcul bazata pe VPR",
-      "oug_163_2022": "Ordonanta de urgenta pentru ajustarea indexarii pensiilor si pensiei minime",
-      "legea_127_2019": "Modificari ale valorii punctului de pensie si regulilor de indexare",
-      "legea_263_2010": "Sistemul unitar de pensii publice care a stabilit formula bazata pe puncte",
-      "legea_19_2000": "Prima lege moderna a pensiilor care a introdus sistemul de puncte de contributie"
+      "legea_360_2023": "Reforma pensiilor din septembrie 2024 cu noua formulă de calcul bazată pe VPR",
+      "oug_163_2022": "Ordonanța de urgență pentru ajustarea indexării pensiilor și pensiei minime",
+      "legea_127_2019": "Modificări ale valorii punctului de pensie și regulilor de indexare",
+      "legea_263_2010": "Sistemul unitar de pensii publice care a stabilit formula bazată pe puncte",
+      "legea_19_2000": "Prima lege modernă a pensiilor care a introdus sistemul de puncte de contribuție"
     },
     "changes": {
-      "360_vpr": "A introdus VPR (Valoarea Punctului de Referinta) = 81.03 RON",
-      "360_formula": "Noua formula de calcul: Pensie Lunara = Total Puncte x VPR",
-      "360_stabilityPoints": "Sistem imbunatatit de puncte de stabilitate cu trei niveluri",
+      "360_vpr": "A introdus VPR (valoarea punctului de referință) = 81.03 RON",
+      "360_formula": "Noua formulă de calcul: pensie lunară = total puncte x VPR",
+      "360_stabilityPoints": "Sistem îmbunătățit de puncte de stabilitate cu trei niveluri",
       "360_recalculation": "Recalcularea obligatorie a tuturor pensiilor existente",
-      "163_indexation": "Formula actualizata de indexare a pensiilor",
-      "163_pensionPoint": "Valoarea punctului de pensie stabilita la 75.00 RON",
-      "163_minimumPension": "Cresterea pensiei minime garantate",
-      "127_pensionPoint": "Crestere semnificativa a valorii punctului de pensie",
-      "127_indexation": "Nou mecanism de indexare bazat pe inflatie",
-      "127_specialConditions": "Criterii actualizate pentru conditii speciale de munca",
-      "263_unifiedSystem": "Unificarea tuturor schemelor de pensii publice intr-un singur sistem",
-      "263_retirementAge": "Varsta standard de pensionare stabilita la 65 de ani",
-      "263_contributionYears": "Contributie minima: 15 ani, Completa: 35 ani",
-      "263_pointSystem": "Metodologie rafinata de calcul al punctelor de pensie",
-      "19_firstModernLaw": "Prima lege moderna a pensiilor care a stabilit un sistem bazat pe puncte",
-      "19_pointSystem": "A introdus puncte de contributie bazate pe raportul salariu/medie",
-      "19_retirementAge": "Varsta initiala de pensionare stabilita la 63 de ani",
-      "19_workingConditions": "Definirea categoriilor de conditii de munca (Grupa I, II, Speciale)"
+      "163_indexation": "Formula actualizată de indexare a pensiilor",
+      "163_pensionPoint": "Valoarea punctului de pensie stabilită la 75.00 RON",
+      "163_minimumPension": "Creșterea pensiei minime garantate",
+      "127_pensionPoint": "Creștere semnificativă a valorii punctului de pensie",
+      "127_indexation": "Nou mecanism de indexare bazat pe inflație",
+      "127_specialConditions": "Criterii actualizate pentru condiții speciale de muncă",
+      "263_unifiedSystem": "Unificarea tuturor schemelor de pensii publice într-un singur sistem",
+      "263_retirementAge": "Vârsta standard de pensionare stabilită la 65 de ani",
+      "263_contributionYears": "Contribuție minimă: 15 ani, completă: 35 ani",
+      "263_pointSystem": "Metodologie rafinată de calcul al punctelor de pensie",
+      "19_firstModernLaw": "Prima lege modernă a pensiilor care a stabilit un sistem bazat pe puncte",
+      "19_pointSystem": "A introdus puncte de contribuție bazate pe raportul salariu/medie",
+      "19_retirementAge": "Vârsta inițială de pensionare stabilită la 63 de ani",
+      "19_workingConditions": "Definirea categoriilor de condiții de muncă (Grupa I, II, Speciale)"
     },
     "comparison": {
-      "retirementAge": "Varsta de Pensionare",
-      "minimumContributionYears": "Ani Minimi de Contributie",
-      "completeContributionYears": "Ani de Contributie Completa",
-      "vprValue": "Valoarea Punctului de Referinta",
-      "earlyRetirementPenalty": "Penalizare Pensionare Anticipata",
-      "minimumEarlyRetirementAge": "Varsta Minima Pensionare Anticipata"
+      "retirementAge": "Vârsta de pensionare",
+      "minimumContributionYears": "Ani minimi de contribuție",
+      "completeContributionYears": "Ani de contribuție completă",
+      "vprValue": "Valoarea punctului de referință",
+      "earlyRetirementPenalty": "Penalizare pensionare anticipată",
+      "minimumEarlyRetirementAge": "Vârsta minimă pensionare anticipată"
     },
     "timeline": {
-      "title": "Cronologie Legislativa"
+      "title": "Cronologie legislativă"
     },
     "toast": {
-      "versionChanged": "Versiunea legii schimbata la {{name}}"
+      "versionChanged": "Versiunea legii schimbată la {{name}}"
     }
   },
   "pwa": {
     "install": {
-      "title": "Instalati Calculatorul de Pensii",
-      "description": "Instalati aplicatia pentru acces rapid si utilizare offline pe dispozitivul dumneavoastra.",
-      "installButton": "Instaleaza",
+      "title": "Instalați calculatorul de pensii",
+      "description": "Instalați aplicația pentru acces rapid și utilizare offline pe dispozitivul dumneavoastră.",
+      "installButton": "Instalează",
       "notNow": "Nu acum"
     },
     "update": {
-      "title": "Actualizare Disponibila",
-      "description": "O noua versiune a aplicatiei este disponibila cu imbunatatiri si corectii.",
-      "updateButton": "Actualizeaza Acum",
-      "later": "Mai tarziu"
+      "title": "Actualizare disponibilă",
+      "description": "O nouă versiune a aplicației este disponibilă cu îmbunătățiri și corecții.",
+      "updateButton": "Actualizează acum",
+      "later": "Mai târziu"
     },
     "offline": {
-      "youAreOffline": "Sunteti offline. Aplicatia va continua sa functioneze cu datele stocate local.",
-      "backOnline": "Sunteti din nou online!",
-      "dataSaved": "Datele sunt salvate local si disponibile offline."
+      "youAreOffline": "Sunteți offline. Aplicația va continua să funcționeze cu datele stocate local.",
+      "backOnline": "Sunteți din nou online!",
+      "dataSaved": "Datele sunt salvate local și disponibile offline."
     }
   },
   "scenarios": {
-    "title": "Scenarii Ce-ar fi daca",
+    "title": "Ce-ar fi dacă",
     "count": "{{count}} scenarii",
-    "baseline": "Referinta",
-    "currentSituation": "Situatia Curenta",
-    "perMonth": "/luna",
-    "noChange": "Fara modificari",
+    "baseline": "Referință",
+    "currentSituation": "Situația curentă",
+    "perMonth": "/lună",
+    "noChange": "Fără modificări",
     "percentChange": "Modificare %",
     "pointsDiff": "Dif. puncte",
-    "pensionDetails": "Detalii Pensie",
-    "comparedToBaseline": "Comparativ cu Referinta",
-    "monthlyDiff": "Dif. Lunara",
-    "yearlyDiff": "Dif. Anuala",
+    "pensionDetails": "Detalii pensie",
+    "comparedToBaseline": "Comparativ cu referință",
+    "monthlyDiff": "Dif. Lunară",
+    "yearlyDiff": "Dif. Anuală",
     "totalPointsDiff": "Dif. Puncte",
     "salary": "salariu",
     "retireAt": "Pensionare la",
-    "createNew": "Creeaza Scenariu",
-    "quickScenarios": "Scenarii Rapide",
-    "viewCards": "Vizualizare Carduri",
-    "viewTable": "Vizualizare Tabel",
-    "atCapacity": "Maximum {{max}} scenarii permise. Stergeti unul pentru a crea altul nou.",
-    "clearAll": "Sterge Toate Scenariile",
-    "noScenarios": "Creati scenarii mai sus pentru a compara diferite rezultate ale pensiei",
-    "needContributions": "Adaugati mai intai perioade de contributie pentru a crea scenarii",
+    "createNew": "Creează scenariu",
+    "quickScenarios": "Scenarii rapide",
+    "viewCards": "Vizualizare carduri",
+    "viewTable": "Vizualizare tabel",
+    "atCapacity": "Maximum {{max}} scenarii permise. Ștergeți unul pentru a crea altul nou.",
+    "clearAll": "Șterge toate scenariile",
+    "noScenarios": "Creați scenarii mai sus pentru a compara diferite rezultate ale pensiei",
+    "needContributions": "Adăugați mai întâi perioade de contribuție pentru a crea scenarii",
     "intro": {
-      "title": "Explorati Diferite Posibilitati",
-      "description": "Creati scenarii ce-ar fi daca pentru a vedea cum schimbari precum mariri de salariu sau lucrul mai multi ani ar putea afecta pensia."
+      "title": "Explorați diferite posibilități",
+      "description": "Creați scenarii ce-ar fi dacă pentru a vedea cum schimbări precum măriri de salariu sau lucrul mai mulți ani ar putea afecta pensia."
     },
     "comparison": {
-      "metric": "Metrica"
+      "metric": "Indicator"
     },
     "modifications": {
-      "title": "Modificari Aplicate",
+      "title": "Modificări aplicate",
       "salaryChange": "{{percent}}% modificare salariu",
-      "additionalYears": "Lucru {{years}} ani in plus",
-      "workingConditionChange": "Schimbare la conditii {{condition}}",
-      "retirementAgeChange": "Pensionare la varsta {{age}}"
+      "additionalYears": "Lucru {{years}} ani în plus",
+      "workingConditionChange": "Schimbare la condiții {{condition}}",
+      "retirementAgeChange": "Pensionare la vârsta {{age}}"
     },
     "modTypes": {
-      "salaryChange": "Modificare Salariu",
-      "additionalYears": "Ani Suplimentari",
-      "workingConditionChange": "Conditii de Munca",
-      "retirementAgeChange": "Varsta de Pensionare"
+      "salaryChange": "Modificare salariu",
+      "additionalYears": "Ani suplimentari",
+      "workingConditionChange": "Condiții de muncă",
+      "retirementAgeChange": "Vârsta de pensionare"
     },
     "createForm": {
-      "title": "Creeaza Scenariu Nou",
-      "name": "Nume Scenariu",
-      "namePlaceholder": "ex., Cu marire de salariu",
+      "title": "Creează scenariu nou",
+      "name": "Nume scenariu",
+      "namePlaceholder": "ex., cu mărire de salariu",
       "description": "Descriere",
-      "descriptionPlaceholder": "Note optionale despre acest scenariu",
-      "modifications": "Ce modificari sa aplice?",
-      "modificationType": "Tipul modificarii",
+      "descriptionPlaceholder": "Note opționale despre acest scenariu",
+      "modifications": "Ce modificări să aplice?",
+      "modificationType": "Tipul modificării",
       "percentChange": "Modificare %",
       "yearsToAdd": "Ani de adaugat",
-      "newCondition": "Conditie",
-      "targetAge": "Varsta"
+      "newCondition": "Condiție",
+      "targetAge": "Vârsta"
     },
-    "createScenario": "Creeaza Scenariu",
+    "createScenario": "Creează scenariu",
     "templates": {
-      "title": "Sabloane Scenarii Rapide",
+      "title": "Șabloane scenarii rapide",
       "salaryIncrease10": {
-        "name": "Marire Salariu 10%",
-        "description": "Vedeti impactul unei mariri de 10% pe toate perioadele"
+        "name": "Mărire salariu 10%",
+        "description": "Vedeți impactul unei măriri de 10% pe toate perioadele"
       },
       "salaryIncrease20": {
-        "name": "Marire Salariu 20%",
-        "description": "Vedeti impactul unei mariri de 20% pe toate perioadele"
+        "name": "Mărire salariu 20%",
+        "description": "Vedeți impactul unei măriri de 20% pe toate perioadele"
       },
       "work2MoreYears": {
-        "name": "Lucru 2 Ani in Plus",
-        "description": "Prelungiti cariera cu 2 ani"
+        "name": "Lucru 2 ani în plus",
+        "description": "Prelungiți cariera cu 2 ani"
       },
       "work5MoreYears": {
-        "name": "Lucru 5 Ani in Plus",
-        "description": "Prelungiti cariera cu 5 ani"
+        "name": "Lucru 5 ani în plus",
+        "description": "Prelungiți cariera cu 5 ani"
       },
       "groupIIConditions": {
-        "name": "Conditii Grupa II",
-        "description": "Aplicati bonus de 25% pentru conditii dificile"
+        "name": "Condiții grupa II",
+        "description": "Aplicați bonus de 25% pentru condiții dificile"
       },
       "salaryIncreaseAndWorkLonger": {
-        "name": "Marire 15% + 3 Ani in Plus",
-        "description": "Marire de salariu combinata cu cariera extinsa"
+        "name": "Mărire 15% + 3 ani în plus",
+        "description": "Mărire de salariu combinată cu cariera extinsă"
       }
     }
   },
   "sharing": {
-    "title": "Rezultatele Calculului de Pensie",
+    "title": "Rezultatele calculului de pensie",
     "shareText": "Verifică rezultatele calculului meu de pensie de la Calculatorul de Pensii Românesc",
-    "shareResults": "Distribuie Rezultatele",
+    "shareResults": "Distribuie rezultatele",
     "buttonLabel": "Distribuie rezultatele calculului de pensie",
-    "sharedResults": "Rezultate de Pensie Distribuite",
-    "pensionEstimate": "Estimare Pensie",
-    "copied": "Link Copiat!",
+    "sharedResults": "Rezultate de pensie distribuite",
+    "pensionEstimate": "Estimare pensie",
+    "copied": "Link copiat!",
     "linkCopied": "Link-ul de distribuire a fost copiat în clipboard",
     "sharedSuccessfully": "Rezultatele au fost distribuite cu succes",
     "privacyNotice": "Acest rezultat distribuit conține doar date de calcul anonimizate. Nu sunt incluse informații personale (data nașterii, numele companiilor sau datele specifice de angajare).",
-    "contributionYears": "Ani de Contribuție",
-    "yearsToRetirement": "Ani Până la Pensionare",
+    "contributionYears": "Ani de contribuție",
+    "yearsToRetirement": "Ani până la pensionare",
     "calculatedWith": "Calculat cu",
     "calculateYourOwn": "Doriți să calculați propria pensie?",
-    "startCalculating": "Începe Calculul",
+    "startCalculating": "Începe calculul",
     "timestamp": {
       "justNow": "Distribuit chiar acum",
       "minutesAgo": "Distribuit acum {{minutes}} minute",
@@ -1190,5 +1191,104 @@
       "copyFailed": "Nu s-a putut copia link-ul în clipboard",
       "shareFailed": "Nu s-au putut distribui rezultatele"
     }
+  },
+  "guide": {
+    "brand": "Calculator de pensie",
+    "welcome": {
+      "title": "Află ce pensie ai putea primi",
+      "lead": "Spui când te-ai născut și unde ai lucrat. Estimarea apare pe loc.",
+      "start": "Începe cu datele mele",
+      "sample": "Vezi un exemplu",
+      "restore": "Am un fișier salvat",
+      "needTitle": "Ce îți trebuie",
+      "need1": "Data nașterii",
+      "need2": "Anii în care ai lucrat, chiar și aproximativ",
+      "need3": "Salariul brut lunar din fiecare perioadă",
+      "privacy": "Datele tale rămân în acest browser. Rezultatul este orientativ, nu o decizie a Casei de Pensii."
+    },
+    "sample": {
+      "title": "Acesta este un exemplu",
+      "text": "Persoana, angajatorii și salariile sunt inventate. Poți modifica orice ca să vezi cum se schimbă suma.",
+      "mixed": "Calculul include încă angajatori din exemplu",
+      "mixedText": "Scoate-i ca să rămână doar datele tale.",
+      "useMine": "Folosește datele mele",
+      "remove": "Scoate exemplul",
+      "badge": "Exemplu",
+      "estimate": "Pensie estimată"
+    },
+    "saved": "Se salvează automat în acest browser.",
+    "steps": {
+      "aboutText": "Vârsta standard de pensionare folosită în calcul este de 65 de ani.",
+      "periodsText": "Adaugă fiecare loc de muncă. Poți include și facultatea, armata, creșterea copilului sau concediul medical.",
+      "yearNote": "Anul ales nu schimbă suma. Contează doar perioadele adăugate mai jos."
+    },
+    "period": {
+      "add": "Adaugă un loc de muncă",
+      "addAnother": "Adaugă altă perioadă",
+      "addOther": "Adaugă altă situație",
+      "newTitle": "Perioadă nouă",
+      "incomplete": "De completat",
+      "overlap": "Se suprapune",
+      "done": "Gata",
+      "now": "Până azi",
+      "conditions": "Condiții de muncă deosebite",
+      "conditionsHint": "Doar dacă ai lucrat în grupa I, grupa a II-a sau în condiții speciale.",
+      "salaryHint": "Folosește o medie pentru perioada respectivă. Pentru sumele dinainte de iulie 2005, împarte leii vechi la 10.000.",
+      "confirmDelete": "Ștergi această perioadă?",
+      "aboveAverage": "De {{ratio}} ori salariul mediu brut din {{year}}",
+      "overlapHelp": "Deschide perioadele marcate mai jos și corectează datele."
+    },
+    "templates": "Șabloane de perioade",
+    "advanced": {
+      "title": "Setări avansate",
+      "text": "Legea și valoarea punctului folosite în calcul",
+      "vpr": "Schimbă valoarea punctului de referință"
+    },
+    "result": {
+      "gross": "Estimare brută, după perioadele adăugate",
+      "empty": "Adaugă primul loc de muncă și estimarea apare aici.",
+      "stage": "Ani lucrați",
+      "stageValue": "{{years}} din {{complete}}",
+      "stageHint": "Minimum {{minimum}} pentru pensie, {{complete}} pentru stagiul complet",
+      "basis": "{{law}}, {{vpr}} pentru fiecare punct",
+      "view": "Vezi estimarea",
+      "none": "Încă nu avem o estimare",
+      "perMonth": "{{amount}} pe lună"
+    },
+    "next": {
+      "title": "Ce urmează",
+      "birthDate": "Completează data nașterii.",
+      "birthDateAction": "Completează data",
+      "period": "Adaugă primul loc de muncă.",
+      "incomplete": "Completează „{{name}}” ca să intre în calcul.",
+      "incompleteAction": "Deschide perioada",
+      "overlap": "Două perioade se suprapun. Corectează datele ca să vezi suma.",
+      "overlapAction": "Corectează datele",
+      "minimum": "Adaugă și celelalte locuri de muncă, dacă mai ai.",
+      "plan": "Vezi ce ar schimba suma: ani în plus, alt salariu, pensie anticipată.",
+      "planAction": "Vezi opțiunile"
+    },
+    "actions": {
+      "label": "Salvează și distribuie",
+      "files": "Salvează sau importă",
+      "print": "Tipărește",
+      "history": "Calcule salvate",
+      "share": "Distribuie"
+    },
+    "reset": {
+      "button": "Ia-o de la capăt",
+      "question": "Ștergi toate datele introduse?",
+      "confirm": "Șterge datele"
+    },
+    "menu": "Setări",
+    "details": "Detaliile estimării",
+    "terms": "Citește toți termenii",
+    "termsTitle": "Înainte să începi",
+    "chartsUnknown": "Fără nume",
+    "chartsType": "După felul perioadei",
+    "chartsPeriods": "După angajator",
+    "special": "Condiții deosebite",
+    "regular": "Condiții normale",
+    "nonContributive": "Fără contribuție"
   }
 }

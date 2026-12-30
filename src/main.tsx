@@ -5,6 +5,7 @@ import App from './App.tsx';
 import ErrorBoundary from './components/ErrorBoundary.tsx';
 import './index.css';
 import './planner.css';
+import './workspace.css';
 import './i18n/config';
 import { registerServiceWorker } from './utils/serviceWorkerRegistration';
 

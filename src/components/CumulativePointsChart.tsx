@@ -4,6 +4,7 @@ import { ContributionPeriod } from '../types/pensionTypes';
 import { getAverageSalaryForYear } from '../data/historicalSalaries';
 import { getWorkingConditionMultiplier } from '../utils/pensionCalculations';
 import { useTranslation } from '../i18n/useTranslation';
+import { formatPoints } from '../utils/formatters';
 import { TrendingUp } from 'lucide-preact';
 
 interface Props {
@@ -196,28 +197,28 @@ const CumulativePointsChart: Preact.FC<Props> = ({ contributionPeriods, birthDat
         <div className="chart-metrics grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 mb-6">
           <div className="text-center p-3 bg-a11y-emerald-bg rounded-lg">
             <div className="text-lg font-semibold text-a11y-emerald-text">
-              {finalData.totalPoints.toFixed(2)}
+              {formatPoints(finalData.totalPoints)}
             </div>
             <div className="text-xs text-a11y-neutral-text-muted">{t('pension.pointsAccumulation.totalPointsLabel')}</div>
           </div>
 
           <div className="text-center p-3 bg-a11y-info-bg rounded-lg">
             <div className="text-lg font-semibold text-a11y-info-text">
-              {finalData.contributionPoints.toFixed(2)}
+              {formatPoints(finalData.contributionPoints)}
             </div>
             <div className="text-xs text-a11y-neutral-text-muted">{t('pension.pointsAccumulation.contributionLabel')}</div>
           </div>
 
           <div className="text-center p-3 bg-a11y-purple-bg rounded-lg">
             <div className="text-lg font-semibold text-a11y-purple-text">
-              {finalData.stabilityPoints.toFixed(2)}
+              {formatPoints(finalData.stabilityPoints)}
             </div>
             <div className="text-xs text-a11y-neutral-text-muted">{t('pension.pointsAccumulation.stabilityLabel')}</div>
           </div>
 
           <div className="text-center p-3 bg-a11y-pink-bg rounded-lg">
             <div className="text-lg font-semibold text-a11y-pink-text">
-              {finalData.nonContributivePoints.toFixed(2)}
+              {formatPoints(finalData.nonContributivePoints)}
             </div>
             <div className="text-xs text-a11y-neutral-text-muted">{t('pension.pointsAccumulation.nonContributiveLabel')}</div>
           </div>
@@ -229,8 +230,8 @@ const CumulativePointsChart: Preact.FC<Props> = ({ contributionPeriods, birthDat
           labels={chartData.map(d => d.year.toString())}
           categoryLabel={t('pension.pointsAccumulation.year')}
           tableLabel={t('common.viewData')}
-          format={value => `${value.toFixed(2)} ${t('common.points')}`}
-          formatTick={value => value.toFixed(1)}
+          format={value => `${formatPoints(value)} ${t('common.points')}`}
+          formatTick={value => String(Math.round(value * 10) / 10)}
           height={300}
           series={[
             {

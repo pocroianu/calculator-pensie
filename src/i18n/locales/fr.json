@@ -460,7 +460,7 @@
       "title": "Informations Personnelles",
       "birthDate": "Date de Naissance",
       "plannedRetirementYear": "Annee de Retraite Prevue",
-      "use2061": "Utiliser 2061"
+      "use2061": "Utiliser {{year}}"
     },
     "contributionPeriods": {
       "title": "Periodes de Cotisation",
@@ -485,10 +485,10 @@
         "endDateBeforeStartDate": "La date de fin doit etre posterieure a la date de debut",
         "dateTooOld": "La date ne peut pas remonter a plus de 100 ans",
         "salaryOutOfRange": "Le salaire doit etre compris entre {{min}} et {{max}} RON",
-        "periodsOverlap": "Cette periode chevauche la Periode {{period1}} et {{period2}}",
+        "periodsOverlap": "Ces dates chevauchent une autre période. Corrigez le début ou la fin.",
         "overlapWarningTitle": "Periodes Chevauchantes Detectees",
         "overlapWarningDescription": "Certaines periodes de cotisation se chevauchent. Veuillez corriger les dates pour permettre le calcul de la pension.",
-        "overlapSummary": "La Periode {{period1}} et la Periode {{period2}} ont des dates qui se chevauchent",
+        "overlapSummary": "« {{period1}} » et « {{period2}} » ont des jours en commun",
         "calculationBlockedByOverlap": "Le calcul de la pension est desactive tant que les periodes chevauchantes ne sont pas resolues"
       },
       "workingCondition": {
@@ -1099,5 +1099,110 @@
       "copyFailed": "Impossible de copier le lien dans le presse-papiers",
       "shareFailed": "Impossible de partager les résultats"
     }
+  },
+  "guide": {
+    "brand": "Calculateur de pension",
+    "welcome": {
+      "title": "Découvrez la pension que vous pourriez recevoir",
+      "lead": "Indiquez votre date de naissance et vos emplois. L’estimation s’affiche aussitôt.",
+      "start": "Commencer avec mes données",
+      "sample": "Voir un exemple",
+      "restore": "J’ai un fichier enregistré",
+      "needTitle": "Ce qu’il vous faut",
+      "need1": "Votre date de naissance",
+      "need2": "Vos années de travail, même approximatives",
+      "need3": "Votre salaire brut mensuel pour chaque période",
+      "privacy": "Vos données restent dans ce navigateur. Le résultat est indicatif, ce n’est pas une décision de la caisse de pension."
+    },
+    "sample": {
+      "title": "Ceci est un exemple",
+      "text": "La personne, les employeurs et les salaires sont inventés. Modifiez ce que vous voulez pour voir le montant changer.",
+      "mixed": "L’estimation contient encore des employeurs d’exemple",
+      "mixedText": "Retirez-les pour ne garder que vos données.",
+      "useMine": "Utiliser mes données",
+      "remove": "Retirer l’exemple",
+      "badge": "Exemple",
+      "estimate": "Pension estimée"
+    },
+    "saved": "Enregistré automatiquement dans ce navigateur.",
+    "steps": {
+      "aboutText": "L’estimation utilise l’âge standard de 65 ans.",
+      "periodsText": "Ajoutez chaque emploi. Vous pouvez aussi inclure les études, le service militaire, la garde d’enfant ou un congé médical.",
+      "yearNote": "Cette année ne change pas le montant. Seules les périodes ajoutées ci-dessous comptent."
+    },
+    "period": {
+      "add": "Ajouter un emploi",
+      "addAnother": "Ajouter une autre période",
+      "addOther": "Ajouter une autre situation",
+      "newTitle": "Nouvelle période",
+      "incomplete": "À compléter",
+      "overlap": "Chevauchement",
+      "done": "Terminé",
+      "now": "Jusqu’à aujourd’hui",
+      "conditions": "Conditions de travail particulières",
+      "conditionsHint": "Seulement si vous avez travaillé en groupe I, en groupe II ou en conditions spéciales.",
+      "salaryHint": "Utilisez une moyenne pour cette période. Pour les montants d’avant juillet 2005, divisez les anciens lei par 10 000.",
+      "confirmDelete": "Supprimer cette période ?",
+      "aboveAverage": "{{ratio}} fois le salaire brut moyen en {{year}}",
+      "overlapHelp": "Ouvrez les périodes signalées ci-dessous et corrigez les dates."
+    },
+    "templates": "Modèles de périodes",
+    "advanced": {
+      "title": "Paramètres avancés",
+      "text": "La loi et la valeur du point utilisées",
+      "vpr": "Modifier la valeur de référence du point"
+    },
+    "result": {
+      "gross": "Estimation brute, selon les périodes ajoutées",
+      "empty": "Ajoutez votre premier emploi et l’estimation s’affichera ici.",
+      "stage": "Années travaillées",
+      "stageValue": "{{years}} sur {{complete}}",
+      "stageHint": "Au moins {{minimum}} pour une pension, {{complete}} pour la période complète",
+      "basis": "{{law}}, {{vpr}} par point",
+      "view": "Voir l’estimation",
+      "none": "Pas encore d’estimation",
+      "perMonth": "{{amount}} par mois"
+    },
+    "next": {
+      "title": "Étape suivante",
+      "birthDate": "Indiquez votre date de naissance.",
+      "birthDateAction": "Indiquer la date",
+      "period": "Ajoutez votre premier emploi.",
+      "incomplete": "Complétez « {{name}} » pour que cette période compte.",
+      "incompleteAction": "Ouvrir la période",
+      "overlap": "Deux périodes se chevauchent. Corrigez les dates pour voir le montant.",
+      "overlapAction": "Corriger les dates",
+      "minimum": "Ajoutez vos autres emplois, si vous en avez.",
+      "plan": "Voyez ce qui changerait le montant : plus d’années, un autre salaire, une retraite anticipée.",
+      "planAction": "Voir les options"
+    },
+    "actions": {
+      "label": "Enregistrer et partager",
+      "files": "Enregistrer ou importer",
+      "print": "Imprimer",
+      "history": "Estimations enregistrées",
+      "share": "Partager"
+    },
+    "reset": {
+      "button": "Recommencer",
+      "question": "Supprimer toutes vos données ?",
+      "confirm": "Supprimer les données"
+    },
+    "menu": "Paramètres",
+    "details": "Détails de l’estimation",
+    "terms": "Lire toutes les conditions",
+    "termsTitle": "Avant de commencer",
+    "chartsUnknown": "Sans nom",
+    "chartsType": "Par type de période",
+    "chartsPeriods": "Par employeur",
+    "special": "Conditions particulières",
+    "regular": "Conditions normales",
+    "nonContributive": "Sans cotisation"
+  },
+  "tabs": {
+    "overview": "Le calcul",
+    "progress": "Votre parcours",
+    "planning": "Ce que vous pouvez changer",
+    "charts": "Graphiques"
   }
 }

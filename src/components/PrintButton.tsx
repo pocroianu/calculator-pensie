@@ -26,7 +26,7 @@ const PrintButton: Preact.FC<PrintButtonProps> = ({ className = '' }) => {
       data-testid="print-button"
     >
       <Printer className="w-4 h-4" aria-hidden="true" />
-      <span>{t('print.button')}</span>
+      <span>{t('guide.actions.print')}</span>
     </button>
   );
 };

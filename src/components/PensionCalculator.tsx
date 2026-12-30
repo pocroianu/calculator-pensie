@@ -1,14 +1,20 @@
-import { useCallback, forwardRef, useImperativeHandle, useRef, useState, lazy, Suspense } from 'preact/compat';
+import { useCallback, useEffect, forwardRef, useImperativeHandle, useRef, useState, lazy, Suspense } from 'preact/compat';
 import { useTranslation } from '../i18n/useTranslation';
-import { FileJson, History } from 'lucide-preact';
-import PensionStats from './PensionStats';
+import { ChevronDown, FileDown, History, SlidersHorizontal } from 'lucide-preact';
+import { Button } from '@pocroianu/ui/preact';
+import PensionStats, { ResultsTab } from './PensionStats';
 import InputForm, { InputFormRef } from './InputForm';
 import ErrorBoundary from './ErrorBoundary';
 import { ChartLoadingFallback, PanelLoadingFallback, ModalLoadingFallback } from './LoadingSpinner';
 import { usePensionCalculator } from '../hooks/usePensionCalculator';
 import { PensionInputs, ContributionPeriod } from '../types/pensionTypes';
+import { hasSampleData, isOnlySampleData, withoutSampleData } from '../utils/sampleData';
+import { formatCurrency, formatCurrencyWithDecimals } from '../utils/formatters';
 import LawVersionSelector from './LawVersionSelector';
+import NextStep from './NextStep';
+import PrintButton from './PrintButton';
 import ShareButton from './ShareButton';
+import Welcome from './Welcome';
 
 // Lazy load heavy components
 const PensionCharts = lazy(() => import('./PensionCharts'));
@@ -31,9 +37,15 @@ export interface PensionCalculatorRef {
   expandAll: () => void;
 }
 
-type PensionCalculatorProps = Record<never, never>;
+interface PensionCalculatorProps {
+  /** Runs the action once the legal notice has been accepted. */
+  requireLegal: (action: () => void) => void;
+  onOpenPointValue: () => void;
+}
 
-const PensionCalculator = forwardRef<PensionCalculatorRef, PensionCalculatorProps>((_, ref) => {
+type AfterStart = 'birthDate' | 'files' | 'top';
+
+const PensionCalculator = forwardRef<PensionCalculatorRef, PensionCalculatorProps>(({ requireLegal, onOpenPointValue }, ref) => {
   const { t } = useTranslation();
   const {
     inputs,
@@ -43,138 +55,268 @@ const PensionCalculator = forwardRef<PensionCalculatorRef, PensionCalculatorProp
     pensionDetails,
     vprInfo,
     lawVersion,
+    hasStarted,
+    startBlank,
+    startWithSample,
+    removeSample,
   } = usePensionCalculator();
 
-  // State for history panel
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [resultsTab, setResultsTab] = useState<{ tab: ResultsTab } | undefined>();
+  const [isEstimateVisible, setIsEstimateVisible] = useState(true);
 
-  // Refs for child components
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const inputFormRef = useRef<InputFormRef>(null);
-  const importExportRef = useRef<ImportExportPanelRef>(null);
+  const importExportRef = useRef<ImportExportPanelRef | null>(null);
+  // The files panel loads on demand, so it may not exist yet when it is asked to open
+  const openFilesWhenReady = useRef(false);
+  const attachImportExport = useCallback((panel: ImportExportPanelRef | null) => {
+    importExportRef.current = panel;
+    if (panel && openFilesWhenReady.current) {
+      openFilesWhenReady.current = false;
+      panel.openPanel();
+    }
+  }, []);
+  const openFiles = useCallback(() => {
+    if (importExportRef.current) importExportRef.current.openPanel();
+    else openFilesWhenReady.current = true;
+  }, []);
+  const afterStart = useRef<AfterStart | null>(null);
 
-  // Expose methods via ref for keyboard shortcuts
+  const isSample = hasSampleData(inputs);
+  const isOnlySample = isOnlySampleData(inputs);
+
+  const start = useCallback((load: () => void, next: AfterStart) => {
+    requireLegal(() => {
+      afterStart.current = next;
+      load();
+    });
+  }, [requireLegal]);
+
+  // Move to the first useful place after the welcome screen, "use my data" or "start over"
+  useEffect(() => {
+    const next = afterStart.current;
+    if (!hasStarted || !next) return;
+    afterStart.current = null;
+    window.scrollTo(0, 0);
+    if (next === 'birthDate') inputFormRef.current?.focusBirthDate();
+    else headingRef.current?.focus();
+    if (next === 'files') openFiles();
+  }, [hasStarted, inputs, openFiles]);
+
+  // On small screens a bar repeats the amount while the result is out of view
+  useEffect(() => {
+    const estimate = document.querySelector('[data-tour="pension-estimate"]');
+    if (!hasStarted || !estimate || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(([entry]) => setIsEstimateVisible(entry.isIntersecting));
+    observer.observe(estimate);
+    return () => observer.disconnect();
+  }, [hasStarted]);
+
+  // Shortcuts pressed on the welcome screen start a blank calculation
+  const withForm = (action: (form: InputFormRef) => void) => {
+    if (hasStarted) {
+      if (inputFormRef.current) action(inputFormRef.current);
+    } else {
+      start(startBlank, 'birthDate');
+    }
+  };
+
   useImperativeHandle(ref, () => ({
-    addPeriod: () => inputFormRef.current?.addPeriod(),
-    exportData: () => importExportRef.current?.exportData(),
-    focusBirthDate: () => inputFormRef.current?.focusBirthDate(),
-    focusRetirementYear: () => inputFormRef.current?.focusRetirementYear(),
-    focusContributionPeriods: () => inputFormRef.current?.focusContributionPeriods(),
+    addPeriod: () => withForm(form => form.addPeriod()),
+    exportData: () => { if (hasStarted) importExportRef.current?.exportData(); },
+    focusBirthDate: () => withForm(form => form.focusBirthDate()),
+    focusRetirementYear: () => withForm(form => form.focusRetirementYear()),
+    focusContributionPeriods: () => withForm(form => form.focusContributionPeriods()),
     collapseAll: () => inputFormRef.current?.collapseAll(),
     expandAll: () => inputFormRef.current?.expandAll(),
   }));
 
-  // Handle importing data by updating all fields at once
-  const handleImport = useCallback((importedData: PensionInputs) => {
-    handleInputChange('birthDate', importedData.birthDate);
-    handleInputChange('retirementYear', importedData.retirementYear);
-    handleInputChange('contributionPeriods', importedData.contributionPeriods);
+  // Import and history both replace every field at once
+  const handleReplace = useCallback((next: PensionInputs) => {
+    handleInputChange('birthDate', next.birthDate);
+    handleInputChange('retirementYear', next.retirementYear);
+    handleInputChange('contributionPeriods', next.contributionPeriods);
   }, [handleInputChange]);
 
-  // Handle importing contribution periods from CSV (adds to existing periods)
+  // CSV adds to the person's own periods, never to the example
   const handleImportPeriods = useCallback((periods: ContributionPeriod[]) => {
-    const existingPeriods = inputs.contributionPeriods || [];
-    handleInputChange('contributionPeriods', [...existingPeriods, ...periods]);
-  }, [handleInputChange, inputs.contributionPeriods]);
+    const own = withoutSampleData(inputs);
+    handleReplace({ ...own, contributionPeriods: [...own.contributionPeriods, ...periods] });
+  }, [handleReplace, inputs]);
 
-  // Handle restoring from history (same as import)
-  const handleHistoryRestore = useCallback((restoredInputs: PensionInputs) => {
-    handleInputChange('birthDate', restoredInputs.birthDate);
-    handleInputChange('retirementYear', restoredInputs.retirementYear);
-    handleInputChange('contributionPeriods', restoredInputs.contributionPeriods);
-  }, [handleInputChange]);
+  const handleRemoveSample = () => {
+    if (isOnlySample) {
+      start(startBlank, 'birthDate');
+    } else {
+      removeSample();
+      headingRef.current?.focus();
+    }
+  };
+
+  const handleReset = () => {
+    setConfirmReset(false);
+    start(startBlank, 'birthDate');
+  };
+
+  const openPlanning = () => {
+    setResultsTab({ tab: 'planning' });
+    requestAnimationFrame(() => {
+      const details = document.getElementById('estimate-details');
+      details?.scrollIntoView({ block: 'start' });
+      details?.focus({ preventScroll: true });
+    });
+  };
+
+  const scrollToEstimate = () => {
+    const estimate = document.querySelector<HTMLElement>('[data-tour="pension-estimate"]');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    estimate?.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
+  };
+
+  if (!hasStarted) {
+    return (
+      <Welcome
+        onStart={() => start(startBlank, 'birthDate')}
+        onSample={() => start(startWithSample, 'top')}
+        onRestore={() => start(startBlank, 'files')}
+      />
+    );
+  }
+
+  const { selectedVersion, isHistoricalVersion, parameters } = lawVersion;
+  const pointValue = isHistoricalVersion ? parameters.vprValue : vprInfo.value;
+  const basis = t('guide.result.basis', { law: selectedVersion.name, vpr: formatCurrencyWithDecimals(pointValue) });
 
   return (
-    <section className="space-y-6 dark:bg-dark-bg" aria-label={t('pension.title')}>
+    <section className="workspace" aria-label={t('pension.title')}>
       <div className="workspace-heading print:hidden">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t('pension.title')}</h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-dark-text-secondary">{t('pension.description')}</p>
-        </div>
-        <div className="workspace-actions flex flex-wrap items-center gap-2">
-          <button
-            onClick={() => importExportRef.current?.openPanel()}
-            className="inline-flex h-10 items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 text-sm font-medium text-emerald-800 transition-colors hover:bg-emerald-100 dark:border-emerald-900 dark:bg-emerald-900/20 dark:text-emerald-300 dark:hover:bg-emerald-900/30 sm:px-4"
-            aria-label={t('importExport.title')}
-            data-testid="import-export-button"
-          >
-            <FileJson className="h-4 w-4" aria-hidden="true" />
-            <span>{t('importExport.title')}</span>
-          </button>
-          {monthlyPension > 0 && pensionDetails && vprInfo && (
-            <ShareButton
-              monthlyPension={monthlyPension}
-              yearlyPension={yearlyPension}
-              pensionDetails={pensionDetails}
-              vprInfo={vprInfo}
-              className="h-10 rounded-lg px-3 shadow-none sm:px-4"
-            />
-          )}
-          <button
-            onClick={() => setIsHistoryOpen(true)}
-            className="inline-flex h-10 items-center gap-2 rounded-lg bg-slate-800 px-3 text-sm font-medium text-white transition-colors hover:bg-slate-900 dark:bg-blue-600 dark:hover:bg-blue-700 sm:px-4"
-            aria-label={t('history.openHistory')}
-            data-testid="open-history-button"
-          >
-            <History className="h-4 w-4" />
-            <span>{t('history.openHistory')}</span>
-          </button>
-        </div>
+        <h1 ref={headingRef} tabIndex={-1}>{t('pension.title')}</h1>
+        <p>{t('guide.saved')}</p>
       </div>
+
+      {isSample && (
+        <div className="sample-banner print:hidden" data-testid="sample-banner" role="note">
+          <div>
+            <h2>{t(isOnlySample ? 'guide.sample.title' : 'guide.sample.mixed')}</h2>
+            <p>{t(isOnlySample ? 'guide.sample.text' : 'guide.sample.mixedText')}</p>
+          </div>
+          <Button variant="primary" onClick={handleRemoveSample} data-testid="use-my-data">
+            {t(isOnlySample ? 'guide.sample.useMine' : 'guide.sample.remove')}
+          </Button>
+        </div>
+      )}
 
       <div className="planner-grid">
-          <div className="space-y-5 print-hide-input-form">
-            {/* Law Version Selector */}
-            <LawVersionSelector
-              versions={lawVersion.versions}
-              selectedVersionId={lawVersion.selectedVersionId}
-              activeVersionId={lawVersion.activeVersion.id}
-              isHistoricalVersion={lawVersion.isHistoricalVersion}
-              onSelectVersion={lawVersion.selectVersion}
-              onResetToActive={lawVersion.resetToActive}
-            />
+        <div className="form-column print-hide-input-form">
+          <InputForm ref={inputFormRef} inputs={inputs} onChange={handleInputChange} />
 
-            {/* Input Form */}
-            <InputForm
-              ref={inputFormRef}
-              inputs={inputs}
-              onChange={handleInputChange}
-            />
-          </div>
-
-          {/* Right Column */}
-          <div className="result-column">
-            <ErrorBoundary
-              title={t('error.calculationError')}
-              description={t('error.calculationErrorDescription')}
-            >
-              <PensionStats
-                standardAge={lawVersion.parameters.retirementAge}
-                pensionDetails={pensionDetails}
-                inputs={inputs}
+          <details className="more-options advanced" open={isHistoricalVersion}>
+            <summary data-testid="advanced-settings">
+              <SlidersHorizontal size={18} aria-hidden="true" />
+              <span>{t('guide.advanced.title')}<small>{t('guide.advanced.text')}</small></span>
+              <ChevronDown size={18} aria-hidden="true" />
+            </summary>
+            <div className="more-options-body">
+              <LawVersionSelector
+                versions={lawVersion.versions}
+                selectedVersionId={lawVersion.selectedVersionId}
+                activeVersionId={lawVersion.activeVersion.id}
+                isHistoricalVersion={isHistoricalVersion}
+                onSelectVersion={lawVersion.selectVersion}
+                onResetToActive={lawVersion.resetToActive}
               />
-            </ErrorBoundary>
+              <Button variant="outline" onClick={onOpenPointValue} data-testid="open-vpr-admin">{t('guide.advanced.vpr')}</Button>
+            </div>
+          </details>
+
+          <div className="reset-row">
+            {confirmReset ? (
+              <>
+                <p role="alert">{t('guide.reset.question')}</p>
+                <Button variant="outline" size="sm" onClick={() => setConfirmReset(false)}>{t('common.cancel')}</Button>
+                <Button variant="destructive" size="sm" onClick={handleReset} data-testid="confirm-reset">{t('guide.reset.confirm')}</Button>
+              </>
+            ) : (
+              <button type="button" className="text-button" onClick={() => setConfirmReset(true)} data-testid="reset-button">
+                {t('guide.reset.button')}
+              </button>
+            )}
           </div>
+        </div>
+
+        <ErrorBoundary title={t('error.calculationError')} description={t('error.calculationErrorDescription')}>
+          <PensionStats
+            standardAge={parameters.retirementAge}
+            pensionDetails={pensionDetails}
+            inputs={inputs}
+            isSample={isSample}
+            basis={basis}
+            showDetails={inputs.contributionPeriods.length > 0}
+            requestedTab={resultsTab}
+            nextStep={(
+              <NextStep
+                inputs={inputs}
+                hasEstimate={monthlyPension > 0}
+                onBirthDate={() => inputFormRef.current?.focusBirthDate()}
+                onAddPeriod={() => inputFormRef.current?.addPeriod()}
+                onOpenPeriod={index => inputFormRef.current?.openPeriod(index)}
+                onPlan={openPlanning}
+              />
+            )}
+            actions={(
+              <div className="result-actions print:hidden" role="group" aria-label={t('guide.actions.label')}>
+                {monthlyPension > 0 && (
+                  <>
+                    <ShareButton
+                      monthlyPension={monthlyPension}
+                      yearlyPension={yearlyPension}
+                      pensionDetails={pensionDetails}
+                      vprInfo={vprInfo}
+                    />
+                    <PrintButton />
+                  </>
+                )}
+                <button type="button" onClick={openFiles} data-testid="import-export-button">
+                  <FileDown size={16} aria-hidden="true" /><span>{t('guide.actions.files')}</span>
+                </button>
+                <button type="button" onClick={() => setIsHistoryOpen(true)} data-testid="open-history-button">
+                  <History size={16} aria-hidden="true" /><span>{t('guide.actions.history')}</span>
+                </button>
+              </div>
+            )}
+            charts={(
+              <ErrorBoundary title={t('error.chartError')} description={t('error.chartErrorDescription')}>
+                <Suspense fallback={<ChartLoadingFallback />}>
+                  <PensionCharts
+                    className="print-charts-section"
+                    contributionPeriods={inputs.contributionPeriods}
+                    birthDate={inputs.birthDate}
+                  />
+                </Suspense>
+              </ErrorBoundary>
+            )}
+          />
+        </ErrorBoundary>
       </div>
 
-      <ErrorBoundary
-        title={t('error.chartError')}
-        description={t('error.chartErrorDescription')}
-      >
-        <Suspense fallback={<ChartLoadingFallback />}>
-          <PensionCharts
-            className="print-charts-section"
-            contributionPeriods={inputs.contributionPeriods}
-            birthDate={inputs.birthDate}
-          />
-        </Suspense>
-      </ErrorBoundary>
+      <div className="estimate-bar print:hidden" data-visible={!isEstimateVisible} data-testid="estimate-bar">
+        <p>
+          <span>{isSample ? t('guide.sample.badge') : t('pension.stats.pensionEstimate.title')}</span>
+          <strong>{monthlyPension > 0
+            ? t('guide.result.perMonth', { amount: formatCurrency(monthlyPension) })
+            : t('guide.result.none')}</strong>
+        </p>
+        <Button variant="primary" size="sm" onClick={scrollToEstimate}>{t('guide.result.view')}</Button>
+      </div>
 
       {/* Import/Export Panel - Lazy loaded */}
       <Suspense fallback={<PanelLoadingFallback />}>
         <ImportExportPanel
-          ref={importExportRef}
+          ref={attachImportExport}
           inputs={inputs}
-          onImport={handleImport}
+          onImport={handleReplace}
           onImportPeriods={handleImportPeriods}
           pensionDetails={pensionDetails}
           monthlyPension={monthlyPension}
@@ -195,7 +337,7 @@ const PensionCalculator = forwardRef<PensionCalculatorRef, PensionCalculatorProp
             yearlyPension={yearlyPension}
             pensionDetails={pensionDetails}
             vprValue={vprInfo?.value}
-            onRestore={handleHistoryRestore}
+            onRestore={handleReplace}
           />
         </Suspense>
       )}

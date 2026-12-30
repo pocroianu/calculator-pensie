@@ -24,11 +24,20 @@ async function setDate(page: Page, field: Locator, iso: string) {
 async function setupPage(page: Page) {
   await page.addInitScript(() => localStorage.setItem('legal_disclaimer_accepted', '1.0'));
   await page.goto('./');
-  await expect(page.getByTestId('birth-date-input')).toBeVisible();
+  await page.getByTestId('start-own').click();
+  // Starting moves focus to the first field; wait for it so it cannot interrupt a test
+  await expect(page.getByTestId('birth-date-input')).toBeFocused();
 }
+
+const estimate = (page: Page) => page.locator('[data-tour="pension-estimate"]');
+
+/** Digits only, so the check does not depend on spacing or locale. */
+const amount = async (page: Page) =>
+  Number((await page.locator('.estimate-amount').textContent())?.replace(/\D/g, ''));
 
 async function selectGroupII(page: Page, index: number) {
   const button = page.getByTestId(`working-condition-groupII-${index}`);
+  await page.getByTestId(`conditions-toggle-${index}`).click();
   await button.click();
   await expect(button).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByTestId(`working-condition-normal-${index}`)).toHaveAttribute('aria-pressed', 'false');
@@ -82,8 +91,10 @@ test.describe('Pension Calculator - Complete User Workflows', () => {
       await page.waitForTimeout(500);
 
       // Check that points are calculated and displayed
-      const statsSection = page.locator('text=Points Breakdown').or(page.locator('text=Detalii puncte'));
-      await expect(statsSection.first()).toBeVisible();
+      await expect(page.locator('.estimate-amount')).toHaveCount(0);
+      await expect(page.getByTestId('pension-blocked-message')).toBeVisible();
+      await expect(page.getByRole('progressbar').or(page.getByRole('meter')).first()).toBeVisible();
+      await expect(page.locator('.overview-grid')).toBeVisible();
     });
 
     test('should show pension amount after valid input', async ({ page }) => {
@@ -103,9 +114,10 @@ test.describe('Pension Calculator - Complete User Workflows', () => {
       // Wait for calculation to update
       await page.waitForTimeout(600);
 
-      // Verify pension stats section is visible
-      const pensionSection = page.locator('.bg-white.rounded-xl').first();
-      await expect(pensionSection).toBeVisible();
+      // 20 years of work is enough for an amount
+      await expect(page.locator('.estimate-amount')).toBeVisible();
+      expect(await amount(page)).toBeGreaterThan(0);
+      await expect(page.getByTestId('sample-badge')).toHaveCount(0);
     });
   });
 
@@ -136,10 +148,11 @@ test.describe('Pension Calculator - Complete User Workflows', () => {
       const initialCount = await page.locator('[data-testid^="contribution-period-"]').count();
 
       const index = initialCount - 1;
+      await page.getByTestId(`salary-input-${index}`).fill('5000');
       await page.getByTestId(`remove-period-${index}`).click();
-      if (await page.getByTestId(`confirm-remove-${index}`).isVisible()) {
-        await page.getByTestId(`confirm-remove-${index}`).click();
-      }
+      // Filled-in data is only removed after confirming
+      await expect(page.getByTestId(`contribution-period-${index}`)).toBeVisible();
+      await page.getByTestId(`confirm-remove-${index}`).click();
       await expect(page.getByTestId(`contribution-period-${index}`)).toHaveCount(0);
 
       // Verify period count decreased
@@ -311,27 +324,25 @@ test.describe('Pension Calculator - Complete User Workflows', () => {
   test.describe('Language Switching and Internationalization', () => {
     test('should switch language between English and Romanian', async ({ page }) => {
       // Find language switcher button
-      const languageSwitcher = page.locator('button').filter({ hasText: /English|Română/i });
+      const languageSwitcher = page.getByTestId('language-switcher');
 
       // Get initial text
       const initialText = await page.locator('h1').textContent();
 
       // Click to switch language
+      const isRomanian = await page.locator('html').getAttribute('lang') === 'ro';
       await languageSwitcher.click();
-      await page.waitForTimeout(300);
+      await page.getByTestId(isRomanian ? 'language-option-en' : 'language-option-ro').click();
 
-      // Get text after switch
-      const newText = await page.locator('h1').textContent();
-
-      // Text should be different (different language)
       expect(initialText).toBeTruthy();
-      expect(newText).toBeTruthy();
+      await expect(page.locator('h1')).not.toHaveText(initialText!);
     });
 
     test('should persist language preference across page interactions', async ({ page }) => {
       // Find and click language switcher
-      const languageSwitcher = page.locator('button').filter({ hasText: /English|Română/i });
+      const languageSwitcher = page.getByTestId('language-switcher');
       await languageSwitcher.click();
+      await page.getByTestId('language-option-ro').click();
       await page.waitForTimeout(300);
 
       // Get current language state
@@ -377,26 +388,23 @@ test.describe('Pension Calculator - Complete User Workflows', () => {
 
   test.describe('VPR Admin Panel', () => {
     test('should open VPR admin panel', async ({ page }) => {
-      // Click VPR settings button
+      await page.getByTestId('advanced-settings').click();
       await page.locator('[data-testid="open-vpr-admin"]').click();
       await page.waitForTimeout(300);
 
       // Verify panel opened (look for VPR-related content)
-      const vprPanel = page.locator('text=VPR').or(page.locator('text=Pension Reference Value'));
-      await expect(vprPanel.first()).toBeVisible();
+      await expect(page.getByRole('dialog')).toContainText('VPR');
     });
 
     test('should close VPR admin panel', async ({ page }) => {
-      // Open panel
+      await page.getByTestId('advanced-settings').click();
       await page.locator('[data-testid="open-vpr-admin"]').click();
       await page.waitForTimeout(300);
 
-      // Find and click close button (usually an X or close text)
-      const closeButton = page.locator('button[aria-label="Close"]').or(page.locator('button').filter({ hasText: /Close|Închide|×/i }));
-      if (await closeButton.count() > 0) {
-        await closeButton.first().click();
-        await page.waitForTimeout(300);
-      }
+      const dialog = page.getByRole('dialog');
+      await expect(dialog).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(dialog).toHaveCount(0);
     });
   });
 
@@ -416,26 +424,33 @@ test.describe('Pension Calculator - Complete User Workflows', () => {
       await page.locator(`[data-testid="salary-input-${periodIndex}"]`).fill('7500');
       await page.waitForTimeout(600);
 
-      // Check for canvas elements (charts rendered by Chart.js)
-      const charts = page.locator('canvas');
-      const chartCount = await charts.count();
-      expect(chartCount).toBeGreaterThanOrEqual(0); // Charts may or may not be present based on data
+      const charts = page.locator('.charts-panel');
+      await expect(charts).toBeHidden();
+      await page.getByRole('tab').last().click();
+      await expect(charts.locator('svg').first()).toBeVisible();
+      expect(await charts.locator('.pui-plot svg').count()).toBeGreaterThanOrEqual(2);
     });
   });
 
   test.describe('Help Panel and Guided Tour', () => {
     test('should open help panel', async ({ page }) => {
-      // Look for help button (usually a question mark or "Help" text)
-      const helpButton = page.locator('button').filter({ hasText: /Help|Ajutor|FAQ|\?/i });
+      await page.getByTestId('open-help-panel').click();
+      const panel = page.getByTestId('help-panel');
+      await expect(panel).toBeVisible();
+      await expect(panel.getByTestId('help-panel-start-tour')).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(panel).toHaveCount(0);
+      await expect(page.getByTestId('open-help-panel')).toBeFocused();
+    });
 
-      if (await helpButton.count() > 0) {
-        await helpButton.first().click();
-        await page.waitForTimeout(300);
-
-        // Check if help content is visible
-        const helpContent = page.locator('text=FAQ').or(page.locator('text=Questions'));
-        await expect(helpContent.first()).toBeVisible();
-      }
+    test('should walk through the guided tour', async ({ page }) => {
+      await page.getByTestId('open-help-panel').click();
+      await page.getByTestId('help-panel-start-tour').click();
+      for (let step = 0; step < 4; step++) await page.getByTestId('tour-next').click();
+      await expect(page.getByTestId('tour-highlight')).toBeVisible();
+      await page.getByTestId('tour-next').click();
+      await page.getByTestId('tour-next').click();
+      await expect(page.getByTestId('tour-tooltip')).toHaveCount(0);
     });
   });
 
@@ -494,10 +509,12 @@ test.describe('End-to-End User Journey', () => {
     await page.waitForTimeout(600);
 
     // Step 4: Verify results are displayed
-    const statsCards = page.locator('.bg-white.rounded-xl');
-    await expect(statsCards.first()).toBeVisible();
+    await expect(estimate(page)).toBeVisible();
+    expect(await amount(page)).toBeGreaterThan(0);
 
-    // Step 5: Just verify page loaded correctly by checking stats cards
+    // Step 5: Nothing is missing, so the next step is to explore options
+    await page.getByTestId('next-step-action').click();
+    await expect(page.getByTestId('what-if-scenario-panel')).toBeVisible();
 
     // Step 6: Try collapsing periods (need at least 2 periods)
     const collapseAllBtn = page.locator('[data-testid="collapse-all-button"]');
@@ -515,5 +532,163 @@ test.describe('End-to-End User Journey', () => {
 
     // Final verification - page should still be functional
     await expectDate(page.locator('[data-testid="birth-date-input"]'), '1975-11-25');
+  });
+});
+
+test.describe('First visit', () => {
+  test('shows a choice first and the notice only when starting', async ({ page }) => {
+    await page.goto('./');
+    await expect(page.getByTestId('welcome')).toBeVisible();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+
+    await page.getByTestId('start-own').click();
+    const notice = page.getByRole('dialog');
+    await expect(notice).toBeVisible();
+
+    // Every section of the full terms is available before accepting
+    await page.getByTestId('legal-read-all').click();
+    for (const id of ['limitations', 'privacy', 'terms', 'compliance']) {
+      await expect(notice.locator(`#${id}-heading`)).toBeAttached();
+    }
+
+    // Closing it does not count as accepting
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('welcome')).toBeVisible();
+    expect(await page.evaluate(() => localStorage.getItem('legal_disclaimer_accepted'))).toBeNull();
+
+    await page.getByTestId('start-own').click();
+    await page.getByTestId('legal-disclaimer-accept').click();
+    await expect(page.getByTestId('birth-date-input')).toBeFocused();
+    await expect(page.locator('[data-testid^="contribution-period-"]')).toHaveCount(0);
+  });
+
+  test('labels the example and swaps it for personal data', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('legal_disclaimer_accepted', '1.0'));
+    await page.goto('./');
+    await page.getByTestId('start-sample').click();
+    await expect(page.getByTestId('sample-banner')).toBeVisible();
+    await expect(page.getByTestId('sample-badge')).toBeVisible();
+    await expect(page.locator('[data-testid^="contribution-period-"]')).toHaveCount(3);
+    expect(await amount(page)).toBeGreaterThan(0);
+
+    await page.getByTestId('use-my-data').click();
+    await expect(page.getByTestId('sample-banner')).toHaveCount(0);
+    await expect(page.locator('[data-testid^="contribution-period-"]')).toHaveCount(0);
+    await expect(page.locator('.estimate-amount')).toHaveCount(0);
+  });
+
+  test('keeps personal entries when removing the example', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('legal_disclaimer_accepted', '1.0'));
+    await page.goto('./');
+    await page.getByTestId('start-sample').click();
+    await setDate(page, page.getByTestId('birth-date-input'), '1982-02-02');
+    await page.getByTestId('add-period-button').click();
+    await page.getByTestId('salary-input-3').fill('7000');
+    await page.getByTestId('use-my-data').click();
+    await expect(page.locator('[data-testid^="contribution-period-"]')).toHaveCount(1);
+    await expectDate(page.getByTestId('birth-date-input'), '1982-02-02');
+    await expect(page.getByTestId('sample-badge')).toHaveCount(0);
+  });
+
+  test('opens saved data directly and can start over', async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('legal_disclaimer_accepted', '1.0');
+      if (!localStorage.getItem('pension_calculator_inputs')) {
+        localStorage.setItem('pension_calculator_inputs', JSON.stringify({
+          birthDate: '1980-01-01', retirementYear: 2045,
+          contributionPeriods: [{ fromDate: '2000-01-01', toDate: '2020-12-31', company: 'Firma mea', monthlyGrossSalary: 3000, workingCondition: 'normal' }],
+        }));
+      }
+    });
+    await page.goto('./');
+    await expect(page.getByTestId('welcome')).toHaveCount(0);
+    await expect(page.getByTestId('contribution-period-0')).toContainText('Firma mea');
+    await expect(page.getByTestId('sample-banner')).toHaveCount(0);
+
+    await page.getByTestId('reset-button').click();
+    await expect(page.getByTestId('contribution-period-0')).toBeVisible();
+    await page.getByTestId('confirm-reset').click();
+    await expect(page.locator('[data-testid^="contribution-period-"]')).toHaveCount(0);
+  });
+
+  test('restores an exported file from the welcome screen', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('legal_disclaimer_accepted', '1.0'));
+    await page.goto('./');
+    await page.getByTestId('start-restore').click();
+    await page.getByTestId('import-file-input').setInputFiles({
+      name: 'pension.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({
+        version: '1.0', exportDate: '2026-01-01T00:00:00.000Z', appName: 'Romanian Pension Calculator',
+        inputs: { birthDate: '1979-03-04', retirementYear: 2044, contributionPeriods: [
+          { fromDate: '2001-01-01', toDate: '2019-12-31', company: 'Import SRL', monthlyGrossSalary: 4000, workingCondition: 'normal' },
+        ] },
+      })),
+    });
+    await page.getByTestId('confirm-dialog-confirm').click();
+    await expect(page.getByTestId('contribution-period-0')).toContainText('Import SRL');
+    await expectDate(page.getByTestId('birth-date-input'), '1979-03-04');
+  });
+});
+
+test.describe('Guidance and settings', () => {
+  test.beforeEach(async ({ page }) => { await setupPage(page); });
+
+  test('suggests the next missing thing', async ({ page }) => {
+    const action = page.getByTestId('next-step-action');
+    await action.click();
+    await expect(page.getByTestId('birth-date-input')).toBeFocused();
+    await setDate(page, page.getByTestId('birth-date-input'), '1980-05-10');
+    await expect(page.getByTestId('retirement-year-input')).toHaveValue('2045');
+    await action.click();
+    await expect(page.getByTestId('period-content-0')).toBeVisible();
+
+    // A new period does not open covered in errors, but finishing early explains what is missing
+    await expect(page.getByTestId('salary-input-0')).not.toHaveClass(/border-red/);
+    await page.getByTestId('period-done-0').click();
+    await expect(page.getByTestId('start-date-input-0')).toBeFocused();
+    await expect(page.getByTestId('salary-input-0')).toHaveClass(/border-red/);
+  });
+
+  test('keeps the sticky estimate clear of the details', async ({ page }) => {
+    await page.getByTestId('add-period-button').click();
+    await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+    const card = await page.locator('.estimate-sticky').boundingBox();
+    const details = await page.locator('#estimate-details').boundingBox();
+    expect(card!.y + card!.height).toBeLessThanOrEqual(details!.y);
+  });
+
+  test('works with the keyboard and keeps settings in the menu', async ({ page }) => {
+    const trigger = page.getByTestId('open-menu');
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByTestId('open-shortcuts-modal')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('open-shortcuts-modal')).toBeHidden();
+    await expect(trigger).toBeFocused();
+
+    await page.keyboard.press('Alt+p');
+    await expect(page.getByTestId('collapse-toggle-0')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.getByTestId('period-content-0')).toHaveCount(0);
+  });
+
+  test('shows the estimate bar on small screens only while the result is out of view', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 700 });
+    const bar = page.getByTestId('estimate-bar');
+    await expect(bar).toBeVisible();
+    await bar.getByRole('button').click();
+    await expect(estimate(page)).toBeInViewport();
+    await expect(bar).toBeHidden();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+
+  test('prints the charts even when their tab is closed', async ({ page }) => {
+    await page.getByTestId('add-period-button').click();
+    await setDate(page, page.getByTestId('start-date-input-0'), '2001-01-01');
+    await setDate(page, page.getByTestId('end-date-input-0'), '2020-12-31');
+    await page.getByTestId('salary-input-0').fill('4000');
+    await expect(page.locator('.charts-panel .pui-plot svg').first()).toBeAttached();
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.locator('.charts-panel .pui-plot svg').first()).toBeVisible();
+    await expect(page.getByTestId('birth-date-input')).toBeHidden();
   });
 });

@@ -460,7 +460,7 @@
       "title": "Persoenliche Informationen",
       "birthDate": "Geburtsdatum",
       "plannedRetirementYear": "Geplantes Rentenjahr",
-      "use2061": "2061 verwenden"
+      "use2061": "{{year}} verwenden"
     },
     "contributionPeriods": {
       "title": "Beitragszeitraeume",
@@ -485,10 +485,10 @@
         "endDateBeforeStartDate": "Enddatum muss nach dem Anfangsdatum liegen",
         "dateTooOld": "Datum darf nicht mehr als 100 Jahre zurueckliegen",
         "salaryOutOfRange": "Gehalt muss zwischen {{min}} und {{max}} RON liegen",
-        "periodsOverlap": "Dieser Zeitraum ueberschneidet sich mit Zeitraum {{period1}} und {{period2}}",
+        "periodsOverlap": "Diese Daten überschneiden sich mit einem anderen Zeitraum. Korrigieren Sie Anfang oder Ende.",
         "overlapWarningTitle": "Ueberschneidende Zeitraeume erkannt",
         "overlapWarningDescription": "Einige Beitragszeitraeume ueberschneiden sich. Bitte korrigieren Sie die ueberschneidenden Daten, um die Rentenberechnung zu ermoeglichen.",
-        "overlapSummary": "Zeitraum {{period1}} und Zeitraum {{period2}} haben ueberschneidende Daten",
+        "overlapSummary": "„{{period1}}“ und „{{period2}}“ haben gemeinsame Tage",
         "calculationBlockedByOverlap": "Die Rentenberechnung ist deaktiviert, bis die ueberschneidenden Zeitraeume behoben sind"
       },
       "workingCondition": {
@@ -1099,5 +1099,110 @@
       "copyFailed": "Link konnte nicht in die Zwischenablage kopiert werden",
       "shareFailed": "Ergebnisse konnten nicht geteilt werden"
     }
+  },
+  "guide": {
+    "brand": "Rentenrechner",
+    "welcome": {
+      "title": "Finden Sie heraus, welche Rente Sie erwarten könnte",
+      "lead": "Geben Sie Ihr Geburtsdatum und Ihre Arbeitsstellen an. Die Schätzung erscheint sofort.",
+      "start": "Mit meinen Daten beginnen",
+      "sample": "Beispiel ansehen",
+      "restore": "Ich habe eine gespeicherte Datei",
+      "needTitle": "Das brauchen Sie",
+      "need1": "Ihr Geburtsdatum",
+      "need2": "Ihre Arbeitsjahre, auch ungefähr",
+      "need3": "Ihr monatliches Bruttogehalt in jedem Zeitraum",
+      "privacy": "Ihre Daten bleiben in diesem Browser. Das Ergebnis dient der Orientierung und ist kein Bescheid der Rentenkasse."
+    },
+    "sample": {
+      "title": "Das ist ein Beispiel",
+      "text": "Person, Arbeitgeber und Gehälter sind erfunden. Ändern Sie etwas, um zu sehen, wie sich der Betrag bewegt.",
+      "mixed": "Die Schätzung enthält noch Arbeitgeber aus dem Beispiel",
+      "mixedText": "Entfernen Sie diese, damit nur Ihre Daten zählen.",
+      "useMine": "Meine Daten verwenden",
+      "remove": "Beispiel entfernen",
+      "badge": "Beispiel",
+      "estimate": "Geschätzte Rente"
+    },
+    "saved": "Wird automatisch in diesem Browser gespeichert.",
+    "steps": {
+      "aboutText": "Die Schätzung verwendet das Regelalter von 65 Jahren.",
+      "periodsText": "Fügen Sie jede Arbeitsstelle hinzu. Auch Studium, Wehrdienst, Kinderbetreuung und Krankheitszeiten sind möglich.",
+      "yearNote": "Dieses Jahr ändert den Betrag nicht. Es zählen nur die Zeiträume unten."
+    },
+    "period": {
+      "add": "Arbeitsstelle hinzufügen",
+      "addAnother": "Weiteren Zeitraum hinzufügen",
+      "addOther": "Anderes hinzufügen",
+      "newTitle": "Neuer Zeitraum",
+      "incomplete": "Unvollständig",
+      "overlap": "Überschneidung",
+      "done": "Fertig",
+      "now": "Bis heute",
+      "conditions": "Besondere Arbeitsbedingungen",
+      "conditionsHint": "Nur bei Arbeit in Gruppe I, Gruppe II oder unter Sonderbedingungen.",
+      "salaryHint": "Verwenden Sie einen Durchschnitt für diesen Zeitraum. Teilen Sie alte Lei vor Juli 2005 durch 10.000.",
+      "confirmDelete": "Diesen Zeitraum löschen?",
+      "aboveAverage": "Das {{ratio}}-Fache des durchschnittlichen Bruttogehalts {{year}}",
+      "overlapHelp": "Öffnen Sie die markierten Zeiträume unten und korrigieren Sie die Daten."
+    },
+    "templates": "Vorlagen für Zeiträume",
+    "advanced": {
+      "title": "Erweiterte Einstellungen",
+      "text": "Verwendetes Gesetz und Punktwert",
+      "vpr": "Referenzwert des Punkts ändern"
+    },
+    "result": {
+      "gross": "Bruttoschätzung nach Ihren Zeiträumen",
+      "empty": "Fügen Sie Ihre erste Arbeitsstelle hinzu, dann erscheint hier die Schätzung.",
+      "stage": "Arbeitsjahre",
+      "stageValue": "{{years}} von {{complete}}",
+      "stageHint": "Mindestens {{minimum}} für eine Rente, {{complete}} für die volle Zeit",
+      "basis": "{{law}}, {{vpr}} pro Punkt",
+      "view": "Schätzung ansehen",
+      "none": "Noch keine Schätzung",
+      "perMonth": "{{amount}} im Monat"
+    },
+    "next": {
+      "title": "Nächster Schritt",
+      "birthDate": "Geben Sie Ihr Geburtsdatum ein.",
+      "birthDateAction": "Datum eingeben",
+      "period": "Fügen Sie Ihre erste Arbeitsstelle hinzu.",
+      "incomplete": "Vervollständigen Sie „{{name}}“, damit der Zeitraum zählt.",
+      "incompleteAction": "Zeitraum öffnen",
+      "overlap": "Zwei Zeiträume überschneiden sich. Korrigieren Sie die Daten, um den Betrag zu sehen.",
+      "overlapAction": "Daten korrigieren",
+      "minimum": "Fügen Sie weitere Arbeitsstellen hinzu, falls vorhanden.",
+      "plan": "Sehen Sie, was den Betrag ändern würde: mehr Jahre, ein anderes Gehalt, Frührente.",
+      "planAction": "Optionen ansehen"
+    },
+    "actions": {
+      "label": "Speichern und teilen",
+      "files": "Speichern oder importieren",
+      "print": "Drucken",
+      "history": "Gespeicherte Schätzungen",
+      "share": "Teilen"
+    },
+    "reset": {
+      "button": "Neu beginnen",
+      "question": "Alle Eingaben löschen?",
+      "confirm": "Daten löschen"
+    },
+    "menu": "Einstellungen",
+    "details": "Details der Schätzung",
+    "terms": "Alle Bedingungen lesen",
+    "termsTitle": "Bevor Sie beginnen",
+    "chartsUnknown": "Ohne Namen",
+    "chartsType": "Nach Art des Zeitraums",
+    "chartsPeriods": "Nach Arbeitgeber",
+    "special": "Besondere Bedingungen",
+    "regular": "Normale Bedingungen",
+    "nonContributive": "Ohne Beiträge"
+  },
+  "tabs": {
+    "overview": "So wird gerechnet",
+    "progress": "Ihr Verlauf",
+    "planning": "Was Sie ändern können",
+    "charts": "Diagramme"
   }
 }

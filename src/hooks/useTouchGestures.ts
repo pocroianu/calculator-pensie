@@ -202,23 +202,21 @@ export const useTouchGestures = <T extends HTMLElement = HTMLElement>(
   };
 };
 
+const hasTouch = (): boolean =>
+  'ontouchstart' in window ||
+  navigator.maxTouchPoints > 0 ||
+  // @ts-expect-error - msMaxTouchPoints is IE specific
+  navigator.msMaxTouchPoints > 0;
+
 /**
  * Hook to detect if the device supports touch input
  */
 export const useIsTouchDevice = (): boolean => {
-  const [isTouch, setIsTouch] = useState(false);
+  // Known on the first render, so touch controls are not swapped in after they receive focus
+  const [isTouch, setIsTouch] = useState(hasTouch);
 
   useEffect(() => {
-    const checkTouch = () => {
-      setIsTouch(
-        'ontouchstart' in window ||
-        navigator.maxTouchPoints > 0 ||
-        // @ts-expect-error - msMaxTouchPoints is IE specific
-        navigator.msMaxTouchPoints > 0
-      );
-    };
-
-    checkTouch();
+    const checkTouch = () => setIsTouch(hasTouch());
 
     // Re-check on window resize (for hybrid devices)
     window.addEventListener('resize', checkTouch);

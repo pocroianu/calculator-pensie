@@ -1,9 +1,9 @@
 import Preact, { useState } from 'preact/compat';
 import { AlertTriangle, TrendingDown, Lightbulb, ChevronDown, ChevronUp, Calendar, Clock, CheckCircle } from 'lucide-preact';
 import { useTranslation } from '../i18n/useTranslation';
+import { formatMonth } from '../utils/periodDisplay';
 import { GapAnalysisResult, ContributionGap, GapFillStrategy } from '../types/pensionTypes';
 import { formatCurrency, formatPoints } from '../utils/formatters';
-import { format } from 'date-fns';
 
 interface Props {
   gapAnalysis: GapAnalysisResult;
@@ -12,7 +12,7 @@ interface Props {
 
 const ContributionGapAnalysis: Preact.FC<Props> = ({ gapAnalysis, hasGaps }) => {
   const { t } = useTranslation();
-  const [isExpanded, setIsExpanded] = useState(true);
+  const [isExpanded, setIsExpanded] = useState(false);
   const [showStrategies, setShowStrategies] = useState(false);
 
   if (!hasGaps) {
@@ -179,6 +179,7 @@ interface GapCardProps {
 }
 
 const GapCard: Preact.FC<GapCardProps> = ({ gap, index, t, formatGapDuration }) => {
+  const { i18n } = useTranslation();
   const startDate = new Date(gap.startDate);
   const endDate = new Date(gap.endDate);
 
@@ -193,7 +194,7 @@ const GapCard: Preact.FC<GapCardProps> = ({ gap, index, t, formatGapDuration }) 
             </span>
           </div>
           <p className="text-sm text-a11y-neutral-text-muted">
-            {format(startDate, 'MMM yyyy')} - {format(endDate, 'MMM yyyy')}
+            {formatMonth(startDate, i18n.language)} - {formatMonth(endDate, i18n.language)}
           </p>
           <p className="text-xs text-a11y-neutral-text-muted mt-1">
             {formatGapDuration(gap.durationYears, gap.durationMonths)}

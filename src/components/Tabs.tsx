@@ -19,24 +19,16 @@ const Tabs: Preact.FC<TabsProps> = ({ tabs, activeTab, onChange, children }) => 
   const { t } = useTranslation();
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const activeTabRef = useRef<string>(activeTab);
-  const prevTabRef = useRef<string>(activeTab);
 
   // State for animated sliding indicator
   const [indicatorStyle, setIndicatorStyle] = useState({ left: 0, width: 0 });
-
-  // State for direction-based content transitions
-  const [direction, setDirection] = useState<'left' | 'right'>('right');
-
-  // State for badge pulse animations
-  const [animatingBadges, setAnimatingBadges] = useState<Set<string>>(new Set());
-  const prevCountsRef = useRef<Record<string, number>>({});
 
   // Update active tab ref
   useEffect(() => {
     activeTabRef.current = activeTab;
   }, [activeTab]);
 
-  // Update sliding indicator position and direction
+  // Update sliding indicator position
   useEffect(() => {
     const activeTabEl = tabRefs.current[activeTab];
     if (activeTabEl) {
@@ -45,34 +37,7 @@ const Tabs: Preact.FC<TabsProps> = ({ tabs, activeTab, onChange, children }) => 
         width: activeTabEl.offsetWidth,
       });
     }
-
-    // Determine navigation direction
-    const tabIds = tabs.map(t => t.id);
-    const prevIndex = tabIds.indexOf(prevTabRef.current);
-    const currIndex = tabIds.indexOf(activeTab);
-
-    setDirection(currIndex > prevIndex ? 'right' : 'left');
-    prevTabRef.current = activeTab;
   }, [activeTab, tabs]);
-
-  // Badge pulse animation on count change
-  useEffect(() => {
-    tabs.forEach(tab => {
-      if (tab.count !== undefined && tab.count !== prevCountsRef.current[tab.id]) {
-        setAnimatingBadges(prev => new Set(prev).add(tab.id));
-        setTimeout(() => {
-          setAnimatingBadges(prev => {
-            const next = new Set(prev);
-            next.delete(tab.id);
-            return next;
-          });
-        }, 600);
-      }
-      if (tab.count !== undefined) {
-        prevCountsRef.current[tab.id] = tab.count;
-      }
-    });
-  }, [tabs]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -168,8 +133,7 @@ const Tabs: Preact.FC<TabsProps> = ({ tabs, activeTab, onChange, children }) => 
                   {tab.count !== undefined && tab.count > 0 && (
                     <span
                       className={`inline-flex items-center justify-center px-2 py-0.5 text-xs font-semibold rounded-full
-                                  bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-300
-                                  ${animatingBadges.has(tab.id) ? 'badge-pulse' : ''}`}
+                                  bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-300`}
                       aria-label={`${tab.count} items`}
                     >
                       {tab.count}
@@ -200,9 +164,7 @@ const Tabs: Preact.FC<TabsProps> = ({ tabs, activeTab, onChange, children }) => 
         id={`tabpanel-${activeTab}`}
         aria-labelledby={`tab-${activeTab}`}
         tabIndex={0}
-        className={`focus:outline-none ${
-          direction === 'right' ? 'animate-slideInRight' : 'animate-slideInLeft'
-        }`}
+        className="focus:outline-none"
       >
         {children}
       </div>

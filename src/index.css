@@ -133,7 +133,7 @@
   /* Period card with swipe indicator */
   .swipeable-card {
     @apply relative overflow-hidden;
-    transition: transform 0.2s ease-out;
+    transition: transform 200ms var(--pui-ease);
   }
 
   .swipeable-card.swiping {
@@ -239,8 +239,10 @@
     transition: transform 0.2s ease-in-out;
   }
 
-  .hover-scale:hover {
-    transform: scale(1.02);
+  @media (hover: hover) and (pointer: fine) {
+    .hover-scale:hover {
+      transform: scale(1.02);
+    }
   }
 
   /* Subtle gradient backgrounds */
@@ -337,21 +339,23 @@
   }
 
   /* Hover tab elevation (subtle lift) */
-  .shadow-elevation-hover:hover {
-    box-shadow:
-      0 1px 3px color-mix(in srgb, var(--pui-ink) 6%, transparent),
-      0 2px 6px color-mix(in srgb, var(--pui-ink) 6%, transparent),
-      0 4px 12px color-mix(in srgb, var(--pui-ink) 6%, transparent),
-      0 0 0 1px color-mix(in srgb, var(--pui-ink) 4%, transparent) inset;
-    transition: box-shadow 0.2s ease-in-out;
-  }
+  @media (hover: hover) and (pointer: fine) {
+    .shadow-elevation-hover:hover {
+      box-shadow:
+        0 1px 3px color-mix(in srgb, var(--pui-ink) 6%, transparent),
+        0 2px 6px color-mix(in srgb, var(--pui-ink) 6%, transparent),
+        0 4px 12px color-mix(in srgb, var(--pui-ink) 6%, transparent),
+        0 0 0 1px color-mix(in srgb, var(--pui-ink) 4%, transparent) inset;
+      transition: box-shadow 0.2s ease-in-out;
+    }
 
-  html.dark .shadow-elevation-hover:hover {
-    box-shadow:
-      0 1px 3px color-mix(in srgb, var(--pui-ink) 12%, transparent),
-      0 2px 6px color-mix(in srgb, var(--pui-ink) 12%, transparent),
-      0 4px 12px color-mix(in srgb, var(--pui-ink) 12%, transparent),
-      0 0 0 1px color-mix(in srgb, var(--pui-paper) 8%, transparent) inset;
+    html.dark .shadow-elevation-hover:hover {
+      box-shadow:
+        0 1px 3px color-mix(in srgb, var(--pui-ink) 12%, transparent),
+        0 2px 6px color-mix(in srgb, var(--pui-ink) 12%, transparent),
+        0 4px 12px color-mix(in srgb, var(--pui-ink) 12%, transparent),
+        0 0 0 1px color-mix(in srgb, var(--pui-paper) 8%, transparent) inset;
+    }
   }
 
   /* ========================================
@@ -458,19 +462,19 @@
 }
 
 .animate-slide-up {
-  animation: slide-up 0.3s ease-out;
+  animation: slide-up 260ms var(--pui-ease);
 }
 
 .animate-slide-down {
-  animation: slide-down 0.3s ease-out;
+  animation: slide-down 260ms var(--pui-ease);
 }
 
 .animate-fade-in {
-  animation: fade-in 0.2s ease-out;
+  animation: fade-in 200ms var(--pui-ease);
 }
 
 .animate-scale-in {
-  animation: scale-in 0.2s ease-out;
+  animation: scale-in 200ms var(--pui-ease);
 }
 
 /* Period card entrance animation */
@@ -485,61 +489,9 @@
   }
 }
 
-/* Duration display subtle pop-in */
-@keyframes duration-pop {
-  0% {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  60% {
-    transform: scale(1.02);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
 /* Period card enter animation */
 .period-card-enter {
-  animation: period-enter 0.25s ease-out;
-}
-
-/* Duration display animation */
-.duration-display {
-  animation: duration-pop 0.3s ease-out;
-}
-
-/* Quick duration buttons entrance */
-@keyframes quick-duration-enter {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.quick-duration-enter {
-  animation: quick-duration-enter 0.2s ease-out;
-}
-
-/* Salary context bar entrance */
-@keyframes salary-context-enter {
-  from {
-    opacity: 0;
-    transform: translateY(4px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.salary-context-enter {
-  animation: salary-context-enter 0.3s ease-out;
+  animation: period-enter 220ms var(--pui-ease);
 }
 
 /* Empty state entrance */
@@ -555,7 +507,7 @@
 }
 
 .empty-state-enter {
-  animation: empty-state-enter 0.35s ease-out;
+  animation: empty-state-enter 280ms var(--pui-ease);
 }
 
 /* Tab content fade in */
@@ -570,71 +522,6 @@
 
 .animate-fadeIn {
   animation: fadeIn 0.15s ease-out;
-}
-
-/* ========================================
-   Tab Visual Enhancements
-   ======================================== */
-
-/* Directional slide transitions for tab content */
-@keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes slideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.animate-slideInRight {
-  animation: slideInRight 0.25s ease-out;
-}
-
-.animate-slideInLeft {
-  animation: slideInLeft 0.25s ease-out;
-}
-
-/* Badge pulse animation */
-@keyframes badgePulse {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.1);
-  }
-}
-
-.badge-pulse {
-  animation: badgePulse 0.6s ease-in-out;
-}
-
-/* Badge appear animation */
-@keyframes badgeAppear {
-  from {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.badge-appear {
-  animation: badgeAppear 0.3s ease-out;
 }
 
 /* ========================================
@@ -784,14 +671,7 @@ html.dark .tab-focus:focus {
   .animate-fade-in,
   .animate-scale-in,
   .period-card-enter,
-  .duration-display,
-  .quick-duration-enter,
-  .salary-context-enter,
-  .empty-state-enter,
-  .animate-slideInRight,
-  .animate-slideInLeft,
-  .badge-pulse,
-  .badge-appear {
+  .empty-state-enter {
     animation: none;
   }
 
@@ -1026,6 +906,12 @@ html.dark .tab-focus:focus {
 
   section[data-tour="pension-estimate"] * {
     color: white !important;
+  }
+
+  /* Messages keep their own light background, so they need dark text */
+  section[data-tour="pension-estimate"] [data-testid="pension-blocked-message"],
+  section[data-tour="pension-estimate"] [data-testid="pension-blocked-message"] * {
+    color: #1a1a1a !important;
   }
 
   section[data-tour="pension-estimate"] .text-blue-100,

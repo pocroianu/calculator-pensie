@@ -56,17 +56,9 @@ jest.mock('../../i18n/useTranslation', () => ({
         'tabs.planning': 'Planning',
       };
       return translations[key] || key;
-    }
+    },
+    i18n: { language: 'en' },
   })
-}));
-
-// Mock date-fns
-jest.mock('date-fns', () => ({
-  ...jest.requireActual('date-fns'),
-  format: (date: Date) => {
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    return `${months[date.getMonth()]} ${date.getFullYear()}`;
-  }
 }));
 
 // Mock historicalSalaries

@@ -8,23 +8,31 @@ const DISCLAIMER_VERSION = '1.0';
 
 interface LegalDisclaimerProps {
   onAccept?: () => void;
+  /** Wait for a request instead of covering the first screen. */
+  deferred?: boolean;
+  /** Increase to ask for acceptance. */
+  requestId?: number;
+  onCancel?: () => void;
 }
 
-const LegalDisclaimer: Preact.FC<LegalDisclaimerProps> = ({ onAccept }) => {
+const LegalDisclaimer: Preact.FC<LegalDisclaimerProps> = ({ onAccept, deferred = false, requestId = 0, onCancel }) => {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [showOnStartup, setShowOnStartup] = useState(false);
+  const [showFullTerms, setShowFullTerms] = useState(false);
+  const canDismiss = !showOnStartup || deferred;
   const modalRef = useRef<HTMLDivElement>(null);
   const focusTrapRef = useRef(createFocusTrap());
 
   useEffect(() => {
     // Check if user has accepted the disclaimer
     const acceptedVersion = localStorage.getItem(DISCLAIMER_ACCEPTED_KEY);
-    if (acceptedVersion !== DISCLAIMER_VERSION) {
+    if (acceptedVersion !== DISCLAIMER_VERSION && (!deferred || requestId > 0)) {
       setShowOnStartup(true);
+      setShowFullTerms(false);
       setIsOpen(true);
     }
-  }, []);
+  }, [deferred, requestId]);
 
   // Handle focus trap and escape key when modal opens/closes
   useEffect(() => {
@@ -36,7 +44,7 @@ const LegalDisclaimer: Preact.FC<LegalDisclaimerProps> = ({ onAccept }) => {
 
       // Handle escape key
       const handleEscape = (e: KeyboardEvent) => {
-        if (e.key === 'Escape' && !showOnStartup) {
+        if (e.key === 'Escape' && canDismiss) {
           handleClose();
         }
       };
@@ -50,7 +58,7 @@ const LegalDisclaimer: Preact.FC<LegalDisclaimerProps> = ({ onAccept }) => {
     return () => {
       focusTrapRef.current.deactivate();
     };
-  }, [isOpen, showOnStartup, t]);
+  }, [isOpen, showOnStartup, canDismiss, t]);
 
   const handleAccept = useCallback(() => {
     localStorage.setItem(DISCLAIMER_ACCEPTED_KEY, DISCLAIMER_VERSION);
@@ -62,24 +70,26 @@ const LegalDisclaimer: Preact.FC<LegalDisclaimerProps> = ({ onAccept }) => {
   }, [onAccept, t]);
 
   const handleOpenDisclaimer = useCallback(() => {
+    setShowFullTerms(true);
     setIsOpen(true);
   }, []);
 
   const handleClose = useCallback(() => {
-    // Only allow closing if not showing on startup
-    if (!showOnStartup) {
+    if (canDismiss) {
       focusTrapRef.current.deactivate();
       setIsOpen(false);
+      if (showOnStartup) onCancel?.();
+      setShowOnStartup(false);
       announceToScreenReader(t('legal.modalClosed', 'Dialog closed'), 'polite');
     }
-  }, [showOnStartup, t]);
+  }, [canDismiss, showOnStartup, onCancel, t]);
 
   // Handle backdrop click
   const handleBackdropClick = useCallback((e: Preact.MouseEvent<HTMLElement>) => {
-    if (e.target === e.currentTarget && !showOnStartup) {
+    if (e.target === e.currentTarget && canDismiss) {
       handleClose();
     }
-  }, [showOnStartup, handleClose]);
+  }, [canDismiss, handleClose]);
 
   return (
     <>
@@ -127,10 +137,10 @@ const LegalDisclaimer: Preact.FC<LegalDisclaimerProps> = ({ onAccept }) => {
                   <Scale className="w-6 h-6 text-blue-600" />
                 </div>
                 <h2 id="legal-disclaimer-title" className="text-xl font-semibold text-gray-900 dark:text-dark-text">
-                  {t('legal.title')}
+                  {showFullTerms ? t('legal.title') : t('guide.termsTitle')}
                 </h2>
               </div>
-              {!showOnStartup && (
+              {canDismiss && (
                 <button
                   onClick={handleClose}
                   className="p-2 hover:bg-gray-100 dark:hover:bg-dark-bg-tertiary rounded-full transition-colors"
@@ -146,9 +156,26 @@ const LegalDisclaimer: Preact.FC<LegalDisclaimerProps> = ({ onAccept }) => {
             <div
               id="legal-disclaimer-description"
               className="flex-1 space-y-5 overflow-y-auto p-6"
-              tabIndex={0}
+              tabIndex={showFullTerms ? 0 : undefined}
               role="document"
             >
+              {!showFullTerms && (
+                <div className="legal-summary">
+                  <ul>
+                    <li><AlertCircle size={18} aria-hidden="true" />{t('legal.limitations.estimateOnly')}</li>
+                    <li><Scale size={18} aria-hidden="true" />{t('legal.limitations.notOfficial')}</li>
+                    <li><Shield size={18} aria-hidden="true" />{t('legal.privacy.localStorage')}</li>
+                  </ul>
+                  <button type="button" className="text-button" data-testid="legal-read-all"
+                    onClick={() => {
+                      setShowFullTerms(true);
+                      requestAnimationFrame(() => document.getElementById('legal-disclaimer-description')?.focus());
+                    }}>
+                    {t('guide.terms')}
+                  </button>
+                </div>
+              )}
+              {showFullTerms && <>
               {/* Calculator Limitations Section */}
               <section aria-labelledby="limitations-heading">
                 <div className="flex items-center gap-2 mb-3">
@@ -262,6 +289,7 @@ const LegalDisclaimer: Preact.FC<LegalDisclaimerProps> = ({ onAccept }) => {
                   </p>
                 </div>
               </section>
+              </>}
             </div>
 
             {/* Footer with Accept Button */}

@@ -1,6 +1,7 @@
 import Preact, { useMemo } from 'preact/compat';
 import { Timer, Target, Award, CalendarDays, TrendingUp, PartyPopper } from 'lucide-preact';
 import { useTranslation } from '../i18n/useTranslation';
+import { formatPercentage } from '../utils/formatters';
 import { differenceInDays, differenceInMonths, differenceInYears, addYears } from 'date-fns';
 import { RETIREMENT_AGE } from '../utils/pensionCalculations';
 
@@ -193,7 +194,7 @@ const RetirementCountdown: Preact.FC<Props> = ({ birthDate }) => {
         <div className="space-y-2">
           <div className="flex justify-between text-sm text-gray-600">
             <span>{t('pension.countdown.progressToRetirement')}</span>
-            <span className="font-medium">{progressPercentage.toFixed(1)}%</span>
+            <span className="font-medium">{formatPercentage(progressPercentage)}</span>
           </div>
           <div className="relative">
             <div className="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
