@@ -55,7 +55,7 @@
       },
       "pensionEstimate": {
         "title": "Votre Estimation de Pension",
-        "description": "Ceci montre votre pension mensuelle et annuelle estimee basee sur vos points totaux. Le calcul utilise la valeur de reference 2024 de 81,03 RON par point."
+        "description": "Ceci montre votre pension mensuelle et annuelle estimee basee sur vos points totaux. La valeur de référence est de 81 RON jusqu’à fin 2026 et de 87 RON à partir de 2027."
       },
       "complete": {
         "title": "Visite Terminee !",
@@ -67,7 +67,7 @@
       "questions": {
         "howCalculated": {
           "question": "Comment la pension est-elle calculee ?",
-          "answer": "Votre pension est calculee selon la formule : Pension Mensuelle = Total des Points x Valeur de Reference (81,03 RON). Le Total des Points comprend les points de cotisation (bases sur le rapport entre votre salaire et le salaire moyen), les points de stabilite (bases sur les annees travaillees) et les points non contributifs."
+          "answer": "Votre pension est calculee selon la formule : Pension Mensuelle = Total des Points x Valeur de Reference. Le Total des Points comprend les points de cotisation (bases sur le rapport entre votre salaire et le salaire moyen), les points de stabilite (bases sur les annees travaillees) et les points non contributifs."
         },
         "contributionPoints": {
           "question": "Que sont les points de cotisation ?",
@@ -95,7 +95,7 @@
         },
         "referenceValue": {
           "question": "Quelle est la valeur de reference du point de pension ?",
-          "answer": "La valeur de reference (valoarea punctului de pensie) est le montant en RON que vaut chaque point de pension. En 2024, cette valeur est de 81,03 RON. Cette valeur est periodiquement ajustee par le gouvernement."
+          "answer": "La valeur de référence (VPR) correspond au montant en RON par point de retraite. Elle est de 81 RON de septembre 2024 à décembre 2026 et de 87 RON à partir de janvier 2027."
         }
       }
     },
@@ -110,7 +110,7 @@
       "nonContributiveType": "Le type de periode non contributive. Les differents types rapportent des taux de points differents par an.",
       "contributionPoints": "Points gagnes en fonction de votre salaire par rapport a la moyenne nationale. Salaire plus eleve = plus de points.",
       "stabilityPoints": "Après 25 ans de cotisations, vous gagnez 0,5 point par an de la 26e à la 30e année, 0,75 de la 31e à la 35e, puis 1 point par an.",
-      "totalPoints": "La somme de tous vos points : cotisation + stabilite + non contributifs. Multipliee par 81,03 RON pour obtenir votre pension."
+      "totalPoints": "La somme de tous vos points : cotisation + stabilite + non contributifs. Multipliee par la valeur de référence pour obtenir votre pension."
     }
   },
   "legal": {
@@ -612,6 +612,7 @@
         "netMonthly": "Net estimé (perçu)",
         "taxBreakdown": "CASS 10 % : -{{cass}} · Impôt 10 % : -{{tax}} (au-delà de {{threshold}})",
         "taxExempt": "Exonéré de CASS et d’impôt (sous le seuil de {{threshold}})",
+        "estimatedRates": "Après {{year}}, les estimations utilisent les dernières valeurs vérifiées. Vous pouvez ajuster la valeur du point de référence.",
         "socialIndemnityNote": "Complété jusqu’à l’indemnité sociale minimale de {{minimum}} (+{{topUp}}).",
         "pillarIINote": "Inclut l’ajustement Pilier II (Art. 85(12))"
       }
@@ -1041,7 +1042,7 @@
       "legea_19_2000": "Premiere loi moderne des pensions"
     },
     "changes": {
-      "360_vpr": "Introduction du VPR = 81.03 RON",
+      "360_vpr": "Introduction du VPR = 81 RON",
       "360_formula": "Nouvelle formule: Pension Mensuelle = Total Points x VPR",
       "360_stabilityPoints": "Systeme ameliore de points de stabilite",
       "360_recalculation": "Recalcul obligatoire de toutes les pensions",

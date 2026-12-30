@@ -55,7 +55,7 @@
       },
       "pensionEstimate": {
         "title": "Your pension estimate",
-        "description": "This shows your estimated monthly and yearly pension based on your total points. The calculation uses the 2024 reference value of 81.03 RON per point."
+        "description": "This shows your estimated monthly and yearly pension based on your total points. The reference value is 81 RON through 2026 and 87 RON from 2027."
       },
       "complete": {
         "title": "Tour complete!",
@@ -67,7 +67,7 @@
       "questions": {
         "howCalculated": {
           "question": "How is the pension calculated?",
-          "answer": "Your pension is calculated using the formula: Monthly Pension = Total Points × Reference Value (81.03 RON). Total Points include contribution points (based on salary ratio to average salary), stability points (based on years worked), and non-contributive points."
+          "answer": "Your pension is calculated using the formula: Monthly Pension = Total Points × Reference Value. Total Points include contribution points (based on salary ratio to average salary), stability points (based on years worked), and non-contributive points."
         },
         "contributionPoints": {
           "question": "What are contribution points?",
@@ -95,7 +95,7 @@
         },
         "referenceValue": {
           "question": "What is the pension point reference value?",
-          "answer": "The reference value (valoarea punctului de pensie) is the amount in RON that each pension point is worth. As of 2024, this value is 81.03 RON. This value is periodically adjusted by the government."
+          "answer": "The reference value (VPR) is the amount in RON per pension point. It is 81 RON from September 2024 through December 2026 and 87 RON from January 2027."
         }
       }
     },
@@ -110,7 +110,7 @@
       "nonContributiveType": "The type of non-contributive period. Different types earn different point rates per year.",
       "contributionPoints": "Points earned based on your salary compared to the national average. Higher salary = more points.",
       "stabilityPoints": "Stability points start after 25 years of contributions. Years 26–30 earn 0.5 points per year, years 31–35 earn 0.75, and each year after 35 earns 1 point.",
-      "totalPoints": "The sum of all your points: contribution + stability + non-contributive. Multiplied by 81.03 RON to get your pension."
+      "totalPoints": "The sum of all your points: contribution + stability + non-contributive. Multiplied by the reference value to get your pension."
     }
   },
   "legal": {
@@ -618,6 +618,7 @@
         "netMonthly": "Estimated net (take-home)",
         "taxBreakdown": "CASS 10%: -{{cass}} · Income tax 10%: -{{tax}} (above {{threshold}})",
         "taxExempt": "Exempt from CASS and income tax (within the {{threshold}} threshold)",
+        "estimatedRates": "For years after {{year}}, estimates use the last verified rates unless you set a custom reference value.",
         "socialIndemnityNote": "Topped up to the minimum social pension of {{minimum}} (+{{topUp}}).",
         "pillarIINote": "Includes Pillar II adjustment (Art. 85(12))"
       }
@@ -1047,7 +1048,7 @@
       "legea_19_2000": "First modern pension law introducing the contribution point system"
     },
     "changes": {
-      "360_vpr": "Introduced VPR (pension point reference value) = 81.03 RON",
+      "360_vpr": "Introduced VPR (pension point reference value) = 81 RON",
       "360_formula": "New calculation formula: Monthly Pension = Total Points x VPR",
       "360_stabilityPoints": "Enhanced stability points system with three tiers",
       "360_recalculation": "Mandatory recalculation of all existing pensions",

@@ -1,3 +1,4 @@
+import { romanianDate, VERIFIED_THROUGH } from '../data/pensionRates';
 import Preact, { useEffect, useRef, useState } from 'preact/compat';
 import { AlertCircle, CheckCircle, Clock, Briefcase } from 'lucide-preact';
 import { PensionDetails, ContributionPeriod, PensionInputs } from '../types/pensionTypes';
@@ -279,6 +280,12 @@ const PensionStats: Preact.FC<Props> = ({
                     </p>
                   )}
                 </div>
+                {(romanianDate(new Date()) > VERIFIED_THROUGH ||
+                  inputs.contributionPeriods?.some(period => period.toDate > VERIFIED_THROUGH)) && (
+                  <p className="estimate-social-floor" data-testid="estimated-rates">
+                    {t('pension.stats.pensionEstimate.estimatedRates', { year: VERIFIED_THROUGH.slice(0, 4) })}
+                  </p>
+                )}
                 {socialIndemnityTopUp > 0 && (
                   <p className="estimate-social-floor" data-testid="social-indemnity-note">
                     {t('pension.stats.pensionEstimate.socialIndemnityNote', {

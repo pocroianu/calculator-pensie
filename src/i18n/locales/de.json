@@ -55,7 +55,7 @@
       },
       "pensionEstimate": {
         "title": "Ihre Rentenschaetzung",
-        "description": "Hier wird Ihre geschaetzte monatliche und jaehrliche Rente basierend auf Ihren Gesamtpunkten angezeigt. Die Berechnung verwendet den Referenzwert von 2024 von 81,03 RON pro Punkt."
+        "description": "Hier wird Ihre geschaetzte monatliche und jaehrliche Rente basierend auf Ihren Gesamtpunkten angezeigt. Der Referenzwert beträgt bis Ende 2026 81 RON und ab 2027 87 RON."
       },
       "complete": {
         "title": "Tour abgeschlossen!",
@@ -67,7 +67,7 @@
       "questions": {
         "howCalculated": {
           "question": "Wie wird die Rente berechnet?",
-          "answer": "Ihre Rente wird mit folgender Formel berechnet: Monatliche Rente = Gesamtpunkte x Referenzwert (81,03 RON). Die Gesamtpunkte umfassen Beitragspunkte (basierend auf dem Verhaeltnis Ihres Gehalts zum Durchschnittsgehalt), Stabilitaetspunkte (basierend auf den Arbeitsjahren) und beitragsfreie Punkte."
+          "answer": "Ihre Rente wird mit folgender Formel berechnet: Monatliche Rente = Gesamtpunkte x Referenzwert. Die Gesamtpunkte umfassen Beitragspunkte (basierend auf dem Verhaeltnis Ihres Gehalts zum Durchschnittsgehalt), Stabilitaetspunkte (basierend auf den Arbeitsjahren) und beitragsfreie Punkte."
         },
         "contributionPoints": {
           "question": "Was sind Beitragspunkte?",
@@ -95,7 +95,7 @@
         },
         "referenceValue": {
           "question": "Was ist der Referenzwert des Rentenpunkts?",
-          "answer": "Der Referenzwert (valoarea punctului de pensie) ist der Betrag in RON, den jeder Rentenpunkt wert ist. Ab 2024 betraegt dieser Wert 81,03 RON. Dieser Wert wird regelmaessig von der Regierung angepasst."
+          "answer": "Der Referenzwert (VPR) ist der Betrag in RON je Rentenpunkt. Er beträgt von September 2024 bis Dezember 2026 81 RON und ab Januar 2027 87 RON."
         }
       }
     },
@@ -110,7 +110,7 @@
       "nonContributiveType": "Die Art des beitragsfreien Zeitraums. Verschiedene Typen erhalten unterschiedliche Punktsaetze pro Jahr.",
       "contributionPoints": "Punkte, die basierend auf Ihrem Gehalt im Vergleich zum nationalen Durchschnitt verdient werden. Hoeheres Gehalt = mehr Punkte.",
       "stabilityPoints": "Nach 25 Beitragsjahren erhalten Sie in den Jahren 26–30 jährlich 0,5 Punkte, in den Jahren 31–35 jeweils 0,75 und danach jährlich 1 Punkt.",
-      "totalPoints": "Die Summe aller Ihrer Punkte: Beitrag + Stabilitaet + beitragsfrei. Multipliziert mit 81,03 RON fuer Ihre Rente."
+      "totalPoints": "Die Summe aller Ihrer Punkte: Beitrag + Stabilitaet + beitragsfrei. Multipliziert mit dem Referenzwert für Ihre Rente."
     }
   },
   "legal": {
@@ -612,6 +612,7 @@
         "netMonthly": "Geschätztes Netto (Auszahlung)",
         "taxBreakdown": "CASS 10 %: -{{cass}} · Einkommensteuer 10 %: -{{tax}} (über {{threshold}})",
         "taxExempt": "Befreit von CASS und Einkommensteuer (bis {{threshold}})",
+        "estimatedRates": "Für die Jahre nach {{year}} gelten in der Schätzung die zuletzt bestätigten Werte. Den Referenzwert kannst du selbst festlegen.",
         "socialIndemnityNote": "Wird auf die gesetzliche Mindestrente von {{minimum}} aufgestockt (+{{topUp}}).",
         "pillarIINote": "Inkl. Säule-II-Anpassung (Art. 85(12))"
       }
@@ -1041,7 +1042,7 @@
       "legea_19_2000": "Erstes modernes Rentengesetz"
     },
     "changes": {
-      "360_vpr": "Einfuhrung des VPR = 81.03 RON",
+      "360_vpr": "Einfuhrung des VPR = 81 RON",
       "360_formula": "Neue Formel: Monatliche Rente = Gesamtpunkte x VPR",
       "360_stabilityPoints": "Verbessertes Stabilitatspunktesystem",
       "360_recalculation": "Pflicht-Neuberechnung aller Renten",

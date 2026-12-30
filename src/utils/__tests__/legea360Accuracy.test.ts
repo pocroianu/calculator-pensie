@@ -1,3 +1,4 @@
+import { BUDGET_RATES, SOCIAL_FLOORS, VPR_RATES, VERIFIED_THROUGH } from '../../data/pensionRates';
 import {
   calculateMonthlyPension,
   calculateMonthlyPensionWithLawVersion,
@@ -8,9 +9,6 @@ import {
   getEarlyRetirementMonthlyPenaltyRate,
   getMinimumSocialPension,
   getReferenceValue,
-  MINIMUM_SOCIAL_PENSION,
-  MINIMUM_SOCIAL_PENSION_2026,
-  MINIMUM_SOCIAL_PENSION_2027,
   PENSION_TAX_FREE_THRESHOLD,
 } from '../pensionCalculations';
 import {
@@ -47,14 +45,31 @@ describe('Legea nr. 360/2023 Legal Accuracy', () => {
 
     it('switches to annual social insurance budget average from 2024-09 onwards (Art. 85(7))', () => {
       expect(getReferenceAverageSalaryForMonth(2024, 8)).toBe(SOCIAL_INSURANCE_BUDGET_SALARIES[2024]); // 7567
-      expect(getReferenceAverageSalaryForMonth(2025, 0)).toBe(8620); // Legea 10/2025
+      expect(getReferenceAverageSalaryForMonth(2025, 0)).toBe(7567);
+      expect(getReferenceAverageSalaryForMonth(2025, 1)).toBe(8199);
+      expect(getReferenceAverageSalaryForMonth(2025, 2)).toBe(8620);
+      expect(getReferenceAverageSalaryForMonth(2026, 0)).toBe(8620);
+      expect(getReferenceAverageSalaryForMonth(2026, 1)).toBe(8620);
+      expect(getReferenceAverageSalaryForMonth(2026, 2)).toBe(8672);
       expect(getReferenceAverageSalaryForMonth(2026, 3)).toBe(9192); // Legea 44/2026
+    });
+
+    it.each([
+      ['2025-02-12', 7567], ['2025-02-13', 8620],
+      ['2026-03-29', 8620], ['2026-03-30', 9192],
+    ] as const)('uses the nominal budget rate on %s', (date, amount) => {
+      expect(getCurrentAverageSalary(new Date(date))).toBe(amount);
+    });
+
+    it('uses the published weighted denominator for contribution points in transition months', () => {
+      expect(calculateHistoricalContributionPoints(8199, '2025-02-01', '2025-02-28')).toBe(0.08333);
+      expect(calculateHistoricalContributionPoints(8672, '2026-03-01', '2026-03-31')).toBe(0.08333);
     });
 
     it('pro-rates partial months by exact calendar days (not whole months)', () => {
       // 2-day span crossing month boundary: Jan 31 (1/31) + Feb 1 (1/28) in 2025
-      const twoDays = calculateHistoricalContributionPoints(8620, '2025-01-31', '2025-02-01');
-      const expected = (1 / 31 + 1 / 28) / 12;
+      const twoDays = calculateHistoricalContributionPoints(7567, '2025-01-31', '2025-02-01');
+      const expected = (1 / 31 + (7567 / 8199) / 28) / 12;
       expect(twoDays).toBeCloseTo(expected, 4);
     });
   });
@@ -80,11 +95,11 @@ describe('Legea nr. 360/2023 Legal Accuracy', () => {
 
       expect(withP2.details.pillarIIApplied).toBe(true);
       expect(withP2.details.contributionPoints).toBeLessThan(withoutP2.details.contributionPoints);
-      // 2025 alone with salary = 8620 -> 1.00 pts without P2, 0.81 pts with P2
-      const pts2025NoP2 = calculateHistoricalContributionPoints(8620, '2025-01-01', '2025-12-31', { contributesToPillarII: false });
-      const pts2025P2 = calculateHistoricalContributionPoints(8620, '2025-01-01', '2025-12-31', { contributesToPillarII: true });
-      expect(pts2025NoP2).toBeCloseTo(1.0, 5);
-      expect(pts2025P2).toBeCloseTo(0.81, 5);
+      // March–December 2025 includes ten full months with a denominator of 8620.
+      const pts2025NoP2 = calculateHistoricalContributionPoints(8620, '2025-03-01', '2025-12-31', { contributesToPillarII: false });
+      const pts2025P2 = calculateHistoricalContributionPoints(8620, '2025-03-01', '2025-12-31', { contributesToPillarII: true });
+      expect(pts2025NoP2).toBeCloseTo(10 / 12, 5);
+      expect(pts2025P2).toBeCloseTo(0.81 * 10 / 12, 5);
     });
   });
 
@@ -189,16 +204,19 @@ describe('Legea nr. 360/2023 Legal Accuracy', () => {
       expect(result.netYearly).toBe(3810 * 12);
     });
 
-    it('flags social indemnity top-up when contributory pension is below 1,281 RON', () => {
+    it.each([
+      ['2026-12-31', 1281],
+      ['2027-01-01', 1375],
+    ] as const)('tops up a low pension on %s to the verified social floor', (date, floor) => {
       const lowPeriods: ContributionPeriod[] = [
         { fromDate: '2010-01-01', toDate: '2024-12-31', monthlyGrossSalary: 1200, workingCondition: 'normal' },
       ];
-      const result = calculateMonthlyPension(lowPeriods, '1970-01-01');
+      const result = calculateMonthlyPension(lowPeriods, '1970-01-01', { asOfDate: new Date(date) });
       expect(result.monthlyPension).toBeGreaterThan(0);
-      expect(result.monthlyPension).toBeLessThan(MINIMUM_SOCIAL_PENSION);
-      expect(result.details.socialIndemnityTopUp).toBe(MINIMUM_SOCIAL_PENSION - result.monthlyPension);
-      expect(result.details.effectiveGrossPension).toBe(MINIMUM_SOCIAL_PENSION);
-      expect(result.details.netMonthlyPension).toBe(MINIMUM_SOCIAL_PENSION);
+      expect(result.monthlyPension).toBeLessThan(floor);
+      expect(result.details.socialIndemnityTopUp).toBe(floor - result.monthlyPension);
+      expect(result.details.effectiveGrossPension).toBe(floor);
+      expect(result.details.netMonthlyPension).toBe(floor);
     });
   });
 
@@ -238,22 +256,46 @@ describe('Legea nr. 360/2023 Legal Accuracy', () => {
     });
   });
 
-  describe('Automatic 2027-01-01 transition (OUG nr. 59/2026 & 2027 budget)', () => {
+  it('only ships enacted schedules with official sources and ordered effective dates', () => {
+    for (const schedule of [BUDGET_RATES, SOCIAL_FLOORS, VPR_RATES]) {
+      schedule.forEach((rate, index) => {
+        expect(rate.status).toBe('enacted');
+        expect(['www.senat.ro', 'www.cnpp.ro', 'br.prefectura.mai.gov.ro', 'www.cjpensiiarad.ro']).toContain(new URL(rate.source).hostname);
+        expect(new Date(rate.effectiveDate).toISOString().slice(0, 10)).toBe(rate.effectiveDate);
+        expect(rate.effectiveDate <= VERIFIED_THROUGH).toBe(true);
+        if (index) expect(rate.effectiveDate < schedule[index - 1].effectiveDate).toBe(true);
+      });
+    }
+    for (const rate of BUDGET_RATES) {
+      if (!rate.effectiveDate.endsWith('-01')) expect(rate.transitionMonth).toBeDefined();
+    }
+  });
+
+  it('applies changes at midnight in Romania', () => {
+    expect(getCurrentAverageSalary(new Date('2026-03-29T20:59:59Z'))).toBe(8620);
+    expect(getCurrentAverageSalary(new Date('2026-03-29T21:00:00Z'))).toBe(9192);
+    expect(getDefaultVPRConfig(new Date('2025-12-31T21:59:59Z')).currentYear).toBe(2025);
+    expect(getDefaultVPRConfig(new Date('2025-12-31T22:00:00Z')).currentYear).toBe(2026);
+  });
+
+  describe('OUG 59/2026 and Legea 247/2026', () => {
     afterEach(() => {
       localStorage.clear();
     });
 
-    it('switches VPR (81 -> 87), minimum social pension (1,281 -> 1,375), and budget average (9,192 -> 9,649) on 2027-01-01', () => {
-      const endOf2026 = new Date('2026-12-31T23:59:59Z');
-      const startOf2027 = new Date('2027-01-01T00:00:00Z');
+    it('switches the three enacted 2027 rates at Romanian midnight', () => {
+      const endOf2026 = new Date('2026-12-31T23:59:59+02:00');
+      const startOf2027 = new Date('2027-01-01T00:00:00+02:00');
 
+      expect(getDefaultVPRConfig(startOf2027).effectiveDate).toBe('2027-01-01');
+      expect(SOCIAL_INSURANCE_BUDGET_SALARIES[2027]).toBe(9649);
       expect(getDefaultVPRConfig(endOf2026).currentValue).toBe(81);
       expect(getDefaultVPRConfig(startOf2027).currentValue).toBe(87);
       expect(getReferenceValue(endOf2026)).toBe(81);
       expect(getReferenceValue(startOf2027)).toBe(87);
 
-      expect(getMinimumSocialPension(endOf2026)).toBe(MINIMUM_SOCIAL_PENSION_2026);
-      expect(getMinimumSocialPension(startOf2027)).toBe(MINIMUM_SOCIAL_PENSION_2027);
+      expect(getMinimumSocialPension(endOf2026)).toBe(1281);
+      expect(getMinimumSocialPension(startOf2027)).toBe(1375);
 
       expect(getCurrentAverageSalary(endOf2026)).toBe(9192);
       expect(getCurrentAverageSalary(startOf2027)).toBe(9649);
@@ -264,13 +306,29 @@ describe('Legea nr. 360/2023 Legal Accuracy', () => {
       ];
       const in2026 = calculateMonthlyPension(periods, '1970-01-01', { asOfDate: endOf2026 });
       const in2027 = calculateMonthlyPension(periods, '1970-01-01', { asOfDate: startOf2027 });
+      expect(in2026.details.currentAge).toBe(56);
+      expect(in2027.details.currentAge).toBe(57);
       expect(in2026.monthlyPension).toBe(Math.ceil(in2026.details.totalPoints * 81));
       expect(in2027.monthlyPension).toBe(Math.ceil(in2027.details.totalPoints * 87));
       expect(in2027.monthlyPension).toBeGreaterThan(in2026.monthlyPension);
     });
 
+    it('carries forward the last verified rates as estimates without adding draft years', () => {
+      const next = new Date('2028-01-01T00:00:00+02:00');
+      expect(getDefaultVPRConfig(next).effectiveDate).toBe('2027-01-01');
+      expect(getMinimumSocialPension(next)).toBe(1375);
+      expect(SOCIAL_INSURANCE_BUDGET_SALARIES[2028]).toBeUndefined();
+      expect(getReferenceAverageSalaryForMonth(2028, 0)).toBe(9649);
+    });
+
     it('preserves user-customized VPR while keeping system defaults auto-updating', () => {
-      const startOf2027 = new Date('2027-01-01T00:00:00Z');
+      const startOf2027 = new Date('2027-01-01T00:00:00+02:00');
+      localStorage.setItem('vpr_config', JSON.stringify({
+        ...getDefaultVPRConfig(), currentValue: 81.03, currentYear: 2026, effectiveDate: '2026-01-01',
+      }));
+      expect(getVPRConfig(startOf2027).currentValue).toBe(87);
+      updateCurrentVPR(2026, 81, '2026-01-01', 'Manual rate', 'user');
+      expect(getVPRConfig(startOf2027).currentValue).toBe(81);
       resetVPRConfig();
       expect(getVPRConfig(startOf2027).currentValue).toBe(87);
 

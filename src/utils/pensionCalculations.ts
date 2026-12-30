@@ -24,7 +24,8 @@ import {
   getGroupIOrSpecialAgeReductionMonths,
   applyAgeReductions,
 } from "../data/retirementSchedule";
-import { getCurrentVPR, getVPRConfig, VPR_2027_EFFECTIVE_UTC } from "../config/vprConfig";
+import { SOCIAL_FLOORS, rateAt, romanianDate } from '../data/pensionRates';
+import { getCurrentVPR, getVPRConfig } from "../config/vprConfig";
 import { pensionCache } from "./memoization";
 import { LawCalculationParameters } from "../types/lawVersionTypes";
 
@@ -32,19 +33,14 @@ import { LawCalculationParameters } from "../types/lawVersionTypes";
 export const REFERENCE_VALUE_2024 = 81; // Lei
 
 // Official fiscal & social floor constants
-export const MINIMUM_SOCIAL_PENSION_2026 = 1281; // Indemnizația socială 2024–2026 (RON/month)
-export const MINIMUM_SOCIAL_PENSION_2027 = 1375; // Indemnizația socială de la 1 ianuarie 2027 (OUG nr. 59/2026)
-
-/** Active minimum social pension (1,281 RON through 2026-12-31; 1,375 RON from 2027-01-01 per OUG 59/2026). */
 export const getMinimumSocialPension = (now: Date = new Date()): number =>
-  now.getTime() >= VPR_2027_EFFECTIVE_UTC ? MINIMUM_SOCIAL_PENSION_2027 : MINIMUM_SOCIAL_PENSION_2026;
-
+  rateAt(SOCIAL_FLOORS, romanianDate(now)).value;
 export const MINIMUM_SOCIAL_PENSION = getMinimumSocialPension();
 export const PENSION_TAX_FREE_THRESHOLD = 3000; // Plafon neimpozabil & scutire CASS (RON/month)
 export const PENSION_CASS_RATE = 0.10;          // 10% CASS on amount exceeding 3,000 RON
 export const PENSION_INCOME_TAX_RATE = 0.10;    // 10% income tax on amount exceeding 3,000 RON + CASS
 
-// Dynamic VPR getter function for calculations (date-aware: 81 RON in 2026 -> 87 RON on 2027-01-01)
+// Dynamic VPR getter function for calculations
 export const getReferenceValue = (now: Date = new Date()): number => {
   return getCurrentVPR(now);
 };
@@ -127,7 +123,7 @@ export interface PensionCalculationOptions {
   gender?: Gender;
   contributesToPillarII?: boolean;
   childrenCount?: number;
-  /** Optional evaluation date (defaults to current date; switches to 2027 VPR/social floor on 2027-01-01). */
+  /** Optional evaluation date (defaults to current date). */
   asOfDate?: Date;
   /** Internal flag: pre-360/2023 historical law regimes used multiplicative working-condition bonuses. */
   useMultiplicativeConditions?: boolean;
@@ -396,14 +392,14 @@ export function stageEligibilityYears(periods: ContributionPeriod[]): number {
   return measureInclusiveYears(qualifying);
 }
 
-function calculateCurrentAge(birthDate: string): number {
+function calculateCurrentAge(birthDate: string, asOf = new Date()): number {
   const parts = parseIsoDateParts(birthDate);
   if (!parts) return 0;
-  const today = new Date();
-  let age = today.getFullYear() - parts.year;
+  const today = parseIsoDateParts(romanianDate(asOf))!;
+  let age = today.year - parts.year;
   if (
-    today.getMonth() < parts.month ||
-    (today.getMonth() === parts.month && today.getDate() < parts.day)
+    today.month < parts.month ||
+    (today.month === parts.month && today.day < parts.day)
   ) {
     age--;
   }
@@ -506,7 +502,8 @@ export const calculateMonthlyPension = (
     eligibilityYears,
   } = accumulatedPoints(contributionPeriods, { contributesToPillarII });
 
-  const currentAge = calculateCurrentAge(birthDate);
+  const asOf = options.asOfDate ?? new Date();
+  const currentAge = calculateCurrentAge(birthDate, asOf);
   const schedule = getStandardRetirementSchedule(birthDate, gender);
 
   const hasCompleteStage = eligibilityYears >= schedule.completeContributionDecimal;
@@ -559,7 +556,6 @@ export const calculateMonthlyPension = (
   }
 
   // Art. 83(2): Fractions of a leu round up in favor of the pensioner
-  const asOf = options.asOfDate ?? new Date();
   const vpr = getReferenceValue(asOf);
   const minimumSocialPension = getMinimumSocialPension(asOf);
   const monthlyPension = totalPoints > 0 ? Math.ceil(totalPoints * vpr) : 0;
@@ -635,7 +631,8 @@ export const calculateMonthlyPensionWithLawVersion = (
     },
   });
 
-  const currentAge = calculateCurrentAge(birthDate);
+  const asOf = options.asOfDate ?? new Date();
+  const currentAge = calculateCurrentAge(birthDate, asOf);
   const schedule = lawParams.additiveWorkingConditionBonus
     ? getStandardRetirementSchedule(birthDate, gender)
     : {
@@ -699,7 +696,6 @@ export const calculateMonthlyPensionWithLawVersion = (
     };
   }
 
-  const asOf = options.asOfDate ?? new Date();
   const minimumSocialPension = getMinimumSocialPension(asOf);
   const rawPension = totalPoints * lawParams.vprValue;
   const monthlyPension = lawParams.additiveWorkingConditionBonus
@@ -949,9 +945,10 @@ export const calculateSpecialRetirementEligibility = (
   contributionPeriods: ContributionPeriod[],
   birthDate: string,
   totalContributiveYears: number,
-  options: { gender?: Gender; childrenCount?: number } = {}
+  options: { gender?: Gender; childrenCount?: number; asOfDate?: Date } = {}
 ): SpecialRetirementAnalysis => {
-  const currentAge = calculateCurrentAge(birthDate);
+  const asOf = options.asOfDate ?? new Date();
+  const currentAge = calculateCurrentAge(birthDate, asOf);
   const schedule = getStandardRetirementSchedule(birthDate, options.gender);
   const meetsCompleteContribution = totalContributiveYears >= schedule.completeContributionDecimal;
 

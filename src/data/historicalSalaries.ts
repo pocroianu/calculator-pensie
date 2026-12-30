@@ -1,26 +1,31 @@
 /**
- * Official historical average gross salaries in Romania (1938 – 2026)
+ * Official historical average gross salaries in Romania (1938 – 2027)
  *
  * Legal basis (Legea nr. 360/2023):
  * - 1938 – 1990 (Anexa nr. 7): Official INS annual average gross salaries
  * - 1991-01 – 2024-08 (Art. 142(1) & Anexa nr. 7): Official INS monthly realized gross average salaries
  * - 2024-09 onwards (Art. 85(7)): Average gross salary used to substantiate the state social insurance budget
- *   (2024: 7,567 RON - Legea 422/2023; 2025: 8,620 RON - Legea 10/2025; 2026: 9,192 RON - Legea 44/2026)
+ *   (2024: 7,567 RON - Legea 422/2023; 2025: 8,620 RON - Legea 10/2025; 2026: 9,192 RON - Legea 44/2026; 2027: 9,649 RON - Legea 247/2026)
  *
  * Currency note: All pre-2005 ROL values are converted to RON (1 RON = 10,000 ROL, redenomination of July 1, 2005).
  */
 
+import { BUDGET_RATES, rateAt, romanianDate } from './pensionRates';
 import { pensionCache } from '../utils/memoization';
 
 export interface HistoricalSalaryData {
   [year: number]: number;
 }
 
+export const SOCIAL_INSURANCE_BUDGET_SALARIES: HistoricalSalaryData = Object.fromEntries(
+  BUDGET_RATES.map(rate => [rate.effectiveDate.slice(0, 4), rate.value])
+);
+
 /**
  * Official annual average gross salaries in Romania (in RON).
  * 1938–1990: Anexa 7 / INS annual series (converted to RON).
  * 1991–2023: Annual mean of INS official monthly gross series (converted to RON pre-2005).
- * 2024–2026: Annual social insurance budget gross average (CNPP Art. 85(7)).
+ * 2024–2027: Annual social insurance budget gross average (CNPP Art. 85(7)).
  */
 export const HISTORICAL_AVERAGE_SALARIES: HistoricalSalaryData = {
   1938: 0.0168,
@@ -101,10 +106,7 @@ export const HISTORICAL_AVERAGE_SALARIES: HistoricalSalaryData = {
   2021: 5779,
   2022: 6430,
   2023: 7364,
-  2024: 7567,
-  2025: 8620,
-  2026: 9192,
-  2027: 9649,
+  ...SOCIAL_INSURANCE_BUDGET_SALARIES,
 };
 
 /**
@@ -149,24 +151,9 @@ export const MONTHLY_INS_GROSS_SALARIES: Record<number, readonly number[]> = {
   2024: [7976, 7990, 8502, 8532, 8355, 8480, 8580, 8443, 8553, 8612, 8825, 9251],
 };
 
-/**
- * Average gross salary used for the state social insurance budget (Art. 85(7), effective 2024-09-01).
- */
-export const SOCIAL_INSURANCE_BUDGET_SALARIES: HistoricalSalaryData = {
-  2024: 7567, // Legea nr. 422/2023
-  2025: 8620, // Legea nr. 10/2025
-  2026: 9192, // Legea nr. 44/2026
-  2027: 9649, // Proiect lege buget asigurări sociale de stat 2027
-};
-
-/**
- * The current (latest) official average gross salary (date-aware: 9,192 in 2026, 9,649 from 2027).
- * Used as fallback for future dates beyond available data.
- */
+/** Nominal budget rate in force on the requested date, distinct from monthly scoring. */
 export const getCurrentAverageSalary = (now: Date = new Date()): number =>
-  now.getTime() >= Date.UTC(2027, 0, 1)
-    ? SOCIAL_INSURANCE_BUDGET_SALARIES[2027]
-    : SOCIAL_INSURANCE_BUDGET_SALARIES[2026];
+  rateAt(BUDGET_RATES, romanianDate(now)).value;
 
 export const CURRENT_AVERAGE_SALARY = getCurrentAverageSalary();
 
@@ -313,7 +300,9 @@ export const getAverageSalaryForYear = (year: number): number => {
 export function getReferenceAverageSalaryForMonth(year: number, monthIndex0: number): number {
   // Post Legea 360/2023 effective date (1 September 2024): use annual budget law average
   if (year > 2024 || (year === 2024 && monthIndex0 >= 8)) {
-    return SOCIAL_INSURANCE_BUDGET_SALARIES[year] ?? SOCIAL_INSURANCE_BUDGET_SALARIES[2027];
+    const month = year + '-' + String(monthIndex0 + 1).padStart(2, '0');
+    const rate = BUDGET_RATES.find(entry => entry.effectiveDate.slice(0, 7) <= month)!;
+    return rate.effectiveDate.startsWith(month) ? rate.transitionMonth ?? rate.value : rate.value;
   }
 
   // 1991-01 through 2024-08: use exact INS monthly gross average

@@ -39,11 +39,11 @@ export const formatCurrency = (
 
 /**
  * Formats a number as Romanian Lei with decimals (for precise values)
- * Useful for displaying reference values like REFERENCE_VALUE_2024 (81.03 Lei)
+ * Useful for displaying reference values like a custom VPR
  *
  * @param amount - The numeric amount to format
  * @param decimalPlaces - Number of decimal places (default: 2)
- * @returns Formatted currency string with decimals (e.g., "81,03 RON")
+ * @returns Formatted currency string with decimals (e.g., "87,00 RON")
  */
 export const formatCurrencyWithDecimals = (
   amount: number,

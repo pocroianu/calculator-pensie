@@ -270,7 +270,7 @@ function getWorkingConditionBonusPercentage(
 
 ### `getAverageSalaryForYear`
 
-Retrieves the national average gross salary for a specific year.
+Retrieves the annual series for charts. For scoring use `getReferenceAverageSalaryForMonth(year, monthIndex0)`. For the nominal budget rate on a date use `getCurrentAverageSalary(date)`. See [verified rates](CALCULATION_FORMULAS.md#verified-rates).
 
 ```typescript
 function getAverageSalaryForYear(year: number): number
@@ -280,7 +280,7 @@ function getAverageSalaryForYear(year: number): number
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `year` | `number` | The year to look up (1990-2025) |
+| `year` | `number` | The year to look up (1938–2027) |
 
 #### Returns
 
@@ -288,16 +288,16 @@ The average gross monthly salary in RON for that year.
 
 #### Behavior
 
-- Returns exact value if year is in historical data (1990-2025)
-- Returns earliest available value for years before 1990
-- Returns latest available value (2025 projected) for future years
+- Returns exact value if year is in historical data (1938–2027)
+- Returns earliest available value for years before 1938
+- Returns latest available value (2027 budget, used as an estimate) for future years
 - Uses linear interpolation for any gaps in data
 
 #### Example
 
 ```typescript
 getAverageSalaryForYear(2024);  // 7567
-getAverageSalaryForYear(2000);  // 620
+getAverageSalaryForYear(2000);  // 287.66
 getAverageSalaryForYear(1995);  // 195
 ```
 
@@ -437,7 +437,7 @@ function doPeriodsOverlap(
 
 ```typescript
 // Reference point value (VPR) as of September 1, 2024
-const REFERENCE_VALUE_2024 = 81.03;  // Lei
+const REFERENCE_VALUE_2024 = 81;  // Lei
 
 // Working condition bonuses
 const GROUP_II_BONUS = 0.25;           // 25% bonus

@@ -391,7 +391,7 @@ describe('Working Conditions Calculations', () => {
 
       it('pension formula should use REFERENCE_VALUE_2024 with Art. 83(2) ceil rounding', () => {
         const period = createContributionPeriod('2000-01-01', '2019-12-31', 5000, 'normal');
-        const result = calculateMonthlyPension([period], standardBirthDate);
+        const result = calculateMonthlyPension([period], standardBirthDate, { asOfDate: new Date('2024-09-01') });
 
         const expectedPension = Math.ceil(result.details.totalPoints * REFERENCE_VALUE_2024);
         expect(result.monthlyPension).toBe(expectedPension);

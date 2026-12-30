@@ -1,3 +1,5 @@
+import { VPR_RATES, rateAt, romanianDate } from '../data/pensionRates';
+
 /**
  * VPR (Valoarea Punctului de Referință) Configuration System
  *
@@ -24,62 +26,17 @@ export interface VPRConfig {
   updatedBy?: string;
 }
 
-// Effective date when OUG nr. 59/2026 raises VPR from 81 RON to 87 RON
-export const VPR_2027_EFFECTIVE_DATE = '2027-01-01';
-export const VPR_2027_EFFECTIVE_UTC = Date.UTC(2027, 0, 1);
-
-const SYSTEM_VPR_HISTORY: VPRValue[] = [
-  {
-    year: 2027,
-    value: 87,
-    effectiveDate: '2027-01-01',
-    description: 'Majorat la 87 RON conform OUG nr. 59/2026'
-  },
-  {
-    year: 2026,
-    value: 81,
-    effectiveDate: '2026-01-01',
-    description: 'Menținut la 81 RON conform Legii nr. 141/2025'
-  },
-  {
-    year: 2025,
-    value: 81,
-    effectiveDate: '2025-01-01',
-    description: 'Menținut la 81 RON conform OUG nr. 156/2024'
-  },
-  {
-    year: 2024,
-    value: 81,
-    effectiveDate: '2024-09-01',
-    description: 'VPR stabilit prin Legea nr. 360/2023 art. 84 alin. (2) = 81 RON'
-  },
-  {
-    year: 2023,
-    value: 75.00,
-    effectiveDate: '2023-01-01',
-    description: 'Previous year reference value'
-  },
-  {
-    year: 2022,
-    value: 68.00,
-    effectiveDate: '2022-01-01',
-    description: 'Historical reference value'
-  }
-];
-
-/**
- * Build the default system VPR config for a given point in time.
- * Automatically transitions from 81 RON (2026) to 87 RON on 2027-01-01 (OUG nr. 59/2026).
- */
 export function getDefaultVPRConfig(now: Date = new Date()): VPRConfig {
-  const is2027OrLater = now.getTime() >= VPR_2027_EFFECTIVE_UTC;
+  const active = rateAt(VPR_RATES, romanianDate(now));
   return {
-    currentYear: is2027OrLater ? 2027 : 2026,
-    currentValue: is2027OrLater ? 87 : 81,
-    effectiveDate: is2027OrLater ? '2027-01-01' : '2026-01-01',
-    historicalValues: is2027OrLater
-      ? SYSTEM_VPR_HISTORY
-      : SYSTEM_VPR_HISTORY.filter(v => v.year <= 2026),
+    currentYear: Number(active.effectiveDate.slice(0, 4)),
+    currentValue: active.value,
+    effectiveDate: active.effectiveDate,
+    historicalValues: VPR_RATES
+      .filter(rate => rate.effectiveDate <= active.effectiveDate)
+      .map(({ effectiveDate, value, description }) => ({
+        year: Number(effectiveDate.slice(0, 4)), effectiveDate, value, description,
+      })),
     lastUpdated: now.toISOString(),
     updatedBy: 'system'
   };
@@ -102,7 +59,7 @@ export function getVPRConfig(now: Date = new Date()): VPRConfig {
       const config = JSON.parse(stored) as VPRConfig;
       // Validate the config has required fields
       if (config.currentYear && config.currentValue && config.effectiveDate) {
-        // Keep system-managed defaults in sync with legal effective dates (e.g. 2027-01-01 -> 87 RON)
+        // Keep system-managed defaults in sync with legal effective dates
         if (config.updatedBy === 'system') {
           return activeDefault;
         }

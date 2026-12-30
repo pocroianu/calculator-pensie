@@ -1,6 +1,6 @@
 # Romanian Pension Calculator
 
-A modern web application for calculating Romanian pensions based on the latest legislation (Law 263/2010, updated September 2024). This calculator takes into account various factors including:
+A modern web application for calculating Romanian pensions under Law 360/2023. This calculator takes into account various factors including:
 - Base contribution points
 - Multiple working conditions periods
 - Non-contributive periods (military service, university studies, etc.)
@@ -10,7 +10,7 @@ A modern web application for calculating Romanian pensions based on the latest l
 
 - **Multiple working conditions support** (Group I, Group II, Special Conditions)
 - **Non-contributive periods calculation** (military, university, child care, medical)
-- **Historical salary data** (1990-2025) for accurate point calculations
+- **Historical salary data** (1938–2027) for accurate point calculations
 - **Detailed breakdown** of pension points
 - **Visual representation** of point distribution
 - **Bilingual support** (English and Romanian)
@@ -65,13 +65,13 @@ npm run lint
 The calculator implements the Romanian pension formula effective September 1, 2024:
 
 ```
-Monthly Pension = Total Points × VPR (81.03 Lei)
+Monthly Pension = ceil(Total Points × VPR)
 
 Where:
   Total Points = Contribution Points + Stability Points + Non-Contributive Points
 ```
 
-See [Calculation Formulas](docs/CALCULATION_FORMULAS.md) for complete documentation.
+The default VPR is 81 RON through 2026 and 87 RON from January 1, 2027. Later estimates carry forward the last verified rates. See [rate sources and effective dates](docs/CALCULATION_FORMULAS.md#verified-rates) and [Calculation Formulas](docs/CALCULATION_FORMULAS.md) for complete documentation.
 
 ## Deployment
 

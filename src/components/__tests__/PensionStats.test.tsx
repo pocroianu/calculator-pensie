@@ -114,6 +114,21 @@ describe('PensionStats', () => {
     window.location.hash = '';
   });
 
+  it('flags projected rates only after the verified period ends in Romania', () => {
+    jest.useFakeTimers();
+    try {
+      jest.setSystemTime(new Date('2027-12-31T21:59:59Z'));
+      const props = { pensionDetails: createDefaultPensionDetails({ monthlyPension: 2000 }), inputs: createDefaultInputs() };
+      const { rerender } = render(<PensionStats {...props} />);
+      expect(screen.queryByTestId('estimated-rates')).toBeNull();
+      jest.setSystemTime(new Date('2027-12-31T22:00:00Z'));
+      rerender(<PensionStats {...props} />);
+      expect(screen.getByTestId('estimated-rates')).toBeInTheDocument();
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
   describe('Validation Status Display', () => {
     it('displays error status when there are overlapping periods', () => {
       const pensionDetails = createDefaultPensionDetails({

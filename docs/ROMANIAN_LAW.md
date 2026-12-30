@@ -213,14 +213,11 @@ Pension = Total Points × VPR (Valoarea Punctului de Referință)
 **Implementation:**
 
 ```typescript
-// VPR calculation (September 2024)
-// VPR = Old Pension Point Value / 25
-// VPR = 2,032 Lei / 25 = 81.03 Lei
-
-export const REFERENCE_VALUE_2024 = 81.03;
+// Legea 360/2023, art. 84(2), effective September 1, 2024
+export const REFERENCE_VALUE_2024 = 81;
 
 // Final calculation
-const monthlyPension = totalPoints * REFERENCE_VALUE_2024;
+const monthlyPension = Math.ceil(totalPoints * REFERENCE_VALUE_2024);
 ```
 
 ---
@@ -317,8 +314,8 @@ if (totalContributiveYears < MINIMUM_CONTRIBUTION_YEARS) {
 
 1. **New Reference Value (VPR)**
    - Replaced the old pension point value
-   - VPR = 81.03 Lei (starting September 1, 2024)
-   - Derived from: Old Value (2,032) / 25
+   - VPR = 81 Lei (starting September 1, 2024)
+   - See [verified rates and sources](CALCULATION_FORMULAS.md#verified-rates)
 
 2. **Stability Points System**
    - Age-based bonus points for long-term contributors
@@ -340,7 +337,7 @@ Before 2024:  Pension = Points × Pension Point Value
               (Point value varied, ~2,032 Lei)
 
 After Sept 2024: Pension = Points × VPR
-                 (VPR = 81.03 Lei, derived from old system)
+                 (VPR = 81 Lei, art. 84(2))
 ```
 
 ---

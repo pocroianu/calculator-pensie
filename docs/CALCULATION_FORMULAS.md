@@ -31,15 +31,24 @@ The Romanian pension system calculates monthly pensions using a point-based syst
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-### Current Reference Value (VPR)
+### Verified rates
 
-As of September 1, 2024:
+From **January 1, 2027** in Romania, [OUG 59/2026, articles 1 and 2](https://www.senat.ro/legis/PDF/2026/26L710OG.PDF?nocache=true#page=3) sets the reference value to **87 RON** and the social allowance floor to **1,375 RON**. [Law 247/2026](https://www.senat.ro/legis/lista.aspx?an_cls=2026&nr_cls=L727) was published in Monitorul Oficial 1065 on December 29, 2026. Its [article 17](https://www.ilegis.ro/oficiale/index/act/318086) sets the 2027 budget salary to **9,649 RON**.
 
-```
-VPR = Old Pension Point Value ÷ 25
-VPR = 2,032 Lei ÷ 25
-VPR = 81.03 Lei
-```
+The [CNPP VPR history](https://www.cnpp.ro/activitati-cnpp/pensii/valoarea-punctului-de-referinta/) and [2026 budget guidance](https://www.cnpp.ro/precizari-legea-bass-2026/) put the reference value at **81 RON** from September 1, 2024 through 2026. The [social allowance floor](https://www.cnpp.ro/statistici/evolutia-indemnizatiei-sociale/) is **1,281 RON** from January 1, 2024 through 2026.
+
+[Monthly contribution points](https://www.cnpp.ro/intrebari_frecvente/cum-se-calculeaza-punctajul-lunar/) use the following gross salary denominators. In transition months the pension authorities publish one weighted figure for the entire month.
+
+| Months | Denominator (RON) | Source and nominal change |
+| --- | ---: | --- |
+| Sep 2024 – Jan 2025 | 7,567 | [CNPP, January 1, 2024](https://www.cnpp.ro/indicatori-utilizati-in-sistemul-public-de-pensii-pentru-anul-2024/) |
+| Feb 2025 | 8,199 | [Brăila Prefecture](https://br.prefectura.mai.gov.ro/wp-content/uploads/sites/29/2025/03/TEMA-nr.-3-Modificari-aduse-de-Legea-bugetului-de-asigurari-sociale-pt-anul-2025-.pdf#page=1), 8 working days at 7,567 and 12 at 8,620 from February 13 |
+| Mar 2025 – Feb 2026 | 8,620 | [CNPP, prior budget rate](https://www.cnpp.ro/precizari-legea-bass-2026/) |
+| Mar 2026 | 8,672 | [Arad Pension Office](https://www.cjpensiiarad.ro/informatii2026.php), 20 working days at 8,620 and 2 at 9,192 from March 30 |
+| Apr – Dec 2026 | 9,192 | [CNPP, March 30, 2026](https://www.cnpp.ro/precizari-legea-bass-2026/) |
+| Jan – Dec 2027 | 9,649 | [Senate, Law 247/2026](https://www.senat.ro/legis/lista.aspx?an_cls=2026&nr_cls=L727) |
+
+Beyond 2027 the app carries these last rates forward **as estimates**. The earlier [CNPP budget planning note](https://www.cnpp.ro/wp-content/uploads/2026/11/Nota-de-fundamentare-propuneri-si-estimari.pdf#page=5) contains a forecast superseded by the ordinance. A manually saved VPR takes precedence. Keep proposals out of [the enacted schedules](../src/data/pensionRates.ts). To extend coverage, verify each figure and its Romanian effective date against the publishing authority, add the source and any transition-month denominator, update the coverage date and test both sides of each change.
 
 ---
 
@@ -48,11 +57,11 @@ VPR = 81.03 Lei
 ### Primary Calculation
 
 ```
-Monthly Pension = VPR × (CP + SP + NCP)
+Monthly Pension = ceil(VPR × (CP + SP + NCP))
 ```
 
 Where:
-- **VPR** = Valoarea Punctului de Referință (Reference Point Value) = 81.03 Lei
+- **VPR** = Valoarea Punctului de Referință (Reference Point Value) = 81 Lei in the examples through 2026, 87 Lei in 2027
 - **CP** = Contribution Points (Puncte de Contributivitate)
 - **SP** = Stability Points (Puncte de Stabilitate)
 - **NCP** = Non-Contributive Points (Puncte Asimilate/Necontributive)
@@ -102,39 +111,14 @@ For a period spanning multiple years:
 ```
 Total Period Points = Σ(yearly points for each year)
 
-Where yearly points = (Salary / Avg Salary for Year) × (Months in Year / 12)
+Where yearly points = sum of monthly points in that year / 12
 ```
 
 ### Historical Salary Data
 
-The calculator uses actual historical national average salaries:
+The [salary series](../src/data/historicalSalaries.ts) uses annual figures before 1991, monthly INS data through August 2024 and the [budget denominators](#verified-rates) from September 2024. Pre-redenomination values are converted at 10,000 ROL per RON.
 
-| Year | Average Salary (RON) | Year | Average Salary (RON) |
-|------|---------------------|------|---------------------|
-| 1990 | 30 | 2010 | 1,987 |
-| 1995 | 195 | 2015 | 2,555 |
-| 2000 | 620 | 2020 | 5,213 |
-| 2005 | 1,282 | 2024 | 7,567 |
-
-**Note**: Pre-2005 values have been converted from old ROL currency (1 RON = 10,000 ROL).
-
-### Example: Contribution Point Calculation
-
-Person earning 10,000 RON/month in 2024:
-
-```
-Monthly Point = 10,000 / 7,567 = 1.322
-
-Interpretation: Earning 32.2% above the national average
-```
-
-If this salary was maintained for the entire year:
-
-```
-Annual Points = 1.322 × 12 / 12 = 1.322 points
-```
-
----
+For example, a gross monthly salary of 8,672 RON in March 2026 earns one monthly point before Pillar II and working-condition adjustments.
 
 ## Working Condition Bonuses
 
@@ -326,7 +310,7 @@ Total stability = 10.00 points
 
 ```
 Total Points = 35.71 + 10.00 + 0 = 45.71 points
-Monthly Pension = 45.71 × 81.03 = 3,702.68 Lei
+Monthly Pension = ceil(45.71 × 81) = 3,703 Lei
 ```
 
 ---
@@ -376,7 +360,7 @@ Years 16-29 (ages 40-53): 14 × 1.00 = 14.00 points
 
 ```
 Total Points = 53.76 + 14.00 + 0 = 67.76 points
-Monthly Pension = 67.76 × 81.03 = 5,491.39 Lei
+Monthly Pension = ceil(67.76 × 81) = 5,489 Lei
 ```
 
 ---
@@ -420,7 +404,7 @@ Years 16-25 (ages 40-49): 10 × 1.00 = 10.00 points
 
 ```
 Total Points = 75.00 + 10.00 + 1.25 = 86.25 points
-Monthly Pension = 86.25 × 81.03 = 6,988.84 Lei
+Monthly Pension = ceil(86.25 × 81) = 6,987 Lei
 ```
 
 ---
@@ -482,7 +466,7 @@ Monthly point: 3,000 / 7,567 = 0.396 points
 
 | Factor | Value |
 |--------|-------|
-| VPR (Reference Value) | 81.03 Lei |
+| VPR (Reference Value) | 81 Lei through 2026, 87 Lei in 2027 |
 | Group II Bonus | ×1.25 |
 | Group I Bonus | ×1.50 |
 | Special Conditions Bonus | ×1.50 |
@@ -504,26 +488,3 @@ Monthly point: 3,000 / 7,567 = 0.396 points
 | University | 0.25 |
 | Child Care | 0.25 |
 | Medical | 0.20 |
-
----
-
-## Appendix: Historical Salary Table
-
-Complete historical average salary data used in calculations:
-
-| Year | Avg Salary (RON) | Year | Avg Salary (RON) | Year | Avg Salary (RON) |
-|------|------------------|------|------------------|------|------------------|
-| 1990 | 30 | 2002 | 880 | 2014 | 2,328 |
-| 1991 | 45 | 2003 | 1,020 | 2015 | 2,555 |
-| 1992 | 65 | 2004 | 1,170 | 2016 | 2,809 |
-| 1993 | 95 | 2005 | 1,282 | 2017 | 3,223 |
-| 1994 | 140 | 2006 | 1,404 | 2018 | 4,162 |
-| 1995 | 195 | 2007 | 1,612 | 2019 | 4,853 |
-| 1996 | 260 | 2008 | 1,909 | 2020 | 5,213 |
-| 1997 | 350 | 2009 | 1,945 | 2021 | 5,535 |
-| 1998 | 450 | 2010 | 1,987 | 2022 | 6,095 |
-| 1999 | 530 | 2011 | 2,058 | 2023 | 6,789 |
-| 2000 | 620 | 2012 | 2,117 | 2024 | 7,567 |
-| 2001 | 750 | 2013 | 2,223 | 2025* | 8,100 |
-
-*Projected value

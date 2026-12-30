@@ -55,7 +55,7 @@
       },
       "pensionEstimate": {
         "title": "Estimarea pensiei",
-        "description": "Aceasta arată pensia lunară și anuală estimată pe baza punctelor totale. Calculul folosește valoarea de referință din 2024 de 81.03 RON pe punct."
+        "description": "Aceasta arată pensia lunară și anuală estimată pe baza punctelor totale. VPR este 81 RON până la sfârșitul lui 2026 și 87 RON din 2027."
       },
       "complete": {
         "title": "Tur complet!",
@@ -67,7 +67,7 @@
       "questions": {
         "howCalculated": {
           "question": "Cum se calculează pensia?",
-          "answer": "Pensia se calculează folosind formula: Pensie Lunară = Total Puncte x Valoare de Referință (81.03 RON). Total Puncte include puncte de contribuție (bazate pe raportul salariului la salariul mediu), puncte de stabilitate (bazate pe anii lucrați) și puncte necontributive."
+          "answer": "Pensia se calculează folosind formula: Pensie Lunară = Total Puncte x Valoare de Referință. Total Puncte include puncte de contribuție (bazate pe raportul salariului la salariul mediu), puncte de stabilitate (bazate pe anii lucrați) și puncte necontributive."
         },
         "contributionPoints": {
           "question": "Ce sunt punctele de contribuție?",
@@ -94,8 +94,8 @@
           "answer": "Vârsta standard de pensionare în România este de 65 de ani. Aceasta este vârsta la care deveniți eligibil să primiți beneficiile complete de pensie, presupunând că ați îndeplinit cerințele minime de contribuție."
         },
         "referenceValue": {
-          "question": "Ce este valoarea punctului de pensie?",
-          "answer": "Valoarea de referință (valoarea punctului de pensie) este suma în RON pe care o valorează fiecare punct de pensie. Începând cu 2024, această valoare este de 81.03 RON. Această valoare este ajustată periodic de guvern."
+          "question": "Ce este valoarea punctului de referință?",
+          "answer": "Valoarea punctului de referință (VPR) este suma în lei pentru fiecare punct de pensie. Este de 81 RON din septembrie 2024 până în decembrie 2026 și de 87 RON din ianuarie 2027."
         }
       }
     },
@@ -110,7 +110,7 @@
       "nonContributiveType": "Tipul perioadei necontributive. Diferite tipuri câștigă rate diferite de puncte pe an.",
       "contributionPoints": "Puncte câștigate în funcție de salariul comparat cu media națională. Salariu mai mare = mai multe puncte.",
       "stabilityPoints": "Primești puncte de stabilitate după 25 de ani de contribuții. Pentru anii 26–30 primești 0,5 puncte pe an, pentru anii 31–35 câte 0,75, iar după 35 de ani câte 1 punct pe an.",
-      "totalPoints": "Suma tuturor punctelor: contribuție + stabilitate + necontributive. Înmulțită cu 81.03 RON pentru a obține pensia."
+      "totalPoints": "Suma tuturor punctelor: contribuție + stabilitate + necontributive. Înmulțită cu valoarea de referință pentru a obține pensia."
     }
   },
   "legal": {
@@ -618,6 +618,7 @@
         "netMonthly": "Net estimat (în mână)",
         "taxBreakdown": "CASS 10%: -{{cass}} · Impozit 10%: -{{tax}} (peste {{threshold}})",
         "taxExempt": "Scutit de CASS și impozit (sub plafonul de {{threshold}})",
+        "estimatedRates": "Pentru anii de după {{year}}, estimările folosesc ultimele valori verificate. Poți seta manual valoarea punctului de referință.",
         "socialIndemnityNote": "Se completează automat la indemnizația socială minimă de {{minimum}} (+{{topUp}}).",
         "pillarIINote": "Include ajustarea Pilon II (art. 85 alin. 12)"
       }
@@ -1047,7 +1048,7 @@
       "legea_19_2000": "Prima lege modernă a pensiilor care a introdus sistemul de puncte de contribuție"
     },
     "changes": {
-      "360_vpr": "A introdus VPR (valoarea punctului de referință) = 81.03 RON",
+      "360_vpr": "A introdus VPR (valoarea punctului de referință) = 81 RON",
       "360_formula": "Noua formulă de calcul: pensie lunară = total puncte x VPR",
       "360_stabilityPoints": "Sistem îmbunătățit de puncte de stabilitate cu trei niveluri",
       "360_recalculation": "Recalcularea obligatorie a tuturor pensiilor existente",
