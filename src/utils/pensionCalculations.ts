@@ -460,6 +460,10 @@ export const calculateContributionPoint = (
   return monthlyGrossSalary / averageGrossSalary;
 };
 
+// Use the mean Gregorian month only for leftover days across disconnected jobs.
+// Thirty days in a 31-day month must not qualify as a complete calendar month.
+const DAYS_PER_MONTH = 365.2425 / 12;
+
 // Count inclusive employment dates. Merge consecutive jobs before measuring
 // calendar months so a change of employer never costs a contribution day.
 export function contributiveYears(periods: ContributionPeriod[]) {
@@ -490,8 +494,7 @@ export function contributiveYears(periods: ContributionPeriod[]) {
     months += count;
     days += (end - anniversary(count)) / day;
   }
-  // Estimate residual service using 30 days per contribution month.
-  return (months * 30 + days) / 360;
+  return (months + days / DAYS_PER_MONTH) / 12;
 }
 
 const stabilityTiers = [
@@ -504,12 +507,14 @@ const stabilityTiers = [
 export function stabilityBreakdown(years: number, tiers = stabilityTiers) {
   const breakdown = tiers.map(tier => {
     const start = tier.startYear - 1;
-    const days = Math.max(0, Math.round((Math.min(years, tier.endYear) - start) * 360));
+    const yearsWorked = Math.max(0, Math.min(years, tier.endYear) - start);
+    const months = Math.floor(yearsWorked * 12 + 1e-9);
+    const days = Math.round((yearsWorked * 12 - months) * DAYS_PER_MONTH);
     const rate = tier.pointsPerYear;
-    const pointsEarned = Math.floor(days / 360) * rate
-      + Math.floor(days % 360 / 30) * Number((rate / 12).toFixed(5))
-      + (days % 30) * Number((rate / 360).toFixed(5));
-    return { ...tier, yearsWorked: days / 360, pointsEarned };
+    const pointsEarned = Math.floor(months / 12) * rate
+      + (months % 12) * Number((rate / 12).toFixed(5))
+      + days * Number((rate / 360).toFixed(5));
+    return { ...tier, yearsWorked, pointsEarned };
   });
   return { tiers: breakdown, points: breakdown.reduce((sum, tier) => sum + tier.pointsEarned, 0) };
 }

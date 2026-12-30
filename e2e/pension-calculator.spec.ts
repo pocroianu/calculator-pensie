@@ -84,17 +84,20 @@ test.describe('Pension Calculator - Complete User Workflows', () => {
       const lastPeriodIndex = await page.locator('[data-testid^="contribution-period-"]').count() - 1;
 
       await setDate(page, page.locator(`[data-testid="start-date-input-${lastPeriodIndex}"]`), '2010-01-01');
-      await setDate(page, page.locator(`[data-testid="end-date-input-${lastPeriodIndex}"]`), '2024-12-31');
+      await setDate(page, page.locator(`[data-testid="end-date-input-${lastPeriodIndex}"]`), '2024-12-30');
       await page.locator(`[data-testid="salary-input-${lastPeriodIndex}"]`).fill('8000');
 
-      // Step 4: Verify calculation results are displayed
-      await page.waitForTimeout(500);
-
-      // Check that points are calculated and displayed
+      // One day short of 15 years, only progress is available.
       await expect(page.locator('.estimate-amount')).toHaveCount(0);
       await expect(page.getByTestId('pension-blocked-message')).toBeVisible();
       await expect(page.getByRole('progressbar').or(page.getByRole('meter')).first()).toBeVisible();
       await expect(page.locator('.overview-grid')).toBeVisible();
+
+      // Both dates count, so December 31 completes the fifteenth year.
+      await setDate(page, page.getByTestId('end-date-input-' + lastPeriodIndex), '2024-12-31');
+      await expect(page.locator('.estimate-amount')).toBeVisible();
+      expect(await amount(page)).toBeGreaterThan(0);
+      await expect(page.getByTestId('pension-blocked-message')).toHaveCount(0);
     });
 
     test('should show pension amount after valid input', async ({ page }) => {

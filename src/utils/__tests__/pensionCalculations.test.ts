@@ -17,6 +17,14 @@ describe('Pension Calculations', () => {
   describe('calculateMonthlyPension', () => {
     const birthDate = '1990-01-01';
     
+    it('requires the full fifteen years including the last day', () => {
+      const job = { fromDate: '2010-01-01', toDate: '2024-12-30', monthlyGrossSalary: 8000 };
+      expect(calculateMonthlyPension([job], birthDate).monthlyPension).toBe(0);
+      const full = calculateMonthlyPension([{ ...job, toDate: '2024-12-31' }], birthDate);
+      expect(full.details.totalContributiveYears).toBe(15);
+      expect(full.monthlyPension).toBeGreaterThan(0);
+    });
+
     it('should return 0 pension when no contribution periods', () => {
       const result = calculateMonthlyPension([], birthDate);
       expect(result.monthlyPension).toBe(0);
