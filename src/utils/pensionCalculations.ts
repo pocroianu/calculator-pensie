@@ -24,22 +24,29 @@ import {
   getGroupIOrSpecialAgeReductionMonths,
   applyAgeReductions,
 } from "../data/retirementSchedule";
-import { getCurrentVPR, getVPRConfig } from "../config/vprConfig";
+import { getCurrentVPR, getVPRConfig, VPR_2027_EFFECTIVE_UTC } from "../config/vprConfig";
 import { pensionCache } from "./memoization";
 import { LawCalculationParameters } from "../types/lawVersionTypes";
 
 // Official VPR per Legea nr. 360/2023 Art. 84(2), maintained at 81 RON for 2025 (OUG 156/2024) and 2026 (Legea 141/2025)
 export const REFERENCE_VALUE_2024 = 81; // Lei
 
-// Official fiscal & social floor constants (2025–2026)
-export const MINIMUM_SOCIAL_PENSION = 1281;     // Indemnizația socială pentru pensionari (RON/month)
+// Official fiscal & social floor constants
+export const MINIMUM_SOCIAL_PENSION_2026 = 1281; // Indemnizația socială 2024–2026 (RON/month)
+export const MINIMUM_SOCIAL_PENSION_2027 = 1375; // Indemnizația socială de la 1 ianuarie 2027 (OUG nr. 59/2026)
+
+/** Active minimum social pension (1,281 RON through 2026-12-31; 1,375 RON from 2027-01-01 per OUG 59/2026). */
+export const getMinimumSocialPension = (now: Date = new Date()): number =>
+  now.getTime() >= VPR_2027_EFFECTIVE_UTC ? MINIMUM_SOCIAL_PENSION_2027 : MINIMUM_SOCIAL_PENSION_2026;
+
+export const MINIMUM_SOCIAL_PENSION = getMinimumSocialPension();
 export const PENSION_TAX_FREE_THRESHOLD = 3000; // Plafon neimpozabil & scutire CASS (RON/month)
 export const PENSION_CASS_RATE = 0.10;          // 10% CASS on amount exceeding 3,000 RON
 export const PENSION_INCOME_TAX_RATE = 0.10;    // 10% income tax on amount exceeding 3,000 RON + CASS
 
-// Dynamic VPR getter function for calculations
-export const getReferenceValue = (): number => {
-  return getCurrentVPR();
+// Dynamic VPR getter function for calculations (date-aware: 81 RON in 2026 -> 87 RON on 2027-01-01)
+export const getReferenceValue = (now: Date = new Date()): number => {
+  return getCurrentVPR(now);
 };
 
 // Get VPR configuration info for display
@@ -120,6 +127,8 @@ export interface PensionCalculationOptions {
   gender?: Gender;
   contributesToPillarII?: boolean;
   childrenCount?: number;
+  /** Optional evaluation date (defaults to current date; switches to 2027 VPR/social floor on 2027-01-01). */
+  asOfDate?: Date;
   /** Internal flag: pre-360/2023 historical law regimes used multiplicative working-condition bonuses. */
   useMultiplicativeConditions?: boolean;
 }
@@ -550,11 +559,13 @@ export const calculateMonthlyPension = (
   }
 
   // Art. 83(2): Fractions of a leu round up in favor of the pensioner
-  const vpr = getReferenceValue();
+  const asOf = options.asOfDate ?? new Date();
+  const vpr = getReferenceValue(asOf);
+  const minimumSocialPension = getMinimumSocialPension(asOf);
   const monthlyPension = totalPoints > 0 ? Math.ceil(totalPoints * vpr) : 0;
   const socialIndemnityTopUp =
-    monthlyPension > 0 && monthlyPension < MINIMUM_SOCIAL_PENSION
-      ? MINIMUM_SOCIAL_PENSION - monthlyPension
+    monthlyPension > 0 && monthlyPension < minimumSocialPension
+      ? minimumSocialPension - monthlyPension
       : 0;
   const effectiveGrossPension = monthlyPension + socialIndemnityTopUp;
   const tax = calculateNetPension(effectiveGrossPension);
@@ -688,13 +699,15 @@ export const calculateMonthlyPensionWithLawVersion = (
     };
   }
 
+  const asOf = options.asOfDate ?? new Date();
+  const minimumSocialPension = getMinimumSocialPension(asOf);
   const rawPension = totalPoints * lawParams.vprValue;
   const monthlyPension = lawParams.additiveWorkingConditionBonus
     ? Math.ceil(rawPension)
     : rawPension;
   const socialIndemnityTopUp =
-    monthlyPension > 0 && monthlyPension < MINIMUM_SOCIAL_PENSION
-      ? MINIMUM_SOCIAL_PENSION - monthlyPension
+    monthlyPension > 0 && monthlyPension < minimumSocialPension
+      ? minimumSocialPension - monthlyPension
       : 0;
   const effectiveGrossPension = monthlyPension + socialIndemnityTopUp;
   const tax = calculateNetPension(effectiveGrossPension);

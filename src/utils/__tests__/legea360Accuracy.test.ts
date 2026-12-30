@@ -6,15 +6,21 @@ import {
   calculateEarlyRetirementScenarios,
   calculateSpecialRetirementEligibility,
   getEarlyRetirementMonthlyPenaltyRate,
+  getMinimumSocialPension,
+  getReferenceValue,
   MINIMUM_SOCIAL_PENSION,
+  MINIMUM_SOCIAL_PENSION_2026,
+  MINIMUM_SOCIAL_PENSION_2027,
   PENSION_TAX_FREE_THRESHOLD,
 } from '../pensionCalculations';
 import {
   getReferenceAverageSalaryForMonth,
   getPillarIICorrectionFactor,
   calculateHistoricalContributionPoints,
+  getCurrentAverageSalary,
   SOCIAL_INSURANCE_BUDGET_SALARIES,
 } from '../../data/historicalSalaries';
+import { getDefaultVPRConfig, getVPRConfig, updateCurrentVPR, resetVPRConfig } from '../../config/vprConfig';
 import {
   getStandardRetirementSchedule,
   getChildrenAgeReductionMonths,
@@ -229,6 +235,47 @@ describe('Legea nr. 360/2023 Legal Accuracy', () => {
       const r360Normal = calculateMonthlyPensionWithLawVersion(normalPeriods, '1970-01-01', law360.parameters);
       const r360GroupI = calculateMonthlyPensionWithLawVersion(periods, '1970-01-01', law360.parameters);
       expect(r360GroupI.details.contributionPoints - r360Normal.details.contributionPoints).toBeCloseTo(10.0, 2);
+    });
+  });
+
+  describe('Automatic 2027-01-01 transition (OUG nr. 59/2026 & 2027 budget)', () => {
+    afterEach(() => {
+      localStorage.clear();
+    });
+
+    it('switches VPR (81 -> 87), minimum social pension (1,281 -> 1,375), and budget average (9,192 -> 9,649) on 2027-01-01', () => {
+      const endOf2026 = new Date('2026-12-31T23:59:59Z');
+      const startOf2027 = new Date('2027-01-01T00:00:00Z');
+
+      expect(getDefaultVPRConfig(endOf2026).currentValue).toBe(81);
+      expect(getDefaultVPRConfig(startOf2027).currentValue).toBe(87);
+      expect(getReferenceValue(endOf2026)).toBe(81);
+      expect(getReferenceValue(startOf2027)).toBe(87);
+
+      expect(getMinimumSocialPension(endOf2026)).toBe(MINIMUM_SOCIAL_PENSION_2026);
+      expect(getMinimumSocialPension(startOf2027)).toBe(MINIMUM_SOCIAL_PENSION_2027);
+
+      expect(getCurrentAverageSalary(endOf2026)).toBe(9192);
+      expect(getCurrentAverageSalary(startOf2027)).toBe(9649);
+      expect(getReferenceAverageSalaryForMonth(2027, 0)).toBe(9649);
+
+      const periods: ContributionPeriod[] = [
+        { fromDate: '2010-01-01', toDate: '2025-12-31', monthlyGrossSalary: 5000, workingCondition: 'normal' },
+      ];
+      const in2026 = calculateMonthlyPension(periods, '1970-01-01', { asOfDate: endOf2026 });
+      const in2027 = calculateMonthlyPension(periods, '1970-01-01', { asOfDate: startOf2027 });
+      expect(in2026.monthlyPension).toBe(Math.ceil(in2026.details.totalPoints * 81));
+      expect(in2027.monthlyPension).toBe(Math.ceil(in2027.details.totalPoints * 87));
+      expect(in2027.monthlyPension).toBeGreaterThan(in2026.monthlyPension);
+    });
+
+    it('preserves user-customized VPR while keeping system defaults auto-updating', () => {
+      const startOf2027 = new Date('2027-01-01T00:00:00Z');
+      resetVPRConfig();
+      expect(getVPRConfig(startOf2027).currentValue).toBe(87);
+
+      updateCurrentVPR(2026, 95, '2026-06-01', 'Custom test VPR', 'user');
+      expect(getVPRConfig(startOf2027).currentValue).toBe(95);
     });
   });
 });

@@ -5,7 +5,7 @@ import {
   RETIREMENT_AGE,
   MINIMUM_CONTRIBUTION_YEARS,
   COMPLETE_CONTRIBUTION_YEARS,
-  MINIMUM_SOCIAL_PENSION,
+  getMinimumSocialPension,
   PENSION_TAX_FREE_THRESHOLD,
   calculatePeriodPoints as computePeriodPoints,
   calculateNetPension,
@@ -282,7 +282,7 @@ const PensionStats: Preact.FC<Props> = ({
                 {socialIndemnityTopUp > 0 && (
                   <p className="estimate-social-floor" data-testid="social-indemnity-note">
                     {t('pension.stats.pensionEstimate.socialIndemnityNote', {
-                      minimum: formatCurrency(MINIMUM_SOCIAL_PENSION),
+                      minimum: formatCurrency(getMinimumSocialPension()),
                       topUp: formatCurrency(socialIndemnityTopUp),
                     })}
                   </p>

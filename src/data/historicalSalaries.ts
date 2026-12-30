@@ -104,6 +104,7 @@ export const HISTORICAL_AVERAGE_SALARIES: HistoricalSalaryData = {
   2024: 7567,
   2025: 8620,
   2026: 9192,
+  2027: 9649,
 };
 
 /**
@@ -155,13 +156,19 @@ export const SOCIAL_INSURANCE_BUDGET_SALARIES: HistoricalSalaryData = {
   2024: 7567, // Legea nr. 422/2023
   2025: 8620, // Legea nr. 10/2025
   2026: 9192, // Legea nr. 44/2026
+  2027: 9649, // Proiect lege buget asigurări sociale de stat 2027
 };
 
 /**
- * The current (latest) official average gross salary (2026 budget law).
+ * The current (latest) official average gross salary (date-aware: 9,192 in 2026, 9,649 from 2027).
  * Used as fallback for future dates beyond available data.
  */
-export const CURRENT_AVERAGE_SALARY = SOCIAL_INSURANCE_BUDGET_SALARIES[2026];
+export const getCurrentAverageSalary = (now: Date = new Date()): number =>
+  now.getTime() >= Date.UTC(2027, 0, 1)
+    ? SOCIAL_INSURANCE_BUDGET_SALARIES[2027]
+    : SOCIAL_INSURANCE_BUDGET_SALARIES[2026];
+
+export const CURRENT_AVERAGE_SALARY = getCurrentAverageSalary();
 
 const AVAILABLE_YEARS = Object.keys(HISTORICAL_AVERAGE_SALARIES)
   .map(Number)
@@ -306,7 +313,7 @@ export const getAverageSalaryForYear = (year: number): number => {
 export function getReferenceAverageSalaryForMonth(year: number, monthIndex0: number): number {
   // Post Legea 360/2023 effective date (1 September 2024): use annual budget law average
   if (year > 2024 || (year === 2024 && monthIndex0 >= 8)) {
-    return SOCIAL_INSURANCE_BUDGET_SALARIES[year] ?? CURRENT_AVERAGE_SALARY;
+    return SOCIAL_INSURANCE_BUDGET_SALARIES[year] ?? SOCIAL_INSURANCE_BUDGET_SALARIES[2027];
   }
 
   // 1991-01 through 2024-08: use exact INS monthly gross average

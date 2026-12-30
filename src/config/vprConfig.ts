@@ -24,46 +24,69 @@ export interface VPRConfig {
   updatedBy?: string;
 }
 
-// Default VPR configuration with historical values (Legea nr. 360/2023 Art. 84(2), OUG 156/2024, Legea 141/2025)
-export const DEFAULT_VPR_CONFIG: VPRConfig = {
-  currentYear: 2026,
-  currentValue: 81,
-  effectiveDate: '2026-01-01',
-  historicalValues: [
-    {
-      year: 2026,
-      value: 81,
-      effectiveDate: '2026-01-01',
-      description: 'Menținut la 81 RON conform Legii nr. 141/2025'
-    },
-    {
-      year: 2025,
-      value: 81,
-      effectiveDate: '2025-01-01',
-      description: 'Menținut la 81 RON conform OUG nr. 156/2024'
-    },
-    {
-      year: 2024,
-      value: 81,
-      effectiveDate: '2024-09-01',
-      description: 'VPR stabilit prin Legea nr. 360/2023 art. 84 alin. (2) = 81 RON'
-    },
-    {
-      year: 2023,
-      value: 75.00,
-      effectiveDate: '2023-01-01',
-      description: 'Previous year reference value'
-    },
-    {
-      year: 2022,
-      value: 68.00,
-      effectiveDate: '2022-01-01',
-      description: 'Historical reference value'
-    }
-  ],
-  lastUpdated: new Date().toISOString(),
-  updatedBy: 'system'
-};
+// Effective date when OUG nr. 59/2026 raises VPR from 81 RON to 87 RON
+export const VPR_2027_EFFECTIVE_DATE = '2027-01-01';
+export const VPR_2027_EFFECTIVE_UTC = Date.UTC(2027, 0, 1);
+
+const SYSTEM_VPR_HISTORY: VPRValue[] = [
+  {
+    year: 2027,
+    value: 87,
+    effectiveDate: '2027-01-01',
+    description: 'Majorat la 87 RON conform OUG nr. 59/2026'
+  },
+  {
+    year: 2026,
+    value: 81,
+    effectiveDate: '2026-01-01',
+    description: 'Menținut la 81 RON conform Legii nr. 141/2025'
+  },
+  {
+    year: 2025,
+    value: 81,
+    effectiveDate: '2025-01-01',
+    description: 'Menținut la 81 RON conform OUG nr. 156/2024'
+  },
+  {
+    year: 2024,
+    value: 81,
+    effectiveDate: '2024-09-01',
+    description: 'VPR stabilit prin Legea nr. 360/2023 art. 84 alin. (2) = 81 RON'
+  },
+  {
+    year: 2023,
+    value: 75.00,
+    effectiveDate: '2023-01-01',
+    description: 'Previous year reference value'
+  },
+  {
+    year: 2022,
+    value: 68.00,
+    effectiveDate: '2022-01-01',
+    description: 'Historical reference value'
+  }
+];
+
+/**
+ * Build the default system VPR config for a given point in time.
+ * Automatically transitions from 81 RON (2026) to 87 RON on 2027-01-01 (OUG nr. 59/2026).
+ */
+export function getDefaultVPRConfig(now: Date = new Date()): VPRConfig {
+  const is2027OrLater = now.getTime() >= VPR_2027_EFFECTIVE_UTC;
+  return {
+    currentYear: is2027OrLater ? 2027 : 2026,
+    currentValue: is2027OrLater ? 87 : 81,
+    effectiveDate: is2027OrLater ? '2027-01-01' : '2026-01-01',
+    historicalValues: is2027OrLater
+      ? SYSTEM_VPR_HISTORY
+      : SYSTEM_VPR_HISTORY.filter(v => v.year <= 2026),
+    lastUpdated: now.toISOString(),
+    updatedBy: 'system'
+  };
+}
+
+// Default VPR configuration evaluated at module load (kept for backward compatibility)
+export const DEFAULT_VPR_CONFIG: VPRConfig = getDefaultVPRConfig();
 
 // Storage key for VPR configuration
 export const VPR_CONFIG_STORAGE_KEY = 'vpr_config';
@@ -71,16 +94,17 @@ export const VPR_CONFIG_STORAGE_KEY = 'vpr_config';
 /**
  * Get VPR configuration from localStorage or return defaults
  */
-export function getVPRConfig(): VPRConfig {
+export function getVPRConfig(now: Date = new Date()): VPRConfig {
+  const activeDefault = getDefaultVPRConfig(now);
   try {
     const stored = localStorage.getItem(VPR_CONFIG_STORAGE_KEY);
     if (stored) {
       const config = JSON.parse(stored) as VPRConfig;
       // Validate the config has required fields
       if (config.currentYear && config.currentValue && config.effectiveDate) {
-        // Migrate untouched legacy system default (81.03) to exact legal VPR (81 RON)
-        if (config.updatedBy === 'system' && config.currentValue === 81.03) {
-          return DEFAULT_VPR_CONFIG;
+        // Keep system-managed defaults in sync with legal effective dates (e.g. 2027-01-01 -> 87 RON)
+        if (config.updatedBy === 'system') {
+          return activeDefault;
         }
         return config;
       }
@@ -88,7 +112,7 @@ export function getVPRConfig(): VPRConfig {
   } catch (error) {
     console.error('Error reading VPR config from localStorage:', error);
   }
-  return DEFAULT_VPR_CONFIG;
+  return activeDefault;
 }
 
 /**
@@ -182,16 +206,17 @@ export function getVPRForYear(year: number): number {
 /**
  * Get the current VPR value
  */
-export function getCurrentVPR(): number {
-  return getVPRConfig().currentValue;
+export function getCurrentVPR(now: Date = new Date()): number {
+  return getVPRConfig(now).currentValue;
 }
 
 /**
  * Reset VPR configuration to defaults
  */
 export function resetVPRConfig(): VPRConfig {
-  saveVPRConfig(DEFAULT_VPR_CONFIG);
-  return DEFAULT_VPR_CONFIG;
+  const defaults = getDefaultVPRConfig();
+  saveVPRConfig(defaults);
+  return defaults;
 }
 
 /**
