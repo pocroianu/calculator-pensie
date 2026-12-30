@@ -5,6 +5,7 @@
 // - specialConditions: Special conditions - 50% bonus (hazardous/special circumstances)
 export type WorkingCondition = 'normal' | 'groupII' | 'groupI' | 'specialConditions';
 export type NonContributivePeriodType = 'military' | 'university' | 'childCare' | 'medical' | '';
+export type Gender = 'unspecified' | 'female' | 'male';
 
 export interface ContributionPeriod {
   fromDate: string;
@@ -19,6 +20,22 @@ export interface PensionInputs {
   birthDate: string;
   retirementYear: number;
   contributionPeriods: ContributionPeriod[];
+  /** Optional gender for Anexa nr. 5 phased retirement age & Art. 51 mothers' reduction. */
+  gender?: Gender;
+  /** Optional Pillar II participation for Art. 85(12) Pillar I point adjustment (from May 2008). */
+  contributesToPillarII?: boolean;
+  /** Number of children raised (women, Art. 51: 6 months reduction per child, max 3y 6m). */
+  childrenCount?: number;
+}
+
+export interface PensionTaxBreakdown {
+  grossMonthly: number;
+  cass: number;
+  taxableAmount: number;
+  incomeTax: number;
+  netMonthly: number;
+  netYearly: number;
+  taxFreeThreshold: number;
 }
 
 export interface PensionDetails {
@@ -27,7 +44,30 @@ export interface PensionDetails {
   nonContributivePoints: number;
   totalPoints: number;
   totalContributiveYears?: number;
+  /** Paid contributive years plus childCare assimilated years (Art. 47(4) stage eligibility). */
+  eligibilityYears?: number;
   monthlyPension: number;
+  /** Monthly pension after CASS and income tax (above 3,000 RON threshold). */
+  netMonthlyPension?: number;
+  netYearlyPension?: number;
+  cassDeduction?: number;
+  incomeTaxDeduction?: number;
+  /** Top-up from state budget when contributory pension falls below indemnizația socială (1,281 RON). */
+  socialIndemnityTopUp?: number;
+  /** Effective gross monthly payout (including minimum social pension floor when applicable). */
+  effectiveGrossPension?: number;
+  /** Standard retirement age from Anexa nr. 5. */
+  standardRetirementAgeYears?: number;
+  standardRetirementAgeMonths?: number;
+  /** Effective retirement age after Art. 51 children reduction (when eligible). */
+  effectiveRetirementAgeYears?: number;
+  effectiveRetirementAgeMonths?: number;
+  childrenAgeReductionMonths?: number;
+  /** Complete & minimum contribution stages from Anexa nr. 5. */
+  completeContributionYears?: number;
+  completeContributionMonths?: number;
+  minimumContributionYears?: number;
+  pillarIIApplied?: boolean;
   currentAge?: number;
   yearsUntilRetirement?: number;
   error?: string;
@@ -83,10 +123,15 @@ export interface EarlyRetirementScenario {
 
 export interface EarlyRetirementAnalysis {
   standardRetirementAge: number;
+  standardRetirementAgeMonths?: number;
   standardMonthlyPension: number;
   standardYearlyPension: number;
   minimumEarlyRetirementAge: number;
-  penaltyPerYearEarly: number;  // Penalty percentage per year of early retirement
+  penaltyPerYearEarly: number;  // Annual penalty percentage (monthlyRate * 12)
+  monthlyPenaltyRate?: number;  // Art. 58 Table 4 monthly rate (0.20% - 0.40%, or 0% under Art. 56)
+  isPenaltyFree?: boolean;      // True under Art. 56 when >= 5 years past complete stage
+  excessYearsOverComplete?: number;
+  completeContributionYears?: number;
   scenarios: EarlyRetirementScenario[];
   currentAge: number;
   canRetireEarly: boolean;
@@ -109,9 +154,12 @@ export interface SpecialRetirementEligibility {
   meetsMinimumYearsRequirement: boolean;
   currentAge: number;
   eligibleRetirementAge: number;
+  eligibleRetirementAgeYears?: number;
+  eligibleRetirementAgeMonths?: number;
+  ageReductionMonths?: number;
   yearsUntilEligibility: number;
   isCurrentlyEligible: boolean;
-  meetsMinimumContribution: boolean;   // Has at least 15 years total contribution
+  meetsMinimumContribution: boolean;   // Has at least minimum/complete contribution stage
 }
 
 export interface SpecialRetirementAnalysis {

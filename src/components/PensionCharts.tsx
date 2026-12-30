@@ -9,10 +9,11 @@ import CumulativePointsChart from './CumulativePointsChart';
 interface Props {
   contributionPeriods: ContributionPeriod[];
   birthDate: string;
+  contributesToPillarII?: boolean;
   className?: string;
 }
 
-const PensionCharts: Preact.FC<Props> = ({ contributionPeriods, birthDate, className = '' }) => {
+const PensionCharts: Preact.FC<Props> = ({ contributionPeriods, birthDate, contributesToPillarII = false, className = '' }) => {
   const { t, i18n } = useTranslation();
 
   // Calculate data for the contribution type breakdown
@@ -80,7 +81,11 @@ const PensionCharts: Preact.FC<Props> = ({ contributionPeriods, birthDate, class
   return (
     <div className={`chart-stack space-y-6 ${className}`}>
       {/* Cumulative Points Accumulation Chart - Line chart showing points growth over time */}
-      <CumulativePointsChart contributionPeriods={contributionPeriods} birthDate={birthDate} />
+      <CumulativePointsChart
+        contributionPeriods={contributionPeriods}
+        birthDate={birthDate}
+        contributesToPillarII={contributesToPillarII}
+      />
 
       {/* Salary History Chart - Line chart comparing salary to national average */}
       <SalaryHistoryChart contributionPeriods={contributionPeriods} />

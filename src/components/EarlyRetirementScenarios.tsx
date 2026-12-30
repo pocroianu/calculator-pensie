@@ -1,7 +1,7 @@
 import Preact, { useState, useMemo } from 'preact/compat';
 import { Calendar, TrendingDown, AlertCircle, ChevronDown, ChevronUp, Clock } from 'lucide-preact';
 import { useTranslation } from '../i18n/useTranslation';
-import { EarlyRetirementAnalysis } from '../types/pensionTypes';
+import { EarlyRetirementAnalysis, Gender } from '../types/pensionTypes';
 import { calculateEarlyRetirementScenarios } from '../utils/pensionCalculations';
 import { formatCurrency, formatPercentage } from '../utils/formatters';
 
@@ -9,20 +9,24 @@ interface Props {
   monthlyPension: number;
   currentAge: number;
   totalContributiveYears: number;
+  birthDate?: string;
+  gender?: Gender;
 }
 
 const EarlyRetirementScenarios: Preact.FC<Props> = ({
   monthlyPension,
   currentAge,
-  totalContributiveYears
+  totalContributiveYears,
+  birthDate,
+  gender,
 }) => {
   const { t } = useTranslation();
   const [isExpanded, setIsExpanded] = useState(false);
 
-  // Calculate early retirement scenarios
+  // Calculate early retirement scenarios per Legea nr. 360/2023 Art. 56 & Art. 58 Table 4
   const analysis: EarlyRetirementAnalysis = useMemo(() => {
-    return calculateEarlyRetirementScenarios(monthlyPension, currentAge, totalContributiveYears);
-  }, [monthlyPension, currentAge, totalContributiveYears]);
+    return calculateEarlyRetirementScenarios(monthlyPension, currentAge, totalContributiveYears, { birthDate, gender });
+  }, [monthlyPension, currentAge, totalContributiveYears, birthDate, gender]);
 
   // Don't render if no pension calculated yet
   if (monthlyPension <= 0) {
@@ -93,7 +97,7 @@ const EarlyRetirementScenarios: Preact.FC<Props> = ({
                   <p className="font-medium">{t('pension.earlyRetirement.eligibilityRequired')}</p>
                   <p className="mt-1">
                     {t('pension.earlyRetirement.completeContributionRequired', {
-                      required: 35,
+                      required: analysis.completeContributionYears ?? 35,
                       current: Math.round(totalContributiveYears)
                     })}
                   </p>

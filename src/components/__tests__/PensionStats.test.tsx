@@ -62,17 +62,21 @@ jest.mock('../../i18n/useTranslation', () => ({
 }));
 
 // Mock historicalSalaries
-jest.mock('../../data/historicalSalaries', () => ({
-  calculateHistoricalContributionPoints: jest.fn().mockImplementation(
-    (salary: number, fromDate: string, toDate: string) => {
-      // Simple mock calculation: years * (salary / 7000)
-      const years = (new Date(toDate).getTime() - new Date(fromDate).getTime()) / (1000 * 60 * 60 * 24 * 365.25);
-      return years * (salary / 7000);
-    }
-  ),
-  getAverageSalaryForYear: jest.fn().mockReturnValue(7000),
-  CURRENT_AVERAGE_SALARY: 7000,
-}));
+jest.mock('../../data/historicalSalaries', () => {
+  const actual = jest.requireActual('../../data/historicalSalaries');
+  return {
+    ...actual,
+    calculateHistoricalContributionPoints: jest.fn().mockImplementation(
+      (salary: number, fromDate: string, toDate: string) => {
+        // Simple mock calculation: years * (salary / 7000)
+        const years = (new Date(toDate).getTime() - new Date(fromDate).getTime()) / (1000 * 60 * 60 * 24 * 365.25);
+        return years * (salary / 7000);
+      }
+    ),
+    getAverageSalaryForYear: jest.fn().mockReturnValue(7000),
+    CURRENT_AVERAGE_SALARY: 7000,
+  };
+});
 
 describe('PensionStats', () => {
   // Helper function to create default props

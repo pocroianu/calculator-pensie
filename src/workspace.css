@@ -81,6 +81,10 @@
 .step-text { margin: -6px 0 18px; line-height: 1.5; color: var(--muted) }
 .about-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px 16px; align-items: start }
 .about-fields > .field-hint { grid-column: 1 / -1; margin: 0 }
+.personal-extras { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-top: 6px; padding-top: 16px; border-top: 1px solid var(--rule) }
+.personal-extras fieldset { min-width: 0 }
+.personal-extras legend { margin-bottom: 8px }
+.personal-extras-full { grid-column: 1 / -1 }
 .field-label { display: flex; align-items: center; gap: 8px; min-height: 26px; margin-bottom: 6px }
 .input-stack :is(label,legend) { font-size: .9375rem; font-weight: 550 }
 .period-content label { display: block; margin-bottom: 6px }
@@ -157,6 +161,11 @@
 .estimate-year { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 16px }
 .estimate-year strong { color: var(--pui-result-ink); font-size: 1.1rem; font-weight: 600 }
 .estimate-kind { margin-top: 6px; font-size: .9rem; color: var(--pui-result-muted) }
+.estimate-net { margin-top: 14px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--pui-result-ink) 16%, transparent) }
+.estimate-net-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; color: var(--pui-result-muted); font-size: .95rem }
+.estimate-net-row strong { color: var(--pui-result-ink); font-size: 1.2rem; font-weight: 650 }
+.estimate-tax-detail { margin-top: 4px; font-size: .82rem; color: var(--pui-result-muted) }
+.estimate-social-floor { margin-top: 8px; padding: 6px 10px; border-radius: 8px; background: color-mix(in srgb, var(--pui-result-ink) 10%, transparent); font-size: .85rem; color: var(--pui-result-ink) }
 .estimate-blocked { max-width: 26ch; margin: 22px 0 8px; font-size: 1.3rem; font-weight: 550; line-height: 1.35; letter-spacing: -.015em }
 .estimate-body { display: grid; gap: 10px; padding: 20px 26px }
 .stage { padding-bottom: 6px }
@@ -239,7 +248,7 @@
   .welcome-needs { padding: 22px 20px }
   .sample-banner { flex-direction: column; align-items: stretch }
   .planner .step-card { padding: 18px 16px }
-  .about-fields, .overview-grid, .progress-grid { grid-template-columns: minmax(0,1fr) }
+  .about-fields, .personal-extras, .overview-grid, .progress-grid { grid-template-columns: minmax(0,1fr) }
   .period-toggle { padding: 12px 10px; gap: 10px }
   .period-content { padding-inline: 12px }
   .advanced { padding-inline: 16px }

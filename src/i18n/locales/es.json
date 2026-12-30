@@ -106,7 +106,7 @@
       "startDate": "La fecha de inicio de este período de empleo o no contributivo.",
       "endDate": "La fecha de finalización de este período de empleo o no contributivo.",
       "company": "Opcional: El nombre de la empresa u organización donde trabajó.",
-      "workingCondition": "Seleccione las condiciones de trabajo para este período. Las condiciones especiales otorgan puntos de bonificación: Grupa II +25%, Grupa I +50%, Especiales +50%.",
+      "workingCondition": "Según el art. 88 de la Ley 360/2023, Grupo II / condiciones difíciles añade +0,25 puntos/mes (+0,25/año) y Grupo I / condiciones especiales añade +0,50 puntos/mes (+0,50/año), más reducción de edad (Art. 48).",
       "nonContributiveType": "El tipo de período no contributivo. Diferentes tipos generan diferentes tasas de puntos por año.",
       "contributionPoints": "Puntos ganados en base a su salario comparado con el promedio nacional. Mayor salario = más puntos.",
       "stabilityPoints": "Tras 25 años cotizados, se obtienen 0,5 puntos anuales del año 26 al 30, 0,75 del 31 al 35 y 1 punto por año a partir del 36.",
@@ -251,7 +251,8 @@
     "nextMonth": "Mes siguiente",
     "swipeToNavigate": "Deslice izquierda/derecha para cambiar de mes",
     "swipeToDelete": "Deslice a la izquierda en un período para eliminarlo",
-    "loading": "Cargando..."
+    "loading": "Cargando...",
+    "yearShort": "año"
   },
   "nav": {
     "quickActions": "Acciones rápidas"
@@ -460,7 +461,25 @@
       "title": "Información Personal",
       "birthDate": "Fecha de Nacimiento",
       "plannedRetirementYear": "Año Planificado de Jubilación",
-      "use2061": "Usar {{year}}"
+      "use2061": "Usar {{year}}",
+      "gender": {
+        "label": "Sexo (Anexo 5)",
+        "unspecified": "Sin especificar",
+        "female": "Mujer",
+        "male": "Hombre",
+        "hint": "Para las mujeres, la edad estándar y el periodo completo aumentan gradualmente hasta 2035 (Anexo 5)."
+      },
+      "pillarII": {
+        "label": "Pilar II (pensión privada obligatoria)",
+        "no": "No",
+        "yes": "Sí (Pilar II)",
+        "hint": "Según el art. 85(12), la cuota destinada al Pilar II (4,75 % del 25 % de CAS) reduce proporcionalmente los puntos del Pilar I desde mayo de 2008.",
+        "mandatoryHint": "Obligatorio para nacidos desde 1973: reduce los puntos del Pilar I en un 19 % desde 2024 (el 4,75 % va a tu fondo privado)."
+      },
+      "children": {
+        "label": "Hijos criados (Art. 51)",
+        "hint": "Con el periodo completo de cotización, la edad estándar se reduce 6 meses por hijo (hasta 3 años y 6 meses con 7+ hijos)."
+      }
     },
     "contributionPeriods": {
       "title": "Períodos de Contribución",
@@ -557,7 +576,8 @@
         "title": "Cronología",
         "currentAge": "Edad Actual",
         "retirementAge": "Edad de Jubilación",
-        "years": "años"
+        "years": "años",
+        "yearsAndMonths": "{{years}} años, {{months}} meses"
       },
       "contributionProgress": {
         "title": "Progreso de Contribución",
@@ -588,7 +608,12 @@
         "standardAge": "Edad ordinaria",
         "basedOn": "Basado en {{points}} puntos totales",
         "formula": "Basado en la fórmula de cálculo de pensión rumana de 2024",
-        "completeMinimum": "Complete el período mínimo de contribución para ver su pensión estimada"
+        "completeMinimum": "Complete el período mínimo de contribución para ver su pensión estimada",
+        "netMonthly": "Neto estimado (en mano)",
+        "taxBreakdown": "CASS 10%: -{{cass}} · IRPF 10%: -{{tax}} (sobre {{threshold}})",
+        "taxExempt": "Exento de CASS e impuesto sobre la renta (bajo {{threshold}})",
+        "socialIndemnityNote": "Se complementa hasta la pensión social mínima de {{minimum}} (+{{topUp}}).",
+        "pillarIINote": "Incluye ajuste Pilar II (Art. 85(12))"
       }
     },
     "gapAnalysis": {

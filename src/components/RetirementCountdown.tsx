@@ -2,12 +2,14 @@ import Preact, { useMemo } from 'preact/compat';
 import { Timer, Target, Award, CalendarDays, TrendingUp, PartyPopper } from 'lucide-preact';
 import { useTranslation } from '../i18n/useTranslation';
 import { formatPercentage } from '../utils/formatters';
-import { differenceInDays, differenceInMonths, differenceInYears, addYears } from 'date-fns';
+import { differenceInDays, differenceInMonths, differenceInYears, addYears, addMonths } from 'date-fns';
 import { RETIREMENT_AGE } from '../utils/pensionCalculations';
 
 interface Props {
   birthDate: string;
   currentAge: number;
+  retirementAgeYears?: number;
+  retirementAgeMonths?: number;
 }
 
 interface CountdownTime {
@@ -25,7 +27,11 @@ interface Milestone {
   reached: boolean;
 }
 
-const RetirementCountdown: Preact.FC<Props> = ({ birthDate }) => {
+const RetirementCountdown: Preact.FC<Props> = ({
+  birthDate,
+  retirementAgeYears = RETIREMENT_AGE,
+  retirementAgeMonths = 0,
+}) => {
   const { t } = useTranslation();
 
   const countdown = useMemo((): CountdownTime | null => {
@@ -34,8 +40,8 @@ const RetirementCountdown: Preact.FC<Props> = ({ birthDate }) => {
     const today = new Date();
     const birth = new Date(birthDate);
 
-    // Calculate retirement date (birthDate + RETIREMENT_AGE years)
-    const retirementDate = addYears(birth, RETIREMENT_AGE);
+    // Calculate retirement date using Anexa 5 / effective retirement age
+    const retirementDate = addMonths(addYears(birth, retirementAgeYears), retirementAgeMonths);
 
     // If already retired
     if (today >= retirementDate) {
@@ -61,14 +67,14 @@ const RetirementCountdown: Preact.FC<Props> = ({ birthDate }) => {
       days,
       totalDays
     };
-  }, [birthDate]);
+  }, [birthDate, retirementAgeYears, retirementAgeMonths]);
 
   const progressPercentage = useMemo(() => {
     if (!birthDate) return 0;
 
     const birth = new Date(birthDate);
     const today = new Date();
-    const retirementDate = addYears(birth, RETIREMENT_AGE);
+    const retirementDate = addMonths(addYears(birth, retirementAgeYears), retirementAgeMonths);
 
     // Career span from 18 years old to retirement
     const careerStartDate = addYears(birth, 18);
@@ -79,7 +85,7 @@ const RetirementCountdown: Preact.FC<Props> = ({ birthDate }) => {
     if (daysWorked >= totalCareerDays) return 100;
 
     return Math.min(100, Math.max(0, (daysWorked / totalCareerDays) * 100));
-  }, [birthDate]);
+  }, [birthDate, retirementAgeYears, retirementAgeMonths]);
 
   const milestones = useMemo((): Milestone[] => {
     const yearsRemaining = countdown?.years ?? 0;

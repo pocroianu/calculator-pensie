@@ -106,7 +106,7 @@
       "startDate": "The start date of this employment or non-contributive period.",
       "endDate": "The end date of this employment or non-contributive period.",
       "company": "Optional: The name of the company or organization where you worked.",
-      "workingCondition": "Select the working conditions for this period. Special conditions grant bonus points: Group II +25%, Group I +50%, Special +50%.",
+      "workingCondition": "Under Art. 88 of Law 360/2023, Group II / difficult conditions add +0.25 points/month (+0.25/yr), and Group I / special conditions add +0.50 points/month (+0.50/yr), plus retirement age reduction (Art. 48).",
       "nonContributiveType": "The type of non-contributive period. Different types earn different point rates per year.",
       "contributionPoints": "Points earned based on your salary compared to the national average. Higher salary = more points.",
       "stabilityPoints": "Stability points start after 25 years of contributions. Years 26–30 earn 0.5 points per year, years 31–35 earn 0.75, and each year after 35 earns 1 point.",
@@ -251,7 +251,8 @@
     "nextMonth": "Next month",
     "swipeToNavigate": "Swipe left/right to change month",
     "swipeToDelete": "Swipe left on a period to delete",
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "yearShort": "yr"
   },
   "nav": {
     "quickActions": "Quick actions"
@@ -466,7 +467,25 @@
       "title": "About you",
       "birthDate": "Date of birth",
       "plannedRetirementYear": "Year you want to retire",
-      "use2061": "Use {{year}}"
+      "use2061": "Use {{year}}",
+      "gender": {
+        "label": "Gender (Annex 5)",
+        "unspecified": "Unspecified",
+        "female": "Female",
+        "male": "Male",
+        "hint": "For women, standard retirement age and complete stage phase up gradually until 2035 (Annex 5)."
+      },
+      "pillarII": {
+        "label": "Pillar II (mandatory private pension)",
+        "no": "No",
+        "yes": "Yes (Pillar II)",
+        "hint": "Under Art. 85(12), the Pillar II share (4.75% of the 25% CAS) proportionally reduces Pillar I points from May 2008 onwards.",
+        "mandatoryHint": "Mandatory if born in 1973 or later: reduces Pillar I points by 19% from 2024 (4.75% goes into your private Pillar II fund)."
+      },
+      "children": {
+        "label": "Children raised (Art. 51)",
+        "hint": "With a complete contribution stage, standard retirement age is reduced by 6 months per child (up to 3 years 6 months for 7+ children)."
+      }
     },
     "contributionPeriods": {
       "title": "Where and when you worked",
@@ -563,7 +582,8 @@
         "title": "Age and years worked",
         "currentAge": "Your age",
         "retirementAge": "Retirement age",
-        "years": "years"
+        "years": "years",
+        "yearsAndMonths": "{{years}} years, {{months}} months"
       },
       "contributionProgress": {
         "title": "Years worked",
@@ -594,7 +614,12 @@
         "standardAge": "Standard age",
         "basedOn": "Based on {{points}} total points",
         "formula": "Your monthly pension is your points multiplied by the value of one point.",
-        "completeMinimum": "You need at least 15 years of work to see an amount"
+        "completeMinimum": "You need at least 15 years of work to see an amount",
+        "netMonthly": "Estimated net (take-home)",
+        "taxBreakdown": "CASS 10%: -{{cass}} · Income tax 10%: -{{tax}} (above {{threshold}})",
+        "taxExempt": "Exempt from CASS and income tax (within the {{threshold}} threshold)",
+        "socialIndemnityNote": "Topped up to the minimum social pension of {{minimum}} (+{{topUp}}).",
+        "pillarIINote": "Includes Pillar II adjustment (Art. 85(12))"
       }
     },
     "gapAnalysis": {

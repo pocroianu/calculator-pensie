@@ -248,7 +248,14 @@ export class ComputationCache<K, V> {
 class PensionCalculationCache {
   private static instance: PensionCalculationCache;
 
-  readonly historicalPoints: ComputationCache<{ salary: number; from: string; to: string }, number>;
+  readonly historicalPoints: ComputationCache<{
+    salary: number;
+    from: string;
+    to: string;
+    pillarII?: boolean;
+    additive?: number;
+    multiplicative?: number;
+  }, number>;
   readonly stabilityPoints: ComputationCache<{ periodsHash: string; birthDate: string }, number>;
   readonly periodPoints: ComputationCache<string, number>;
   readonly averageSalaries: Map<number, number>;

@@ -34,9 +34,9 @@ const PERIOD_TYPES = [
 
 const WORKING_CONDITIONS = [
   { value: 'normal', bonus: '' },
-  { value: 'groupII', bonus: '+25%' },
-  { value: 'groupI', bonus: '+50%' },
-  { value: 'specialConditions', bonus: '+50%' },
+  { value: 'groupII', bonus: '+0,25/an' },
+  { value: 'groupI', bonus: '+0,50/an' },
+  { value: 'specialConditions', bonus: '+0,50/an' },
 ] as const;
 
 // Quick duration presets. The labels double as stable test ids.

@@ -106,7 +106,7 @@
       "startDate": "Das Anfangsdatum dieses Beschaeftigungs- oder beitragsfreien Zeitraums.",
       "endDate": "Das Enddatum dieses Beschaeftigungs- oder beitragsfreien Zeitraums.",
       "company": "Optional: Der Name des Unternehmens oder der Organisation, bei der Sie gearbeitet haben.",
-      "workingCondition": "Waehlen Sie die Arbeitsbedingungen fuer diesen Zeitraum. Sonderbedingungen gewaehren Bonuspunkte: Grupa II +25%, Grupa I +50%, Sonderbedingungen +50%.",
+      "workingCondition": "Nach Art. 88 Gesetz 360/2023 bringen Gruppe II / erschwerte Bedingungen +0,25 Punkte/Monat (+0,25/Jahr) und Gruppe I / besondere Bedingungen +0,50 Punkte/Monat (+0,50/Jahr) sowie Altersreduktion (Art. 48).",
       "nonContributiveType": "Die Art des beitragsfreien Zeitraums. Verschiedene Typen erhalten unterschiedliche Punktsaetze pro Jahr.",
       "contributionPoints": "Punkte, die basierend auf Ihrem Gehalt im Vergleich zum nationalen Durchschnitt verdient werden. Hoeheres Gehalt = mehr Punkte.",
       "stabilityPoints": "Nach 25 Beitragsjahren erhalten Sie in den Jahren 26–30 jährlich 0,5 Punkte, in den Jahren 31–35 jeweils 0,75 und danach jährlich 1 Punkt.",
@@ -251,7 +251,8 @@
     "nextMonth": "Naechster Monat",
     "swipeToNavigate": "Wischen Sie links/rechts, um den Monat zu wechseln",
     "swipeToDelete": "Wischen Sie nach links, um einen Zeitraum zu loeschen",
-    "loading": "Wird geladen..."
+    "loading": "Wird geladen...",
+    "yearShort": "J."
   },
   "nav": {
     "quickActions": "Schnellaktionen"
@@ -460,7 +461,25 @@
       "title": "Persoenliche Informationen",
       "birthDate": "Geburtsdatum",
       "plannedRetirementYear": "Geplantes Rentenjahr",
-      "use2061": "{{year}} verwenden"
+      "use2061": "{{year}} verwenden",
+      "gender": {
+        "label": "Geschlecht (Anhang 5)",
+        "unspecified": "Nicht angegeben",
+        "female": "Weiblich",
+        "male": "Männlich",
+        "hint": "Für Frauen steigen Regelaltersgrenze und volle Beitragszeit schrittweise bis 2035 (Anhang 5)."
+      },
+      "pillarII": {
+        "label": "Säule II (private Pflichtrente)",
+        "no": "Nein",
+        "yes": "Ja (Säule II)",
+        "hint": "Nach Art. 85(12) verringert der Anteil für Säule II (4,75 % von 25 % CAS) die Punkte in Säule I ab Mai 2008 anteilig.",
+        "mandatoryHint": "Pflicht ab Jahrgang 1973: reduziert Säule-I-Punkte ab 2024 um 19 % (4,75 % fließen in Ihren privaten Säule-II-Fonds)."
+      },
+      "children": {
+        "label": "Erzogene Kinder (Art. 51)",
+        "hint": "Bei voller Beitragszeit sinkt das Rentenalter um 6 Monate pro Kind (bis zu 3 Jahre 6 Monate ab 7 Kindern)."
+      }
     },
     "contributionPeriods": {
       "title": "Beitragszeitraeume",
@@ -557,7 +576,8 @@
         "title": "Zeitachse",
         "currentAge": "Aktuelles Alter",
         "retirementAge": "Rentenalter",
-        "years": "Jahre"
+        "years": "Jahre",
+        "yearsAndMonths": "{{years}} Jahre, {{months}} Monate"
       },
       "contributionProgress": {
         "title": "Beitragsfortschritt",
@@ -588,7 +608,12 @@
         "standardAge": "Regelaltersgrenze",
         "basedOn": "Basierend auf {{points}} Gesamtpunkten",
         "formula": "Basierend auf der rumaenischen Rentenberechnungsformel von 2024",
-        "completeMinimum": "Vervollstaendigen Sie die Mindestbeitragszeit, um Ihre geschaetzte Rente zu sehen"
+        "completeMinimum": "Vervollstaendigen Sie die Mindestbeitragszeit, um Ihre geschaetzte Rente zu sehen",
+        "netMonthly": "Geschätztes Netto (Auszahlung)",
+        "taxBreakdown": "CASS 10 %: -{{cass}} · Einkommensteuer 10 %: -{{tax}} (über {{threshold}})",
+        "taxExempt": "Befreit von CASS und Einkommensteuer (bis {{threshold}})",
+        "socialIndemnityNote": "Wird auf die gesetzliche Mindestrente von {{minimum}} aufgestockt (+{{topUp}}).",
+        "pillarIINote": "Inkl. Säule-II-Anpassung (Art. 85(12))"
       }
     },
     "gapAnalysis": {

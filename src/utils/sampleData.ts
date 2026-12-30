@@ -7,14 +7,14 @@ const SAMPLE_BIRTH_DATE = '1970-08-26';
 /** Storage key written by useLocalStorage once someone has chosen how to start. */
 export const SAVED_INPUTS_KEY = 'pension_calculator_inputs';
 
-// Three complete salary periods in today's RON units, kept fixed across visits.
+// Three realistic salary periods spanning 30 paid years (1996–2025) in RON.
 export const createSampleInputs = (): PensionInputs => ({
   birthDate: SAMPLE_BIRTH_DATE,
   retirementYear: 2035,
   contributionPeriods: [
-    { fromDate: '1996-01-01', toDate: '2005-12-31', company: SAMPLE_EMPLOYER_PREFIX + '1', monthlyGrossSalary: 550, workingCondition: 'normal' },
-    { fromDate: '2006-01-01', toDate: '2017-12-31', company: SAMPLE_EMPLOYER_PREFIX + '2', monthlyGrossSalary: 2100, workingCondition: 'normal' },
-    { fromDate: '2018-01-01', toDate: '2025-12-31', company: SAMPLE_EMPLOYER_PREFIX + '3', monthlyGrossSalary: 6000, workingCondition: 'normal' },
+    { fromDate: '1996-01-01', toDate: '2004-12-31', company: SAMPLE_EMPLOYER_PREFIX + '1', monthlyGrossSalary: 180, workingCondition: 'normal' },
+    { fromDate: '2005-01-01', toDate: '2017-12-31', company: SAMPLE_EMPLOYER_PREFIX + '2', monthlyGrossSalary: 2000, workingCondition: 'normal' },
+    { fromDate: '2018-01-01', toDate: '2025-12-31', company: SAMPLE_EMPLOYER_PREFIX + '3', monthlyGrossSalary: 6200, workingCondition: 'normal' },
   ],
 });
 
@@ -41,10 +41,24 @@ const legacySample = (toDate: string): PensionInputs => ({
   ],
 });
 
+// Previous sample fixture (before official INS monthly table update)
+const previousSample = (): PensionInputs => ({
+  birthDate: SAMPLE_BIRTH_DATE,
+  retirementYear: 2035,
+  contributionPeriods: [
+    { fromDate: '1996-01-01', toDate: '2005-12-31', company: SAMPLE_EMPLOYER_PREFIX + '1', monthlyGrossSalary: 550, workingCondition: 'normal' },
+    { fromDate: '2006-01-01', toDate: '2017-12-31', company: SAMPLE_EMPLOYER_PREFIX + '2', monthlyGrossSalary: 2100, workingCondition: 'normal' },
+    { fromDate: '2018-01-01', toDate: '2025-12-31', company: SAMPLE_EMPLOYER_PREFIX + '3', monthlyGrossSalary: 6000, workingCondition: 'normal' },
+  ],
+});
+
 export function refreshSample(inputs: PensionInputs) {
+  const serialized = JSON.stringify(inputs);
   const end = inputs.contributionPeriods?.[2]?.toDate;
-  return end && JSON.stringify(inputs) === JSON.stringify(legacySample(end))
-    ? createSampleInputs() : inputs;
+  if ((end && serialized === JSON.stringify(legacySample(end))) || serialized === JSON.stringify(previousSample())) {
+    return createSampleInputs();
+  }
+  return inputs;
 }
 
 /** 0 means "not chosen yet". The form fills it from the birth date. */

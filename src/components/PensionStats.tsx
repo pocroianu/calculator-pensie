@@ -1,8 +1,16 @@
 import Preact, { useEffect, useRef, useState } from 'preact/compat';
 import { AlertCircle, CheckCircle, Clock, Briefcase } from 'lucide-preact';
 import { PensionDetails, ContributionPeriod, PensionInputs } from '../types/pensionTypes';
-import { RETIREMENT_AGE, MINIMUM_CONTRIBUTION_YEARS, COMPLETE_CONTRIBUTION_YEARS, getWorkingConditionMultiplier, getWorkingConditionBonusPercentage } from '../utils/pensionCalculations';
-import { calculateHistoricalContributionPoints } from '../data/historicalSalaries';
+import {
+  RETIREMENT_AGE,
+  MINIMUM_CONTRIBUTION_YEARS,
+  COMPLETE_CONTRIBUTION_YEARS,
+  MINIMUM_SOCIAL_PENSION,
+  PENSION_TAX_FREE_THRESHOLD,
+  calculatePeriodPoints as computePeriodPoints,
+  calculateNetPension,
+  getWorkingConditionMonthlyBonus,
+} from '../utils/pensionCalculations';
 import { useTranslation } from '../i18n/useTranslation';
 import { formatMonth } from '../utils/periodDisplay';
 import { formatCurrency, formatPoints, formatYears, formatPercentage } from '../utils/formatters';
@@ -27,6 +35,7 @@ import { debouncedAnnounce, getProgressDescription } from '../utils/accessibilit
 
 interface Props {
   standardAge?: number;
+  standardAgeMonths?: number;
   pensionDetails: PensionDetails;
   inputs: PensionInputs;
   isSample?: boolean;
@@ -61,6 +70,7 @@ const getInitialTab = (): ResultsTab => {
 const PensionStats: Preact.FC<Props> = ({
   pensionDetails,
   standardAge = RETIREMENT_AGE,
+  standardAgeMonths = 0,
   inputs,
   isSample = false,
   basis,
@@ -123,37 +133,13 @@ const PensionStats: Preact.FC<Props> = ({
     }
   }, [pensionDetails.monthlyPension, t]);
 
-  // Calculate points for each period using historical salary data
-  const calculatePeriodPoints = (period: ContributionPeriod) => {
-    if (!period.fromDate || !period.toDate) return 0;
+  // Single source of truth: delegate period point calculation to pensionCalculations.ts
+  const calculatePeriodPoints = (period: ContributionPeriod) =>
+    computePeriodPoints(period, { contributesToPillarII: inputs.contributesToPillarII });
 
-    const years = (new Date(period.toDate).getTime() - new Date(period.fromDate).getTime()) / (1000 * 60 * 60 * 24 * 365.25);
-
-    if (period.nonContributiveType) {
-      switch (period.nonContributiveType) {
-        case 'military':
-        case 'university':
-        case 'childCare':
-          return years * 0.25; // 0.25 points per year
-        case 'medical':
-          return years * 0.20; // 0.20 points per year
-        default:
-          return 0;
-      }
-    } else if (period.monthlyGrossSalary) {
-      // Use historical salary data for accurate calculation
-      const basePoints = calculateHistoricalContributionPoints(
-        period.monthlyGrossSalary,
-        period.fromDate,
-        period.toDate
-      );
-      // Apply working condition bonus multiplier
-      const multiplier = getWorkingConditionMultiplier(period.workingCondition);
-      return basePoints * multiplier;
-    }
-
-    return 0;
-  };
+  const minimumStageYears = pensionDetails.minimumContributionYears ?? MINIMUM_CONTRIBUTION_YEARS;
+  const completeStageYears = pensionDetails.completeContributionYears ?? COMPLETE_CONTRIBUTION_YEARS;
+  const completeStageDecimal = completeStageYears + (pensionDetails.completeContributionMonths ?? 0) / 12;
 
   // WCAG AA Compliant validation status colors
   // All text maintains minimum 4.5:1 contrast ratio on backgrounds
@@ -177,27 +163,22 @@ const PensionStats: Preact.FC<Props> = ({
       };
     }
 
-    const contributivePeriods = inputs.contributionPeriods.filter(p => !p.nonContributiveType);
-    const totalContributiveYears = contributivePeriods.reduce((sum, period) => {
-      if (!period.fromDate || !period.toDate) return sum;
-      const years = (new Date(period.toDate).getTime() - new Date(period.fromDate).getTime()) / (1000 * 60 * 60 * 24 * 365.25);
-      return sum + years;
-    }, 0);
+    const effectiveYears = pensionDetails.eligibilityYears ?? pensionDetails.totalContributiveYears ?? 0;
 
-    if (totalContributiveYears < MINIMUM_CONTRIBUTION_YEARS) {
+    if (effectiveYears < minimumStageYears) {
       return {
         type: 'warning',
         icon: <AlertCircle className="w-5 h-5 text-a11y-warning-icon" />,
-        message: t('pension.stats.validation.minimumContributionYears', { years: Math.ceil(MINIMUM_CONTRIBUTION_YEARS - totalContributiveYears), minimum: MINIMUM_CONTRIBUTION_YEARS }),
+        message: t('pension.stats.validation.minimumContributionYears', { years: Math.ceil(minimumStageYears - effectiveYears), minimum: minimumStageYears }),
         color: 'bg-a11y-warning-bg-subtle border-a11y-warning-border text-a11y-warning-text'
       };
     }
 
-    if (totalContributiveYears < COMPLETE_CONTRIBUTION_YEARS) {
+    if (effectiveYears < completeStageDecimal) {
       return {
         type: 'info',
         icon: <CheckCircle className="w-5 h-5 text-a11y-info-icon" />,
-        message: t('pension.stats.validation.completeContributionYears', { years: Math.ceil(COMPLETE_CONTRIBUTION_YEARS - totalContributiveYears), complete: COMPLETE_CONTRIBUTION_YEARS }),
+        message: t('pension.stats.validation.completeContributionYears', { years: Math.ceil(completeStageDecimal - effectiveYears), complete: completeStageYears }),
         color: 'bg-a11y-neutral-bg-subtle border-a11y-neutral-border text-a11y-neutral-text'
       };
     }
@@ -212,6 +193,20 @@ const PensionStats: Preact.FC<Props> = ({
 
   const validationStatus = getValidationStatus();
   const contributiveYears = pensionDetails.totalContributiveYears || 0;
+  const eligibilityYears = pensionDetails.eligibilityYears ?? contributiveYears;
+
+  const socialIndemnityTopUp = pensionDetails.socialIndemnityTopUp ?? 0;
+  const effectiveGross = pensionDetails.effectiveGrossPension ?? pensionDetails.monthlyPension;
+  const taxBreakdown = pensionDetails.netMonthlyPension !== undefined
+    ? {
+        netMonthly: pensionDetails.netMonthlyPension,
+        cass: pensionDetails.cassDeduction ?? 0,
+        incomeTax: pensionDetails.incomeTaxDeduction ?? 0,
+      }
+    : calculateNetPension(effectiveGross);
+  const formattedRetirementAge = standardAgeMonths > 0
+    ? t('pension.stats.timeline.yearsAndMonths', { years: standardAge, months: standardAgeMonths })
+    : `${standardAge} ${t('pension.stats.timeline.years')}`;
 
   // Compare against the most recent employment period, regardless of entry order.
   const lastJob = inputs.contributionPeriods?.reduce<ContributionPeriod | undefined>((latest, period) => {
@@ -263,6 +258,35 @@ const PensionStats: Preact.FC<Props> = ({
                   <strong>{formatCurrency(pensionDetails.monthlyPension * 12)}</strong>
                 </div>
                 <p className="estimate-kind">{t('guide.result.gross')}</p>
+                <div className="estimate-net" data-testid="net-pension-estimate">
+                  <div className="estimate-net-row">
+                    <span>{t('pension.stats.pensionEstimate.netMonthly')}</span>
+                    <strong>{formatCurrency(taxBreakdown.netMonthly)}</strong>
+                  </div>
+                  {(taxBreakdown.cass > 0 || taxBreakdown.incomeTax > 0) ? (
+                    <p className="estimate-tax-detail">
+                      {t('pension.stats.pensionEstimate.taxBreakdown', {
+                        cass: formatCurrency(taxBreakdown.cass),
+                        tax: formatCurrency(taxBreakdown.incomeTax),
+                        threshold: formatCurrency(PENSION_TAX_FREE_THRESHOLD),
+                      })}
+                    </p>
+                  ) : (
+                    <p className="estimate-tax-detail">
+                      {t('pension.stats.pensionEstimate.taxExempt', {
+                        threshold: formatCurrency(PENSION_TAX_FREE_THRESHOLD),
+                      })}
+                    </p>
+                  )}
+                </div>
+                {socialIndemnityTopUp > 0 && (
+                  <p className="estimate-social-floor" data-testid="social-indemnity-note">
+                    {t('pension.stats.pensionEstimate.socialIndemnityNote', {
+                      minimum: formatCurrency(MINIMUM_SOCIAL_PENSION),
+                      topUp: formatCurrency(socialIndemnityTopUp),
+                    })}
+                  </p>
+                )}
               </>
             ) : (
               <p className="estimate-blocked" data-testid="pension-blocked-message" role="status">
@@ -280,16 +304,16 @@ const PensionStats: Preact.FC<Props> = ({
               <div className="stage">
                 <div className="stage-head">
                   <span>{t('guide.result.stage')}</span>
-                  <strong>{t('guide.result.stageValue', { years: Math.floor(contributiveYears), complete: COMPLETE_CONTRIBUTION_YEARS })}</strong>
+                  <strong>{t('guide.result.stageValue', { years: Math.floor(eligibilityYears), complete: completeStageYears })}</strong>
                 </div>
                 <Meter
                   label={t('guide.result.stage')}
-                  value={Math.min(COMPLETE_CONTRIBUTION_YEARS, contributiveYears)}
-                  max={COMPLETE_CONTRIBUTION_YEARS}
-                  reference={MINIMUM_CONTRIBUTION_YEARS}
-                  valueText={t('guide.result.stageValue', { years: Math.floor(contributiveYears), complete: COMPLETE_CONTRIBUTION_YEARS })}
+                  value={Math.min(completeStageDecimal, eligibilityYears)}
+                  max={completeStageDecimal}
+                  reference={minimumStageYears}
+                  valueText={t('guide.result.stageValue', { years: Math.floor(eligibilityYears), complete: completeStageYears })}
                 />
-                <p>{t('guide.result.stageHint', { minimum: MINIMUM_CONTRIBUTION_YEARS, complete: COMPLETE_CONTRIBUTION_YEARS })}</p>
+                <p>{t('guide.result.stageHint', { minimum: minimumStageYears, complete: completeStageYears })}</p>
               </div>
             ) : null}
 
@@ -333,6 +357,7 @@ const PensionStats: Preact.FC<Props> = ({
               <p className="estimate-formula">
                 <span>{t('pension.stats.pensionEstimate.formula')}</span>
                 {basis && <span>{basis}</span>}
+                {pensionDetails.pillarIIApplied && <span>{t('pension.stats.pensionEstimate.pillarIINote')}</span>}
               </p>
         <div className="overview-cards">
           {/* Timeline Card */}
@@ -352,32 +377,32 @@ const PensionStats: Preact.FC<Props> = ({
                 </div>
                 <div>
                   <div className="text-sm text-gray-600 dark:text-dark-text-secondary mb-1">{t('pension.stats.timeline.retirementAge')}</div>
-                  <div className="text-lg font-medium dark:text-dark-text">{standardAge} {t('pension.stats.timeline.years')}</div>
+                  <div className="text-lg font-medium dark:text-dark-text">{formattedRetirementAge}</div>
                 </div>
               </div>
 
               <div className="mt-6">
                 <div className="flex justify-between text-sm text-gray-600 dark:text-dark-text-secondary mb-2">
                   <span id="contribution-progress-label">{t('pension.stats.contributionProgress.title')}</span>
-                  <span>{Math.round(pensionDetails.totalContributiveYears || 0)} / {COMPLETE_CONTRIBUTION_YEARS} {t('pension.stats.contributionProgress.years')}</span>
+                  <span>{Math.round(eligibilityYears)} / {completeStageYears} {t('pension.stats.contributionProgress.years')}</span>
                 </div>
                 <div
                   className="w-full bg-gray-100 dark:bg-dark-bg rounded-full h-2.5"
                   role="progressbar"
-                  aria-valuenow={Math.round(pensionDetails.totalContributiveYears || 0)}
+                  aria-valuenow={Math.round(eligibilityYears)}
                   aria-valuemin={0}
-                  aria-valuemax={COMPLETE_CONTRIBUTION_YEARS}
+                  aria-valuemax={completeStageYears}
                   aria-labelledby="contribution-progress-label"
                   aria-valuetext={getProgressDescription(
-                    Math.round(pensionDetails.totalContributiveYears || 0),
-                    COMPLETE_CONTRIBUTION_YEARS,
+                    Math.round(eligibilityYears),
+                    completeStageYears,
                     t('pension.stats.contributionProgress.title')
                   )}
                 >
                   <div
                     className="bg-blue-500 h-2.5 rounded-full"
                     style={{
-                      width: `${Math.min(100, ((pensionDetails.totalContributiveYears || 0) / COMPLETE_CONTRIBUTION_YEARS) * 100)}%`
+                      width: `${Math.min(100, (eligibilityYears / completeStageDecimal) * 100)}%`
                     }}
                   />
                 </div>
@@ -424,6 +449,8 @@ const PensionStats: Preact.FC<Props> = ({
                 <RetirementCountdown
                   birthDate={inputs.birthDate}
                   currentAge={pensionDetails.currentAge || 0}
+                  retirementAgeYears={standardAge}
+                  retirementAgeMonths={standardAgeMonths}
                 />
               )}
 
@@ -505,7 +532,7 @@ const PensionStats: Preact.FC<Props> = ({
                               {t(`pension.contributionPeriods.workingCondition.${period.workingCondition || 'normal'}`)}
                               {period.workingCondition && period.workingCondition !== 'normal' && (
                                 <span className="ml-2 inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-a11y-success-bg text-a11y-success-text">
-                                  +{getWorkingConditionBonusPercentage(period.workingCondition)}%
+                                  +{formatPoints(getWorkingConditionMonthlyBonus(period.workingCondition))}/{t('common.yearShort')}
                                 </span>
                               )}
                             </div>
@@ -579,7 +606,9 @@ const PensionStats: Preact.FC<Props> = ({
                 <EarlyRetirementScenarios
                   monthlyPension={pensionDetails.monthlyPension}
                   currentAge={pensionDetails.currentAge || 0}
-                  totalContributiveYears={pensionDetails.totalContributiveYears || 0}
+                  totalContributiveYears={eligibilityYears}
+                  birthDate={inputs.birthDate}
+                  gender={inputs.gender}
                 />
               )}
 
@@ -596,7 +625,9 @@ const PensionStats: Preact.FC<Props> = ({
                 <SpecialRetirementEligibility
                   contributionPeriods={inputs.contributionPeriods}
                   birthDate={inputs.birthDate}
-                  totalContributiveYears={pensionDetails.totalContributiveYears || 0}
+                  totalContributiveYears={eligibilityYears}
+                  gender={inputs.gender}
+                  childrenCount={inputs.childrenCount}
                 />
               )}
             </div>

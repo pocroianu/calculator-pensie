@@ -21,6 +21,9 @@ interface ImportExportPanelProps {
     nonContributivePoints?: number;
     totalPoints: number;
     totalContributiveYears?: number;
+    netMonthlyPension?: number;
+    cassDeduction?: number;
+    incomeTaxDeduction?: number;
     currentAge?: number;
     yearsUntilRetirement?: number;
   };
@@ -83,7 +86,8 @@ const ImportExportPanel = forwardRef<ImportExportPanelRef, ImportExportPanelProp
       const chartImages = generateAllChartImages(
         inputs.contributionPeriods,
         inputs.birthDate,
-        t
+        t,
+        inputs.contributesToPillarII
       );
 
       const pdfData: PdfExportData = {

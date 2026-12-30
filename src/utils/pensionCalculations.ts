@@ -1,15 +1,41 @@
-import { ContributionPeriod, PensionDetails, EarlyRetirementScenario, EarlyRetirementAnalysis, SpecialRetirementCategory, SpecialRetirementEligibility, SpecialRetirementAnalysis, WorkingCondition } from "../types/pensionTypes";
+import {
+  ContributionPeriod,
+  Gender,
+  PensionDetails,
+  PensionTaxBreakdown,
+  EarlyRetirementScenario,
+  EarlyRetirementAnalysis,
+  SpecialRetirementCategory,
+  SpecialRetirementEligibility,
+  SpecialRetirementAnalysis,
+  WorkingCondition,
+} from "../types/pensionTypes";
 import {
   getAverageSalaryForYear,
   calculateHistoricalContributionPoints,
-  CURRENT_AVERAGE_SALARY
+  CURRENT_AVERAGE_SALARY,
+  roundPoints5,
+  parseIsoDateParts,
 } from "../data/historicalSalaries";
+import {
+  getStandardRetirementSchedule,
+  getChildrenAgeReductionMonths,
+  getGroupIIAgeReductionMonths,
+  getGroupIOrSpecialAgeReductionMonths,
+  applyAgeReductions,
+} from "../data/retirementSchedule";
 import { getCurrentVPR, getVPRConfig } from "../config/vprConfig";
 import { pensionCache } from "./memoization";
 import { LawCalculationParameters } from "../types/lawVersionTypes";
 
-// Legacy constant for backward compatibility - now reads from config
-export const REFERENCE_VALUE_2024 = 81.03; // Lei (default value)
+// Official VPR per Legea nr. 360/2023 Art. 84(2), maintained at 81 RON for 2025 (OUG 156/2024) and 2026 (Legea 141/2025)
+export const REFERENCE_VALUE_2024 = 81; // Lei
+
+// Official fiscal & social floor constants (2025–2026)
+export const MINIMUM_SOCIAL_PENSION = 1281;     // Indemnizația socială pentru pensionari (RON/month)
+export const PENSION_TAX_FREE_THRESHOLD = 3000; // Plafon neimpozabil & scutire CASS (RON/month)
+export const PENSION_CASS_RATE = 0.10;          // 10% CASS on amount exceeding 3,000 RON
+export const PENSION_INCOME_TAX_RATE = 0.10;    // 10% income tax on amount exceeding 3,000 RON + CASS
 
 // Dynamic VPR getter function for calculations
 export const getReferenceValue = (): number => {
@@ -22,58 +48,58 @@ export const getVPRInfo = () => {
   return {
     value: config.currentValue,
     year: config.currentYear,
-    effectiveDate: config.effectiveDate
+    effectiveDate: config.effectiveDate,
   };
 };
 
-export const GROUP_II_BONUS = 0.25; // 25% bonus for Group II work
-export const GROUP_I_BONUS = 0.50; // 50% bonus for Group I work
-export const SPECIAL_CONDITIONS_BONUS = 0.50; // 50% bonus for special conditions
+// Art. 88 (Legea nr. 360/2023): Additive monthly bonus points for working conditions
+export const GROUP_II_BONUS = 0.25;            // +0.25 points/month (Group II / condiții deosebite)
+export const GROUP_I_BONUS = 0.50;             // +0.50 points/month (Group I)
+export const SPECIAL_CONDITIONS_BONUS = 0.50;  // +0.50 points/month (condiții speciale)
 
-// Constants based on Article 47
+// Constants based on Article 47 (target standard values after Anexa nr. 5 phase-in)
 export const MINIMUM_CONTRIBUTION_YEARS = 15;  // Stagiul minim de cotizare contributiv
 export const COMPLETE_CONTRIBUTION_YEARS = 35; // Stagiul complet de cotizare contributiv
-export const RETIREMENT_AGE = 65;             // Vârsta standard de pensionare
+export const RETIREMENT_AGE = 65;              // Vârsta standard de pensionare
 
-// Early Retirement Constants based on Romanian pension law
-export const MINIMUM_EARLY_RETIREMENT_AGE = 60; // Minimum age for early retirement (5 years before standard)
-export const EARLY_RETIREMENT_PENALTY_PER_YEAR = 6; // 6% reduction per year of early retirement
-export const MAX_EARLY_RETIREMENT_YEARS = 5;    // Maximum years allowed for early retirement
+// Early Retirement Constants based on Legea nr. 360/2023 Art. 56 & Art. 58 (Tabelul nr. 4)
+export const MINIMUM_EARLY_RETIREMENT_AGE = 60;      // Up to 5 years before standard 65
+export const EARLY_RETIREMENT_PENALTY_PER_YEAR = 4.8; // Max Art. 58 Table 4 rate: 0.40%/month = 4.80%/year
+export const MAX_EARLY_RETIREMENT_YEARS = 5;          // Maximum years allowed for early retirement
 
-// Special Retirement Age Constants based on Romanian pension law (Legea 263/2010)
-// Workers in special conditions can retire earlier with reduced retirement ages
-export const GROUP_I_RETIREMENT_AGE_REDUCTION = 10;      // Group I: Can retire up to 10 years earlier
-export const GROUP_II_RETIREMENT_AGE_REDUCTION = 5;      // Group II: Can retire up to 5 years earlier
-export const SPECIAL_CONDITIONS_RETIREMENT_AGE_REDUCTION = 10; // Special conditions: Up to 10 years earlier
+// Special Retirement Age Constants based on Legea nr. 360/2023 Art. 48 (Tabelele 1 & 2)
+export const GROUP_I_RETIREMENT_AGE_REDUCTION = 10;           // Max 10 years at 20+ years (6 mo/year)
+export const GROUP_II_RETIREMENT_AGE_REDUCTION = 7;           // Max 7 years at 21+ years (4 mo/year)
+export const SPECIAL_CONDITIONS_RETIREMENT_AGE_REDUCTION = 10; // Max 10 years at 20+ years (6 mo/year)
 
-// Minimum years required in special conditions to qualify for reduced retirement age
-export const GROUP_I_MINIMUM_YEARS = 10;          // Need at least 10 years in Group I conditions
-export const GROUP_II_MINIMUM_YEARS = 15;         // Need at least 15 years in Group II conditions
-export const SPECIAL_CONDITIONS_MINIMUM_YEARS = 10; // Need at least 10 years in special conditions
+// Minimum full years required in special conditions to begin receiving reduction (Tables 1 & 2 start at 1 year)
+export const GROUP_I_MINIMUM_YEARS = 1;
+export const GROUP_II_MINIMUM_YEARS = 1;
+export const SPECIAL_CONDITIONS_MINIMUM_YEARS = 1;
 
-// Special retirement categories configuration
+// Special retirement categories configuration (Legea nr. 360/2023 Art. 48)
 export const SPECIAL_RETIREMENT_CATEGORIES: SpecialRetirementCategory[] = [
   {
     workingCondition: 'groupI',
     retirementAgeReduction: GROUP_I_RETIREMENT_AGE_REDUCTION,
     minimumSpecialWorkYears: GROUP_I_MINIMUM_YEARS,
     reducedRetirementAge: RETIREMENT_AGE - GROUP_I_RETIREMENT_AGE_REDUCTION,
-    displayName: 'Group I - Very Difficult Conditions'
+    displayName: 'Group I - Very Difficult Conditions',
   },
   {
     workingCondition: 'groupII',
     retirementAgeReduction: GROUP_II_RETIREMENT_AGE_REDUCTION,
     minimumSpecialWorkYears: GROUP_II_MINIMUM_YEARS,
     reducedRetirementAge: RETIREMENT_AGE - GROUP_II_RETIREMENT_AGE_REDUCTION,
-    displayName: 'Group II - Difficult Conditions'
+    displayName: 'Group II - Difficult Conditions',
   },
   {
     workingCondition: 'specialConditions',
     retirementAgeReduction: SPECIAL_CONDITIONS_RETIREMENT_AGE_REDUCTION,
     minimumSpecialWorkYears: SPECIAL_CONDITIONS_MINIMUM_YEARS,
     reducedRetirementAge: RETIREMENT_AGE - SPECIAL_CONDITIONS_RETIREMENT_AGE_REDUCTION,
-    displayName: 'Special Conditions'
-  }
+    displayName: 'Special Conditions',
+  },
 ];
 
 export const TIER1_START = 26;
@@ -90,40 +116,102 @@ export const TIER3_POINTS = 1.00;
 // Re-export for backward compatibility
 export { getAverageSalaryForYear, CURRENT_AVERAGE_SALARY };
 
+export interface PensionCalculationOptions {
+  gender?: Gender;
+  contributesToPillarII?: boolean;
+  childrenCount?: number;
+  /** Internal flag: pre-360/2023 historical law regimes used multiplicative working-condition bonuses. */
+  useMultiplicativeConditions?: boolean;
+}
+
+/**
+ * Calculate net monthly/yearly pension after Romanian CASS (10%) and income tax (10%)
+ * on amounts exceeding the 3,000 RON tax-free threshold.
+ */
+export const calculateNetPension = (grossMonthly: number): PensionTaxBreakdown => {
+  const gross = Math.max(0, grossMonthly);
+  if (gross <= PENSION_TAX_FREE_THRESHOLD) {
+    return {
+      grossMonthly: gross,
+      cass: 0,
+      taxableAmount: 0,
+      incomeTax: 0,
+      netMonthly: gross,
+      netYearly: gross * 12,
+      taxFreeThreshold: PENSION_TAX_FREE_THRESHOLD,
+    };
+  }
+
+  const excess = gross - PENSION_TAX_FREE_THRESHOLD;
+  const cass = Math.round(excess * PENSION_CASS_RATE);
+  const taxableAmount = Math.max(0, excess - cass);
+  const incomeTax = Math.round(taxableAmount * PENSION_INCOME_TAX_RATE);
+  const netMonthly = Math.max(0, gross - cass - incomeTax);
+
+  return {
+    grossMonthly: gross,
+    cass,
+    taxableAmount,
+    incomeTax,
+    netMonthly,
+    netYearly: netMonthly * 12,
+    taxFreeThreshold: PENSION_TAX_FREE_THRESHOLD,
+  };
+};
+
 /**
  * Cached version of calculateHistoricalContributionPoints
- * Uses memoization to avoid recalculating points for the same period
  */
 const getCachedHistoricalPoints = (
   monthlyGrossSalary: number,
   fromDate: string,
-  toDate: string
+  toDate: string,
+  contributesToPillarII: boolean = false,
+  additiveMonthlyBonus: number = 0,
+  multiplicativeBonus: number = 1
 ): number => {
-  const cacheKey = { salary: monthlyGrossSalary, from: fromDate, to: toDate };
+  const cacheKey = {
+    salary: monthlyGrossSalary,
+    from: fromDate,
+    to: toDate,
+    pillarII: contributesToPillarII,
+    additive: additiveMonthlyBonus,
+    multiplicative: multiplicativeBonus,
+  };
 
   if (pensionCache.historicalPoints.has(cacheKey)) {
     return pensionCache.historicalPoints.get(cacheKey)!;
   }
 
-  const points = calculateHistoricalContributionPoints(monthlyGrossSalary, fromDate, toDate);
+  const points = calculateHistoricalContributionPoints(monthlyGrossSalary, fromDate, toDate, {
+    contributesToPillarII,
+    additiveMonthlyBonus,
+    multiplicativeBonus,
+  });
   pensionCache.historicalPoints.set(cacheKey, points);
   return points;
 };
 
 /**
- * Pre-calculate years between two dates (optimized)
- * Avoids creating Date objects repeatedly
+ * Art. 88 (Legea nr. 360/2023): Flat additive monthly bonus points for working conditions.
+ * Each month in Group II / condiții deosebite adds +0.25 monthly points (= +0.25 annual points/year).
+ * Each month in Group I / condiții speciale adds +0.50 monthly points (= +0.50 annual points/year).
  */
-const calculateYearsBetweenDates = (fromDate: string, toDate: string): number => {
-  const from = new Date(fromDate);
-  const to = new Date(toDate);
-  return (to.getTime() - from.getTime()) / (1000 * 60 * 60 * 24 * 365.25);
+export const getWorkingConditionMonthlyBonus = (workingCondition?: string): number => {
+  switch (workingCondition) {
+    case 'groupII':
+      return GROUP_II_BONUS;
+    case 'groupI':
+      return GROUP_I_BONUS;
+    case 'specialConditions':
+      return SPECIAL_CONDITIONS_BONUS;
+    default:
+      return 0;
+  }
 };
 
 /**
- * Get the bonus multiplier for a specific working condition
- * @param workingCondition The working condition type
- * @returns The multiplier (1.0 for normal, 1.25 for Group II, 1.50 for Group I and Special Conditions)
+ * Historical multiplier helper (used under pre-2024 laws like Legea 263/2010 and kept for compatibility).
  */
 export const getWorkingConditionMultiplier = (workingCondition?: string): number => {
   switch (workingCondition) {
@@ -139,9 +227,7 @@ export const getWorkingConditionMultiplier = (workingCondition?: string): number
 };
 
 /**
- * Get the bonus percentage for display purposes
- * @param workingCondition The working condition type
- * @returns The bonus percentage (0 for normal, 25 for Group II, 50 for Group I and Special Conditions)
+ * Get the bonus percentage for display purposes (legacy/historical laws).
  */
 export const getWorkingConditionBonusPercentage = (workingCondition?: string): number => {
   switch (workingCondition) {
@@ -156,321 +242,26 @@ export const getWorkingConditionBonusPercentage = (workingCondition?: string): n
   }
 };
 
-function accumulatedPoints(contributionPeriods: ContributionPeriod[]) {
-  let contributionPoints = 0;
-  let nonContributivePoints = 0;
-  const totalContributiveYears = contributiveYears(contributionPeriods);
-  const stabilityPoints = stabilityBreakdown(totalContributiveYears).points;
-  // Pre-calculate period data to avoid repeated Date object creation
-  // This is especially important for large numbers of periods
-  const periodData = contributionPeriods.map(period => ({
-    period,
-    numberOfYears: period.fromDate && period.toDate
-      ? calculateYearsBetweenDates(period.fromDate, period.toDate)
-      : 0
-  }));
-
-  // Calculate contribution points and non-contributive points
-  for (const { period, numberOfYears } of periodData) {
-    if (period.nonContributiveType) {
-      // Handle non-contributive periods
-      switch (period.nonContributiveType) {
-        case 'military':
-        case 'university':
-        case 'childCare':
-          nonContributivePoints += numberOfYears * 0.25; // 0.25 points per year for all these types
-          break;
-        case 'medical':
-          nonContributivePoints += numberOfYears * 0.20; // 0.20 points per year
-          break;
-      }
-    } else if (period.monthlyGrossSalary && period.fromDate && period.toDate) {
-      const basePoints = getCachedHistoricalPoints(
-        period.monthlyGrossSalary,
-        period.fromDate,
-        period.toDate
-      );
-
-      // Apply working condition bonus multipliers (using pre-computed function)
-      const bonusMultiplier = getWorkingConditionMultiplier(period.workingCondition);
-      const adjustedPoints = basePoints * bonusMultiplier;
-      contributionPoints += adjustedPoints;
-    }
-  }
-
-  const totalPoints = contributionPoints + stabilityPoints + nonContributivePoints;
-  return { contributionPoints, stabilityPoints, nonContributivePoints, totalPoints, totalContributiveYears };
-}
-
-// The interactive chart and PDF show accrued points even before pension eligibility.
-export function cumulativePointsByYear(periods: ContributionPeriod[]) {
-  const valid = periods.filter(p => p.fromDate && p.toDate && Date.parse(p.fromDate) <= Date.parse(p.toDate));
-  const first = Math.min(...valid.map(p => new Date(p.fromDate).getUTCFullYear()));
-  const last = Math.max(...valid.map(p => new Date(p.toDate).getUTCFullYear()));
-  const rows = [];
-  for (let year = first; year <= last; year++) {
-    const cutoff = year + '-12-31';
-    const elapsed = valid.filter(p => p.fromDate <= cutoff)
-      .map(p => p.toDate > cutoff ? { ...p, toDate: cutoff } : p);
-    const points = accumulatedPoints(elapsed);
-    rows.push({
-      year,
-      contributionPoints: Number(points.contributionPoints.toFixed(2)),
-      stabilityPoints: Number(points.stabilityPoints.toFixed(2)),
-      nonContributivePoints: Number(points.nonContributivePoints.toFixed(2)),
-      totalPoints: Number(points.totalPoints.toFixed(2)),
-    });
-  }
-  return rows;
-}
-
-/**
- * Formula de calcul a pensiei de la data de 1 septembrie 2024 este:
- * VPR x Numar total de puncte.
- * VPR (valoarea punctului de referință) = valoarea punctului de pensie (2.032 lei) împartit la 25 = 81 lei.
- * Numar total de puncte = puncte contributivitate + puncte stabilitate + puncte asimilate/necontributive.
- * 
- * 
- * Pensie = VPR (81 lei) x numár total de puncte (puncte de contributivitate + puncte de stabilitate + puncte asimilate / necontributive)
- * 
- * In timp ce VPR are o valoare fixă (la 1 septembrie 2024 este 81 de lei), numărul total de puncte acumulate diferă de la persoană la persoană, 
- * în funcție de venitul brut lunar realizat pe parcursul anilor de muncă, dar și în funcție de punctele de stabilitate ale pensionarului.
- * 
- * Puncte de contributivitate: Reprezintă suma punctajelor anuale acumulate de asigurat pe intreaga perioadă de contribuție la sistemul de pensii.
- * 
- * Punctul de contributivitate se determină lunar prin raportarea veniturilor brute ale asiguratului la salariul mediu brut pe economie 
- * din luna respectivă. Apoi ele se însumează și se împart la 12 pentru a determina punctajul anual.
- */
-
-export const calculateMonthlyPension = (
-  contributionPeriods: ContributionPeriod[],
-  birthDate: string,
-): {
-  monthlyPension: number;
-  details: PensionDetails;
-} => {
-  const { contributionPoints, stabilityPoints, nonContributivePoints, totalPoints, totalContributiveYears } =
-    accumulatedPoints(contributionPeriods);
-  let error: string | undefined;
-
-  // Calculate current age (optimized - single Date object creation)
-  const today = new Date();
-  const birth = new Date(birthDate);
-  const birthYear = birth.getFullYear();
-  const birthMonth = birth.getMonth();
-  const birthDay = birth.getDate();
-  const todayYear = today.getFullYear();
-  const todayMonth = today.getMonth();
-  const todayDay = today.getDate();
-
-  let currentAge = todayYear - birthYear;
-  if (todayMonth < birthMonth || (todayMonth === birthMonth && todayDay < birthDay)) {
-    currentAge--;
-  }
-
-  // Calculate years until retirement
-  const yearsUntilRetirement = RETIREMENT_AGE - currentAge;
-
-  // According to Article 47, check if minimum contribution years are met
-  if (totalContributiveYears < MINIMUM_CONTRIBUTION_YEARS) {
-    error = `You need ${Math.ceil(MINIMUM_CONTRIBUTION_YEARS - totalContributiveYears)} more years to reach the minimum contribution period of ${MINIMUM_CONTRIBUTION_YEARS} years`;
-    return {
-      monthlyPension: 0,
-      details: {
-        contributionPoints: 0,
-        stabilityPoints: 0,
-        nonContributivePoints: 0,
-        totalPoints: 0,
-        totalContributiveYears,
-        monthlyPension: 0,
-        currentAge,
-        yearsUntilRetirement,
-        error
-      }
-    };
-  }
-
-  const monthlyPension = totalPoints * getReferenceValue();
-
-  return {
-    monthlyPension,
-    details: {
-      contributionPoints,
-      stabilityPoints,
-      nonContributivePoints,
-      totalPoints,
-      totalContributiveYears,
-      monthlyPension,
-      currentAge,
-      yearsUntilRetirement,
-      error
-    }
-  };
-};
-
-/**
- * Calculate monthly pension using specific law version parameters.
- * This allows computing pensions under different legislative regimes.
- *
- * @param contributionPeriods Array of contribution periods
- * @param birthDate Birth date string
- * @param lawParams The calculation parameters from a specific law version
- * @returns Object containing monthlyPension and detailed breakdown
- */
-export const calculateMonthlyPensionWithLawVersion = (
-  contributionPeriods: ContributionPeriod[],
-  birthDate: string,
-  lawParams: LawCalculationParameters,
-): {
-  monthlyPension: number;
-  details: PensionDetails;
-} => {
-  let totalPoints = 0;
-  let contributionPoints = 0;
-  let stabilityPoints = 0;
-  let nonContributivePoints = 0;
-  const totalContributiveYears = contributiveYears(contributionPeriods);
-  let error: string | undefined;
-
-  // Calculate current age
-  const today = new Date();
-  const birth = new Date(birthDate);
-  const birthYear = birth.getFullYear();
-  const birthMonth = birth.getMonth();
-  const birthDay = birth.getDate();
-  const todayYear = today.getFullYear();
-  const todayMonth = today.getMonth();
-  const todayDay = today.getDate();
-
-  let currentAge = todayYear - birthYear;
-  if (todayMonth < birthMonth || (todayMonth === birthMonth && todayDay < birthDay)) {
-    currentAge--;
-  }
-
-  const yearsUntilRetirement = lawParams.retirementAge - currentAge;
-
-  const periodData = contributionPeriods.map(period => ({
-    period,
-    numberOfYears: period.fromDate && period.toDate
-      ? calculateYearsBetweenDates(period.fromDate, period.toDate)
-      : 0
-  }));
-
-  // Calculate contribution points and non-contributive points using law parameters
-  for (const { period, numberOfYears } of periodData) {
-    if (period.nonContributiveType) {
-      const rates = lawParams.nonContributiveRates;
-      switch (period.nonContributiveType) {
-        case 'military':
-          nonContributivePoints += numberOfYears * rates.military;
-          break;
-        case 'university':
-          nonContributivePoints += numberOfYears * rates.university;
-          break;
-        case 'childCare':
-          nonContributivePoints += numberOfYears * rates.childCare;
-          break;
-        case 'medical':
-          nonContributivePoints += numberOfYears * rates.medical;
-          break;
-      }
-    } else if (period.monthlyGrossSalary && period.fromDate && period.toDate) {
-
-      const basePoints = getCachedHistoricalPoints(
-        period.monthlyGrossSalary,
-        period.fromDate,
-        period.toDate
-      );
-
-      // Apply working condition bonus using law-specific parameters
-      let bonusMultiplier = 1.0;
-      switch (period.workingCondition) {
-        case 'groupII':
-          bonusMultiplier = 1 + lawParams.groupIIBonus;
-          break;
-        case 'groupI':
-          bonusMultiplier = 1 + lawParams.groupIBonus;
-          break;
-        case 'specialConditions':
-          bonusMultiplier = 1 + lawParams.specialConditionsBonus;
-          break;
-      }
-
-      contributionPoints += basePoints * bonusMultiplier;
-    }
-  }
-
-  // Calculate stability points using law-specific tiers
-  if (totalContributiveYears >= lawParams.minimumContributionYears) {
-    stabilityPoints = stabilityBreakdown(totalContributiveYears, lawParams.stabilityTiers).points;
-  }
-
-  totalPoints = contributionPoints + stabilityPoints + nonContributivePoints;
-
-  if (totalContributiveYears < lawParams.minimumContributionYears) {
-    error = `You need ${Math.ceil(lawParams.minimumContributionYears - totalContributiveYears)} more years to reach the minimum contribution period of ${lawParams.minimumContributionYears} years`;
-    return {
-      monthlyPension: 0,
-      details: {
-        contributionPoints: 0,
-        stabilityPoints: 0,
-        nonContributivePoints: 0,
-        totalPoints: 0,
-        totalContributiveYears,
-        monthlyPension: 0,
-        currentAge,
-        yearsUntilRetirement,
-        error
-      }
-    };
-  }
-
-  const monthlyPension = totalPoints * lawParams.vprValue;
-
-  return {
-    monthlyPension,
-    details: {
-      contributionPoints,
-      stabilityPoints,
-      nonContributivePoints,
-      totalPoints,
-      totalContributiveYears,
-      monthlyPension,
-      currentAge,
-      yearsUntilRetirement,
-      error
-    }
-  };
-};
-
-/**
- * Calculate stability points using law-version-specific tier parameters
- */
-export const calculateStabilityPointsWithLawVersion = (
-  contributionPeriods: ContributionPeriod[],
-  _birthDate: string,
-  lawParams: LawCalculationParameters
-): number =>
-  stabilityBreakdown(contributiveYears(contributionPeriods), lawParams.stabilityTiers).points;
-
-export const calculateContributionPoint = (
-  monthlyGrossSalary: number,
-  averageGrossSalary: number
-): number => {
-  return monthlyGrossSalary / averageGrossSalary;
-};
-
 // Use the mean Gregorian month only for leftover days across disconnected jobs.
-// Thirty days in a 31-day month must not qualify as a complete calendar month.
 const DAYS_PER_MONTH = 365.2425 / 12;
 
-// Count inclusive employment dates. Merge consecutive jobs before measuring
-// calendar months so a change of employer never costs a contribution day.
-export function contributiveYears(periods: ContributionPeriod[]) {
+/**
+ * Measure exact inclusive calendar duration in years for an arbitrary list of date spans
+ * (merging adjacent or overlapping spans so employer switches never lose a day).
+ */
+function measureInclusiveYears(periods: Array<{ fromDate: string; toDate: string }>): number {
   const day = 86400000;
   const spans = periods
-    .filter(p => !p.nonContributiveType && (p.monthlyGrossSalary ?? 0) > 0 && p.fromDate && p.toDate)
-    .map(p => [Date.parse(p.fromDate), Date.parse(p.toDate) + day])
+    .filter(p => p.fromDate && p.toDate)
+    .map(p => {
+      const s = parseIsoDateParts(p.fromDate);
+      const e = parseIsoDateParts(p.toDate);
+      if (!s || !e) return [0, 0] as [number, number];
+      return [
+        Date.UTC(s.year, s.month, s.day),
+        Date.UTC(e.year, e.month, e.day) + day,
+      ] as [number, number];
+    })
     .filter(([start, end]) => end > start)
     .sort(([a], [b]) => a - b);
 
@@ -496,6 +287,465 @@ export function contributiveYears(periods: ContributionPeriod[]) {
   }
   return (months + days / DAYS_PER_MONTH) / 12;
 }
+
+/**
+ * Calculate exact points earned by a single period (single source of truth for main engine,
+ * charts, and period breakdown UI).
+ */
+export function calculatePeriodPoints(
+  period: ContributionPeriod,
+  options: {
+    contributesToPillarII?: boolean;
+    useMultiplicativeConditions?: boolean;
+    nonContributiveRates?: { military: number; university: number; childCare: number; medical: number };
+    workingConditionBonuses?: { groupII: number; groupI: number; specialConditions: number };
+  } = {}
+): number {
+  if (!period.fromDate || !period.toDate) return 0;
+
+  const {
+    contributesToPillarII = false,
+    useMultiplicativeConditions = false,
+    nonContributiveRates = { military: 0.25, university: 0.25, childCare: 0.25, medical: 0.20 },
+    workingConditionBonuses = {
+      groupII: GROUP_II_BONUS,
+      groupI: GROUP_I_BONUS,
+      specialConditions: SPECIAL_CONDITIONS_BONUS,
+    },
+  } = options;
+
+  if (period.nonContributiveType) {
+    // Art. 86(1): Medical leave uses actual indemnity when provided
+    if (period.nonContributiveType === 'medical' && (period.monthlyGrossSalary ?? 0) > 0) {
+      return getCachedHistoricalPoints(period.monthlyGrossSalary!, period.fromDate, period.toDate, false, 0, 1);
+    }
+    const years = measureInclusiveYears([period]);
+    const rate = nonContributiveRates[period.nonContributiveType] ?? 0;
+    return roundPoints5(years * rate);
+  }
+
+  if (!period.monthlyGrossSalary || period.monthlyGrossSalary <= 0) return 0;
+
+  let conditionBonus = 0;
+  switch (period.workingCondition) {
+    case 'groupII':
+      conditionBonus = workingConditionBonuses.groupII;
+      break;
+    case 'groupI':
+      conditionBonus = workingConditionBonuses.groupI;
+      break;
+    case 'specialConditions':
+      conditionBonus = workingConditionBonuses.specialConditions;
+      break;
+  }
+
+  if (useMultiplicativeConditions) {
+    return getCachedHistoricalPoints(
+      period.monthlyGrossSalary,
+      period.fromDate,
+      period.toDate,
+      contributesToPillarII,
+      0,
+      1 + conditionBonus
+    );
+  }
+
+  return getCachedHistoricalPoints(
+    period.monthlyGrossSalary,
+    period.fromDate,
+    period.toDate,
+    contributesToPillarII,
+    conditionBonus,
+    1
+  );
+}
+
+/**
+ * Count paid contributive years (inclusive dates, merged adjacent jobs).
+ * Used for stability points (Art. 85(3)) which only count paid contributive service.
+ */
+export function contributiveYears(periods: ContributionPeriod[]): number {
+  const paid = periods.filter(
+    p => !p.nonContributiveType && (p.monthlyGrossSalary ?? 0) > 0 && p.fromDate && p.toDate
+  );
+  return measureInclusiveYears(paid);
+}
+
+/**
+ * Count stage-eligibility years per Legea nr. 360/2023 Art. 47(4):
+ * paid contributive service PLUS child-care leave (Art. 14(1)(e)).
+ * Used for minimum (15 yr) and complete (Anexa 5) stage eligibility.
+ */
+export function stageEligibilityYears(periods: ContributionPeriod[]): number {
+  const qualifying = periods.filter(
+    p =>
+      p.fromDate &&
+      p.toDate &&
+      ((!p.nonContributiveType && (p.monthlyGrossSalary ?? 0) > 0) ||
+        p.nonContributiveType === 'childCare')
+  );
+  return measureInclusiveYears(qualifying);
+}
+
+function calculateCurrentAge(birthDate: string): number {
+  const parts = parseIsoDateParts(birthDate);
+  if (!parts) return 0;
+  const today = new Date();
+  let age = today.getFullYear() - parts.year;
+  if (
+    today.getMonth() < parts.month ||
+    (today.getMonth() === parts.month && today.getDate() < parts.day)
+  ) {
+    age--;
+  }
+  return age;
+}
+
+function accumulatedPoints(
+  contributionPeriods: ContributionPeriod[],
+  options: {
+    contributesToPillarII?: boolean;
+    useMultiplicativeConditions?: boolean;
+    stabilityTiersOverride?: typeof stabilityTiers;
+    nonContributiveRates?: { military: number; university: number; childCare: number; medical: number };
+    workingConditionBonuses?: { groupII: number; groupI: number; specialConditions: number };
+  } = {}
+) {
+  let contributionPoints = 0;
+  let nonContributivePoints = 0;
+  const totalContributiveYears = contributiveYears(contributionPeriods);
+  const eligYears = stageEligibilityYears(contributionPeriods);
+  const stabilityPoints = roundPoints5(
+    stabilityBreakdown(totalContributiveYears, options.stabilityTiersOverride).points
+  );
+
+  for (const period of contributionPeriods) {
+    const pts = calculatePeriodPoints(period, options);
+    if (period.nonContributiveType) {
+      nonContributivePoints += pts;
+    } else {
+      contributionPoints += pts;
+    }
+  }
+
+  contributionPoints = roundPoints5(contributionPoints);
+  nonContributivePoints = roundPoints5(nonContributivePoints);
+  const totalPoints = roundPoints5(contributionPoints + stabilityPoints + nonContributivePoints);
+
+  return {
+    contributionPoints,
+    stabilityPoints,
+    nonContributivePoints,
+    totalPoints,
+    totalContributiveYears,
+    eligibilityYears: eligYears,
+  };
+}
+
+// The interactive chart and PDF show accrued points even before pension eligibility.
+export function cumulativePointsByYear(
+  periods: ContributionPeriod[],
+  options: { contributesToPillarII?: boolean } = {}
+) {
+  const valid = periods.filter(p => p.fromDate && p.toDate && Date.parse(p.fromDate) <= Date.parse(p.toDate));
+  if (valid.length === 0) return [];
+  const first = Math.min(...valid.map(p => parseIsoDateParts(p.fromDate)?.year ?? new Date(p.fromDate).getUTCFullYear()));
+  const last = Math.max(...valid.map(p => parseIsoDateParts(p.toDate)?.year ?? new Date(p.toDate).getUTCFullYear()));
+  const rows = [];
+  for (let year = first; year <= last; year++) {
+    const cutoff = year + '-12-31';
+    const elapsed = valid
+      .filter(p => p.fromDate <= cutoff)
+      .map(p => (p.toDate > cutoff ? { ...p, toDate: cutoff } : p));
+    const points = accumulatedPoints(elapsed, { contributesToPillarII: options.contributesToPillarII });
+    rows.push({
+      year,
+      contributionPoints: Number(points.contributionPoints.toFixed(2)),
+      stabilityPoints: Number(points.stabilityPoints.toFixed(2)),
+      nonContributivePoints: Number(points.nonContributivePoints.toFixed(2)),
+      totalPoints: Number(points.totalPoints.toFixed(2)),
+    });
+  }
+  return rows;
+}
+
+/**
+ * Calculate monthly pension according to Legea nr. 360/2023:
+ * - Gross pension = Math.ceil(totalPoints × VPR)  (Art. 83(1)-(2))
+ * - Total points = contribution + stability + assimilated/non-contributive (5 decimals, Art. 85(11))
+ * - Working conditions = +0.25 / +0.50 monthly points (Art. 88)
+ * - Pillar II adjustment = (CAS - Pillar II) / CAS from May 2008 (Art. 85(12))
+ * - Anexa nr. 5 phased retirement age & complete stage + Art. 51 mothers' reduction
+ * - Minimum social pension floor (1,281 RON) & Net pension after CASS (10%) + income tax (10%) above 3,000 RON
+ */
+export const calculateMonthlyPension = (
+  contributionPeriods: ContributionPeriod[],
+  birthDate: string,
+  options: PensionCalculationOptions = {}
+): {
+  monthlyPension: number;
+  details: PensionDetails;
+} => {
+  const { gender, contributesToPillarII = false, childrenCount = 0 } = options;
+
+  const {
+    contributionPoints,
+    stabilityPoints,
+    nonContributivePoints,
+    totalPoints,
+    totalContributiveYears,
+    eligibilityYears,
+  } = accumulatedPoints(contributionPeriods, { contributesToPillarII });
+
+  const currentAge = calculateCurrentAge(birthDate);
+  const schedule = getStandardRetirementSchedule(birthDate, gender);
+
+  const hasCompleteStage = eligibilityYears >= schedule.completeContributionDecimal;
+  const childrenAgeReductionMonths = getChildrenAgeReductionMonths(gender, childrenCount, hasCompleteStage);
+  const effectiveAge = applyAgeReductions(
+    schedule.retirementAgeYears,
+    schedule.retirementAgeMonths,
+    childrenAgeReductionMonths,
+    gender
+  );
+
+  const yearsUntilRetirement = effectiveAge.months === 0
+    ? effectiveAge.years - currentAge
+    : Number((effectiveAge.decimal - currentAge).toFixed(1));
+
+  // According to Article 47(2) & 47(4), check if minimum contribution years are met
+  const minYears = schedule.minimumContributionDecimal;
+  if (eligibilityYears < minYears) {
+    const error = `You need ${Math.ceil(minYears - eligibilityYears)} more years to reach the minimum contribution period of ${schedule.minimumContributionYears} years`;
+    return {
+      monthlyPension: 0,
+      details: {
+        contributionPoints: 0,
+        stabilityPoints: 0,
+        nonContributivePoints: 0,
+        totalPoints: 0,
+        totalContributiveYears,
+        eligibilityYears,
+        monthlyPension: 0,
+        netMonthlyPension: 0,
+        netYearlyPension: 0,
+        cassDeduction: 0,
+        incomeTaxDeduction: 0,
+        socialIndemnityTopUp: 0,
+        effectiveGrossPension: 0,
+        standardRetirementAgeYears: schedule.retirementAgeYears,
+        standardRetirementAgeMonths: schedule.retirementAgeMonths,
+        effectiveRetirementAgeYears: effectiveAge.years,
+        effectiveRetirementAgeMonths: effectiveAge.months,
+        childrenAgeReductionMonths,
+        completeContributionYears: schedule.completeContributionYears,
+        completeContributionMonths: schedule.completeContributionMonths,
+        minimumContributionYears: schedule.minimumContributionYears,
+        pillarIIApplied: contributesToPillarII,
+        currentAge,
+        yearsUntilRetirement,
+        error,
+      },
+    };
+  }
+
+  // Art. 83(2): Fractions of a leu round up in favor of the pensioner
+  const vpr = getReferenceValue();
+  const monthlyPension = totalPoints > 0 ? Math.ceil(totalPoints * vpr) : 0;
+  const socialIndemnityTopUp =
+    monthlyPension > 0 && monthlyPension < MINIMUM_SOCIAL_PENSION
+      ? MINIMUM_SOCIAL_PENSION - monthlyPension
+      : 0;
+  const effectiveGrossPension = monthlyPension + socialIndemnityTopUp;
+  const tax = calculateNetPension(effectiveGrossPension);
+
+  return {
+    monthlyPension,
+    details: {
+      contributionPoints,
+      stabilityPoints,
+      nonContributivePoints,
+      totalPoints,
+      totalContributiveYears,
+      eligibilityYears,
+      monthlyPension,
+      netMonthlyPension: tax.netMonthly,
+      netYearlyPension: tax.netYearly,
+      cassDeduction: tax.cass,
+      incomeTaxDeduction: tax.incomeTax,
+      socialIndemnityTopUp,
+      effectiveGrossPension,
+      standardRetirementAgeYears: schedule.retirementAgeYears,
+      standardRetirementAgeMonths: schedule.retirementAgeMonths,
+      effectiveRetirementAgeYears: effectiveAge.years,
+      effectiveRetirementAgeMonths: effectiveAge.months,
+      childrenAgeReductionMonths,
+      completeContributionYears: schedule.completeContributionYears,
+      completeContributionMonths: schedule.completeContributionMonths,
+      minimumContributionYears: schedule.minimumContributionYears,
+      pillarIIApplied: contributesToPillarII,
+      currentAge,
+      yearsUntilRetirement,
+    },
+  };
+};
+
+/**
+ * Calculate monthly pension using specific law version parameters.
+ */
+export const calculateMonthlyPensionWithLawVersion = (
+  contributionPeriods: ContributionPeriod[],
+  birthDate: string,
+  lawParams: LawCalculationParameters,
+  options: PensionCalculationOptions = {}
+): {
+  monthlyPension: number;
+  details: PensionDetails;
+} => {
+  const { gender, contributesToPillarII = false, childrenCount = 0 } = options;
+  const useMultiplicative = !lawParams.additiveWorkingConditionBonus;
+
+  const {
+    contributionPoints,
+    stabilityPoints,
+    nonContributivePoints,
+    totalPoints,
+    totalContributiveYears,
+    eligibilityYears,
+  } = accumulatedPoints(contributionPeriods, {
+    contributesToPillarII,
+    useMultiplicativeConditions: useMultiplicative,
+    stabilityTiersOverride: lawParams.stabilityTiers,
+    nonContributiveRates: lawParams.nonContributiveRates,
+    workingConditionBonuses: {
+      groupII: lawParams.groupIIBonus,
+      groupI: lawParams.groupIBonus,
+      specialConditions: lawParams.specialConditionsBonus,
+    },
+  });
+
+  const currentAge = calculateCurrentAge(birthDate);
+  const schedule = lawParams.additiveWorkingConditionBonus
+    ? getStandardRetirementSchedule(birthDate, gender)
+    : {
+        retirementAgeYears: lawParams.retirementAge,
+        retirementAgeMonths: 0,
+        retirementAgeDecimal: lawParams.retirementAge,
+        completeContributionYears: lawParams.completeContributionYears,
+        completeContributionMonths: 0,
+        completeContributionDecimal: lawParams.completeContributionYears,
+        minimumContributionYears: lawParams.minimumContributionYears,
+        minimumContributionMonths: 0,
+        minimumContributionDecimal: lawParams.minimumContributionYears,
+      };
+
+  const hasCompleteStage = eligibilityYears >= schedule.completeContributionDecimal;
+  const childrenAgeReductionMonths = lawParams.additiveWorkingConditionBonus
+    ? getChildrenAgeReductionMonths(gender, childrenCount, hasCompleteStage)
+    : 0;
+  const effectiveAge = applyAgeReductions(
+    schedule.retirementAgeYears,
+    schedule.retirementAgeMonths,
+    childrenAgeReductionMonths,
+    gender
+  );
+
+  const yearsUntilRetirement = effectiveAge.months === 0
+    ? effectiveAge.years - currentAge
+    : Number((effectiveAge.decimal - currentAge).toFixed(1));
+
+  if (eligibilityYears < schedule.minimumContributionDecimal) {
+    const error = `You need ${Math.ceil(schedule.minimumContributionDecimal - eligibilityYears)} more years to reach the minimum contribution period of ${schedule.minimumContributionYears} years`;
+    return {
+      monthlyPension: 0,
+      details: {
+        contributionPoints: 0,
+        stabilityPoints: 0,
+        nonContributivePoints: 0,
+        totalPoints: 0,
+        totalContributiveYears,
+        eligibilityYears,
+        monthlyPension: 0,
+        netMonthlyPension: 0,
+        netYearlyPension: 0,
+        cassDeduction: 0,
+        incomeTaxDeduction: 0,
+        socialIndemnityTopUp: 0,
+        effectiveGrossPension: 0,
+        standardRetirementAgeYears: schedule.retirementAgeYears,
+        standardRetirementAgeMonths: schedule.retirementAgeMonths,
+        effectiveRetirementAgeYears: effectiveAge.years,
+        effectiveRetirementAgeMonths: effectiveAge.months,
+        childrenAgeReductionMonths,
+        completeContributionYears: schedule.completeContributionYears,
+        completeContributionMonths: schedule.completeContributionMonths,
+        minimumContributionYears: schedule.minimumContributionYears,
+        pillarIIApplied: contributesToPillarII,
+        currentAge,
+        yearsUntilRetirement,
+        error,
+      },
+    };
+  }
+
+  const rawPension = totalPoints * lawParams.vprValue;
+  const monthlyPension = lawParams.additiveWorkingConditionBonus
+    ? Math.ceil(rawPension)
+    : rawPension;
+  const socialIndemnityTopUp =
+    monthlyPension > 0 && monthlyPension < MINIMUM_SOCIAL_PENSION
+      ? MINIMUM_SOCIAL_PENSION - monthlyPension
+      : 0;
+  const effectiveGrossPension = monthlyPension + socialIndemnityTopUp;
+  const tax = calculateNetPension(effectiveGrossPension);
+
+  return {
+    monthlyPension,
+    details: {
+      contributionPoints,
+      stabilityPoints,
+      nonContributivePoints,
+      totalPoints,
+      totalContributiveYears,
+      eligibilityYears,
+      monthlyPension,
+      netMonthlyPension: tax.netMonthly,
+      netYearlyPension: tax.netYearly,
+      cassDeduction: tax.cass,
+      incomeTaxDeduction: tax.incomeTax,
+      socialIndemnityTopUp,
+      effectiveGrossPension,
+      standardRetirementAgeYears: schedule.retirementAgeYears,
+      standardRetirementAgeMonths: schedule.retirementAgeMonths,
+      effectiveRetirementAgeYears: effectiveAge.years,
+      effectiveRetirementAgeMonths: effectiveAge.months,
+      childrenAgeReductionMonths,
+      completeContributionYears: schedule.completeContributionYears,
+      completeContributionMonths: schedule.completeContributionMonths,
+      minimumContributionYears: schedule.minimumContributionYears,
+      pillarIIApplied: contributesToPillarII,
+      currentAge,
+      yearsUntilRetirement,
+    },
+  };
+};
+
+/**
+ * Calculate stability points using law-version-specific tier parameters
+ */
+export const calculateStabilityPointsWithLawVersion = (
+  contributionPeriods: ContributionPeriod[],
+  _birthDate: string,
+  lawParams: LawCalculationParameters
+): number =>
+  stabilityBreakdown(contributiveYears(contributionPeriods), lawParams.stabilityTiers).points;
+
+export const calculateContributionPoint = (
+  monthlyGrossSalary: number,
+  averageGrossSalary: number
+): number => {
+  return monthlyGrossSalary / averageGrossSalary;
+};
 
 const stabilityTiers = [
   { startYear: TIER1_START, endYear: TIER1_END, pointsPerYear: TIER1_POINTS },
@@ -524,42 +774,54 @@ export const calculateStabilityPoints: (periods: ContributionPeriod[], birthDate
   periods => stabilityBreakdown(contributiveYears(periods)).points;
 
 /**
- * Calculate the penalty percentage for early retirement
- * @param yearsEarly Number of years before standard retirement age
- * @returns The penalty percentage (e.g., 6% per year)
+ * Art. 58 (Tabelul nr. 4) & Art. 56: Monthly early-retirement penalty percentage
+ * based on years worked over the complete contribution stage.
+ * - < 0 years over complete stage: not eligible (returns null)
+ * - 0 to < 1 year over: 0.40% / month (4.80% / year)
+ * - 1 to < 2 years over: 0.35% / month (4.20% / year)
+ * - 2 to < 3 years over: 0.30% / month (3.60% / year)
+ * - 3 to < 4 years over: 0.25% / month (3.00% / year)
+ * - 4 to < 5 years over: 0.20% / month (2.40% / year)
+ * - >= 5 years over: 0% (Art. 56 — penalty-free retirement up to 5 years early)
  */
-export const calculateEarlyRetirementPenalty = (yearsEarly: number): number => {
+export const getEarlyRetirementMonthlyPenaltyRate = (excessYearsOverComplete: number): number | null => {
+  if (excessYearsOverComplete < 0) return null;
+  if (excessYearsOverComplete >= 5) return 0;
+  if (excessYearsOverComplete >= 4) return 0.20;
+  if (excessYearsOverComplete >= 3) return 0.25;
+  if (excessYearsOverComplete >= 2) return 0.30;
+  if (excessYearsOverComplete >= 1) return 0.35;
+  return 0.40;
+};
+
+/**
+ * Calculate the penalty percentage for early retirement per Legea nr. 360/2023 Art. 58 Table 4 & Art. 56.
+ * @param yearsEarly Number of years before standard retirement age (1–5)
+ * @param excessYearsOverComplete Years contributed beyond the complete stage (default 0 -> 0.40%/month)
+ */
+export const calculateEarlyRetirementPenalty = (
+  yearsEarly: number,
+  excessYearsOverComplete: number = 0
+): number => {
   if (yearsEarly <= 0) return 0;
-  if (yearsEarly > MAX_EARLY_RETIREMENT_YEARS) return MAX_EARLY_RETIREMENT_YEARS * EARLY_RETIREMENT_PENALTY_PER_YEAR;
-  return yearsEarly * EARLY_RETIREMENT_PENALTY_PER_YEAR;
+  const cappedYears = Math.min(yearsEarly, MAX_EARLY_RETIREMENT_YEARS);
+  const monthlyRate = getEarlyRetirementMonthlyPenaltyRate(Math.max(0, excessYearsOverComplete)) ?? 0.40;
+  return Number((cappedYears * 12 * monthlyRate).toFixed(2));
 };
 
 /**
  * Calculate the reduced pension amount after applying early retirement penalty
- * @param standardMonthlyPension The full monthly pension at standard retirement age
- * @param penaltyPercentage The penalty percentage to apply
- * @returns The reduced monthly pension amount
  */
 export const calculateReducedPension = (
   standardMonthlyPension: number,
   penaltyPercentage: number
 ): number => {
   const reductionFactor = 1 - (penaltyPercentage / 100);
-  return standardMonthlyPension * reductionFactor;
+  return Math.ceil(standardMonthlyPension * reductionFactor);
 };
 
 /**
- * Calculate early retirement scenarios with penalties
- * Generates scenarios for retiring 1-5 years early with corresponding penalties
- *
- * @param standardMonthlyPension The full monthly pension at standard retirement age
- * @param currentAge Current age of the person
- * @param totalContributiveYears Total years of contributions
- * @returns EarlyRetirementAnalysis object with all scenarios
- */
-/**
  * Clear all pension calculation caches
- * Call this when underlying data changes (e.g., VPR update, period changes)
  */
 export const clearPensionCache = (): void => {
   pensionCache.clearAll();
@@ -568,40 +830,43 @@ export const clearPensionCache = (): void => {
 export const calculateEarlyRetirementScenarios = (
   standardMonthlyPension: number,
   currentAge: number,
-  totalContributiveYears: number
+  totalContributiveYears: number,
+  options: { birthDate?: string; gender?: Gender } = {}
 ): EarlyRetirementAnalysis => {
-  const scenarios: EarlyRetirementScenario[] = [];
+  const schedule = getStandardRetirementSchedule(options.birthDate, options.gender);
+  const standardRetirementAge = schedule.retirementAgeYears;
+  const completeYears = schedule.completeContributionDecimal;
+  const minimumEarlyAge = standardRetirementAge - MAX_EARLY_RETIREMENT_YEARS;
 
-  // Calculate standard yearly pension
+  const scenarios: EarlyRetirementScenario[] = [];
   const standardYearlyPension = standardMonthlyPension * 12;
 
-  // Determine if the person can retire early at all
-  // Requires complete contribution period (35 years) for early retirement eligibility
-  const hasCompleteContribution = totalContributiveYears >= COMPLETE_CONTRIBUTION_YEARS;
+  const excessYears = totalContributiveYears - completeYears;
+  const hasCompleteContribution = excessYears >= 0;
+  const monthlyPenaltyRate = getEarlyRetirementMonthlyPenaltyRate(Math.max(0, excessYears)) ?? 0.40;
+  const isPenaltyFree = hasCompleteContribution && excessYears >= 5;
+  const annualPenaltyRate = Number((monthlyPenaltyRate * 12).toFixed(2));
 
-  // Generate scenarios for 1 to MAX_EARLY_RETIREMENT_YEARS years early
   for (let yearsEarly = 1; yearsEarly <= MAX_EARLY_RETIREMENT_YEARS; yearsEarly++) {
-    const retirementAge = RETIREMENT_AGE - yearsEarly;
-    const penaltyPercentage = calculateEarlyRetirementPenalty(yearsEarly);
+    const retirementAge = standardRetirementAge - yearsEarly;
+    const penaltyPercentage = isPenaltyFree
+      ? 0
+      : calculateEarlyRetirementPenalty(yearsEarly, Math.max(0, excessYears));
 
-    // Determine eligibility for this scenario
     let isEligible = true;
     let eligibilityReason: string | undefined;
 
-    // Check if person meets minimum contribution requirements
     if (!hasCompleteContribution) {
       isEligible = false;
       eligibilityReason = 'needsCompleteContribution';
     }
 
-    // Check if person is already past this early retirement age
     if (currentAge > retirementAge) {
       isEligible = false;
       eligibilityReason = 'alreadyPastAge';
     }
 
-    // Check minimum early retirement age
-    if (retirementAge < MINIMUM_EARLY_RETIREMENT_AGE) {
+    if (retirementAge < minimumEarlyAge) {
       isEligible = false;
       eligibilityReason = 'belowMinimumAge';
     }
@@ -617,125 +882,110 @@ export const calculateEarlyRetirementScenarios = (
       penaltyPercentage,
       reducedMonthlyPension,
       reducedYearlyPension,
-      monthlyPensionLoss: standardMonthlyPension - reducedMonthlyPension,
-      yearlyPensionLoss: standardYearlyPension - reducedYearlyPension,
+      monthlyPensionLoss: Math.max(0, standardMonthlyPension - reducedMonthlyPension),
+      yearlyPensionLoss: Math.max(0, standardYearlyPension - reducedYearlyPension),
       isEligible,
-      eligibilityReason
+      eligibilityReason,
     });
   }
 
-  // Determine the earliest possible retirement age for this person
   const eligibleScenarios = scenarios.filter(s => s.isEligible);
   const earliestRetirementAge = eligibleScenarios.length > 0
     ? Math.min(...eligibleScenarios.map(s => s.retirementAge))
-    : RETIREMENT_AGE;
+    : standardRetirementAge;
 
   return {
-    standardRetirementAge: RETIREMENT_AGE,
+    standardRetirementAge,
+    standardRetirementAgeMonths: schedule.retirementAgeMonths,
     standardMonthlyPension,
     standardYearlyPension,
-    minimumEarlyRetirementAge: MINIMUM_EARLY_RETIREMENT_AGE,
-    penaltyPerYearEarly: EARLY_RETIREMENT_PENALTY_PER_YEAR,
+    minimumEarlyRetirementAge: minimumEarlyAge,
+    penaltyPerYearEarly: annualPenaltyRate,
+    monthlyPenaltyRate: hasCompleteContribution ? monthlyPenaltyRate : 0.40,
+    isPenaltyFree,
+    excessYearsOverComplete: Math.max(0, Number(excessYears.toFixed(2))),
+    completeContributionYears: schedule.completeContributionYears,
     scenarios,
     currentAge,
-    canRetireEarly: hasCompleteContribution && currentAge < RETIREMENT_AGE,
-    earliestRetirementAge
+    canRetireEarly: hasCompleteContribution && currentAge < standardRetirementAge,
+    earliestRetirementAge,
   };
 };
 
 /**
- * Calculate years worked in a specific working condition
- * @param contributionPeriods Array of contribution periods
- * @param workingCondition The working condition to filter by
- * @returns Number of years worked in that condition
+ * Calculate inclusive years worked in a specific working condition
  */
 export const calculateYearsInCondition = (
   contributionPeriods: ContributionPeriod[],
   workingCondition: WorkingCondition
 ): number => {
-  return contributionPeriods
-    .filter(p => p.workingCondition === workingCondition && p.fromDate && p.toDate && !p.nonContributiveType)
-    .reduce((total, period) => {
-      const from = new Date(period.fromDate);
-      const to = new Date(period.toDate);
-      const years = (to.getTime() - from.getTime()) / (1000 * 60 * 60 * 24 * 365.25);
-      return total + years;
-    }, 0);
+  const matching = contributionPeriods.filter(
+    p => p.workingCondition === workingCondition && p.fromDate && p.toDate && !p.nonContributiveType
+  );
+  return measureInclusiveYears(matching);
 };
 
 /**
- * Calculate special retirement eligibility for workers in special conditions
- * Based on Romanian pension law (Legea 263/2010), workers in Group I, Group II,
- * and special conditions can retire earlier with reduced retirement ages.
- *
- * @param contributionPeriods Array of contribution periods
- * @param birthDate Birth date string
- * @param totalContributiveYears Total years of contributions
- * @returns SpecialRetirementAnalysis object with eligibility for each category
+ * Calculate special retirement eligibility per Legea nr. 360/2023 Art. 48 (Tables 1 & 2) and Art. 54.
+ * - Group II / condiții deosebite (Table 1): 4 months per full year worked, max 7 years (21+ yrs)
+ * - Group I / condiții speciale (Table 2): 6 months per full year worked, max 10 years (20+ yrs)
+ * - Art. 48(1) requires complete contribution stage; Art. 54 caps total reduction at 11 years and
+ *   sets minimum age floors of 52 (women) / 54 (men).
  */
 export const calculateSpecialRetirementEligibility = (
   contributionPeriods: ContributionPeriod[],
   birthDate: string,
-  totalContributiveYears: number
+  totalContributiveYears: number,
+  options: { gender?: Gender; childrenCount?: number } = {}
 ): SpecialRetirementAnalysis => {
-  // Calculate current age
-  const today = new Date();
-  const birth = new Date(birthDate);
-  let currentAge = today.getFullYear() - birth.getFullYear();
-  if (
-    today.getMonth() < birth.getMonth() ||
-    (today.getMonth() === birth.getMonth() && today.getDate() < birth.getDate())
-  ) {
-    currentAge--;
-  }
+  const currentAge = calculateCurrentAge(birthDate);
+  const schedule = getStandardRetirementSchedule(birthDate, options.gender);
+  const meetsCompleteContribution = totalContributiveYears >= schedule.completeContributionDecimal;
 
-  // Check if minimum contribution is met
-  const meetsMinimumContribution = totalContributiveYears >= MINIMUM_CONTRIBUTION_YEARS;
-
-  // Check if there are any special condition periods
   const hasSpecialConditionPeriods = contributionPeriods.some(
     p => p.workingCondition && p.workingCondition !== 'normal' && !p.nonContributiveType
   );
 
-  // Calculate eligibility for each special retirement category
   const eligibilities: SpecialRetirementEligibility[] = SPECIAL_RETIREMENT_CATEGORIES.map(category => {
     const yearsInCondition = calculateYearsInCondition(contributionPeriods, category.workingCondition);
-    const meetsMinimumYearsRequirement = yearsInCondition >= category.minimumSpecialWorkYears;
+    const fullYears = Math.floor(yearsInCondition);
+    const meetsMinimumYearsRequirement = fullYears >= category.minimumSpecialWorkYears;
 
-    // Calculate proportional retirement age reduction based on actual years worked
-    // Full reduction requires minimum years, partial reduction proportional to years worked
-    let effectiveAgeReduction = 0;
-    if (yearsInCondition > 0) {
-      if (meetsMinimumYearsRequirement) {
-        effectiveAgeReduction = category.retirementAgeReduction;
-      } else {
-        // Proportional reduction for partial years (at least 50% of minimum)
-        const proportionWorked = yearsInCondition / category.minimumSpecialWorkYears;
-        if (proportionWorked >= 0.5) {
-          effectiveAgeReduction = Math.floor(category.retirementAgeReduction * proportionWorked);
-        }
-      }
-    }
+    const rawReductionMonths = category.workingCondition === 'groupII'
+      ? getGroupIIAgeReductionMonths(fullYears)
+      : getGroupIOrSpecialAgeReductionMonths(fullYears);
 
-    const eligibleRetirementAge = RETIREMENT_AGE - effectiveAgeReduction;
-    const yearsUntilEligibility = Math.max(0, eligibleRetirementAge - currentAge);
-    const isCurrentlyEligible = currentAge >= eligibleRetirementAge &&
-                                meetsMinimumContribution &&
-                                yearsInCondition > 0;
+    const effective = applyAgeReductions(
+      schedule.retirementAgeYears,
+      schedule.retirementAgeMonths,
+      rawReductionMonths,
+      options.gender
+    );
+
+    const eligibleRetirementAge = Number(effective.decimal.toFixed(2));
+    const yearsUntilEligibility = Math.max(0, Number((effective.decimal - currentAge).toFixed(1)));
+    const isCurrentlyEligible = currentAge >= effective.decimal &&
+      meetsCompleteContribution &&
+      fullYears >= 1;
 
     return {
-      category,
+      category: {
+        ...category,
+        reducedRetirementAge: schedule.retirementAgeYears - category.retirementAgeReduction,
+      },
       yearsInSpecialConditions: yearsInCondition,
       meetsMinimumYearsRequirement,
       currentAge,
       eligibleRetirementAge,
+      eligibleRetirementAgeYears: effective.years,
+      eligibleRetirementAgeMonths: effective.months,
+      ageReductionMonths: effective.appliedReductionMonths,
       yearsUntilEligibility,
       isCurrentlyEligible,
-      meetsMinimumContribution
+      meetsMinimumContribution: meetsCompleteContribution,
     };
   });
 
-  // Find the best (earliest) retirement option
   const eligibleCategories = eligibilities.filter(e => e.yearsInSpecialConditions > 0);
   const earliestSpecialRetirementAge = eligibleCategories.length > 0
     ? Math.min(...eligibleCategories.map(e => e.eligibleRetirementAge))
@@ -748,12 +998,12 @@ export const calculateSpecialRetirementEligibility = (
     : null;
 
   return {
-    standardRetirementAge: RETIREMENT_AGE,
+    standardRetirementAge: schedule.retirementAgeYears,
     currentAge,
     totalContributiveYears,
     hasSpecialConditionPeriods,
     eligibilities,
     earliestSpecialRetirementAge,
-    bestCategory
+    bestCategory,
   };
 };

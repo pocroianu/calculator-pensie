@@ -64,6 +64,8 @@ export interface LawCalculationParameters {
   stabilityTiers: StabilityTier[];
   /** Non-contributive period point rates */
   nonContributiveRates: NonContributiveRates;
+  /** Whether working condition bonuses are flat additive points/month (Art. 88, Legea 360/2023) vs multiplicative */
+  additiveWorkingConditionBonus?: boolean;
 }
 
 export interface StabilityTier {

@@ -106,7 +106,7 @@
       "startDate": "Data de început a acestei perioade de angajare sau necontributive.",
       "endDate": "Data de sfârșit a acestei perioade de angajare sau necontributive.",
       "company": "Opțional: Numele companiei sau organizației unde ați lucrat.",
-      "workingCondition": "Selectați condițiile de muncă pentru această perioadă. Condițiile speciale acordă puncte bonus: Grupa II +25%, Grupa I +50%, Speciale +50%.",
+      "workingCondition": "Conform art. 88 din Legea nr. 360/2023, activitatea în grupa a II-a / condiții deosebite adaugă +0,25 puncte/lună (+0,25/an), iar grupa I / condiții speciale adaugă +0,50 puncte/lună (+0,50/an), plus reducerea vârstei de pensionare (art. 48).",
       "nonContributiveType": "Tipul perioadei necontributive. Diferite tipuri câștigă rate diferite de puncte pe an.",
       "contributionPoints": "Puncte câștigate în funcție de salariul comparat cu media națională. Salariu mai mare = mai multe puncte.",
       "stabilityPoints": "Primești puncte de stabilitate după 25 de ani de contribuții. Pentru anii 26–30 primești 0,5 puncte pe an, pentru anii 31–35 câte 0,75, iar după 35 de ani câte 1 punct pe an.",
@@ -251,7 +251,8 @@
     "nextMonth": "Luna următoare",
     "swipeToNavigate": "Glisați stânga/dreapta pentru a schimba luna",
     "swipeToDelete": "Glisați spre stânga pentru a șterge o perioadă",
-    "loading": "Se încarcă..."
+    "loading": "Se încarcă...",
+    "yearShort": "an"
   },
   "nav": {
     "quickActions": "Acțiuni rapide"
@@ -466,7 +467,25 @@
       "title": "Despre tine",
       "birthDate": "Data nașterii",
       "plannedRetirementYear": "Anul în care vrei să te pensionezi",
-      "use2061": "Folosește {{year}}"
+      "use2061": "Folosește {{year}}",
+      "gender": {
+        "label": "Sex (Anexa nr. 5)",
+        "unspecified": "Nespecificat",
+        "female": "Femeie",
+        "male": "Bărbat",
+        "hint": "Pentru femei, vârsta standard și stagiul complet cresc treptat până în 2035 (Anexa nr. 5)."
+      },
+      "pillarII": {
+        "label": "Contribuție Pilonul II (pensie privată)",
+        "no": "Nu",
+        "yes": "Da (Pilon II)",
+        "hint": "Conform art. 85 alin. (12), cota virată la Pilonul II (4,75% din CAS de 25%) reduce proporțional punctajul Pilon I din mai 2008.",
+        "mandatoryHint": "Obligatoriu pentru persoanele născute din 1973: reduce punctajul Pilon I cu 19% din 2024 (cota de 4,75% merge în contul tău privat)."
+      },
+      "children": {
+        "label": "Copii născuți / adoptați și crescuți (Art. 51)",
+        "hint": "La stagiul complet contributiv, vârsta standard se reduce cu 6 luni pentru fiecare copil (până la 3 ani și 6 luni pentru 7+ copii)."
+      }
     },
     "contributionPeriods": {
       "title": "Unde și când ai lucrat",
@@ -563,7 +582,8 @@
         "title": "Vârsta și anii lucrați",
         "currentAge": "Vârsta ta",
         "retirementAge": "Vârsta de pensionare",
-        "years": "ani"
+        "years": "ani",
+        "yearsAndMonths": "{{years}} ani, {{months}} luni"
       },
       "contributionProgress": {
         "title": "Ani lucrați",
@@ -594,7 +614,12 @@
         "standardAge": "Vârsta standard",
         "basedOn": "Bazat pe {{points}} puncte totale",
         "formula": "Pensia lunară este numărul de puncte înmulțit cu valoarea unui punct.",
-        "completeMinimum": "Ai nevoie de cel puțin 15 ani lucrați ca să vezi o sumă"
+        "completeMinimum": "Ai nevoie de cel puțin 15 ani lucrați ca să vezi o sumă",
+        "netMonthly": "Net estimat (în mână)",
+        "taxBreakdown": "CASS 10%: -{{cass}} · Impozit 10%: -{{tax}} (peste {{threshold}})",
+        "taxExempt": "Scutit de CASS și impozit (sub plafonul de {{threshold}})",
+        "socialIndemnityNote": "Se completează automat la indemnizația socială minimă de {{minimum}} (+{{topUp}}).",
+        "pillarIINote": "Include ajustarea Pilon II (art. 85 alin. 12)"
       }
     },
     "gapAnalysis": {

@@ -106,7 +106,7 @@
       "startDate": "La date de debut de cette periode d'emploi ou non contributive.",
       "endDate": "La date de fin de cette periode d'emploi ou non contributive.",
       "company": "Facultatif : Le nom de l'entreprise ou de l'organisation ou vous avez travaille.",
-      "workingCondition": "Selectionnez les conditions de travail pour cette periode. Les conditions speciales accordent des points bonus : Grupa II +25%, Grupa I +50%, Speciales +50%.",
+      "workingCondition": "Selon l’art. 88 de la Loi 360/2023, le Groupe II / conditions difficiles ajoute +0,25 point/mois (+0,25/an) et le Groupe I / conditions spéciales +0,50 point/mois (+0,50/an), plus une réduction d’âge (Art. 48).",
       "nonContributiveType": "Le type de periode non contributive. Les differents types rapportent des taux de points differents par an.",
       "contributionPoints": "Points gagnes en fonction de votre salaire par rapport a la moyenne nationale. Salaire plus eleve = plus de points.",
       "stabilityPoints": "Après 25 ans de cotisations, vous gagnez 0,5 point par an de la 26e à la 30e année, 0,75 de la 31e à la 35e, puis 1 point par an.",
@@ -251,7 +251,8 @@
     "nextMonth": "Mois suivant",
     "swipeToNavigate": "Balayez a gauche/droite pour changer de mois",
     "swipeToDelete": "Balayez vers la gauche sur une periode pour la supprimer",
-    "loading": "Chargement..."
+    "loading": "Chargement...",
+    "yearShort": "an"
   },
   "nav": {
     "quickActions": "Actions rapides"
@@ -460,7 +461,25 @@
       "title": "Informations Personnelles",
       "birthDate": "Date de Naissance",
       "plannedRetirementYear": "Annee de Retraite Prevue",
-      "use2061": "Utiliser {{year}}"
+      "use2061": "Utiliser {{year}}",
+      "gender": {
+        "label": "Sexe (Annexe 5)",
+        "unspecified": "Non spécifié",
+        "female": "Femme",
+        "male": "Homme",
+        "hint": "Pour les femmes, l’âge légal et la durée complète augmentent progressivement jusqu’en 2035 (Annexe 5)."
+      },
+      "pillarII": {
+        "label": "Pilier II (retraite privée obligatoire)",
+        "no": "Non",
+        "yes": "Oui (Pilier II)",
+        "hint": "Selon l’art. 85(12), la part versée au Pilier II (4,75 % des 25 % de CAS) réduit proportionnellement les points du Pilier I depuis mai 2008.",
+        "mandatoryHint": "Obligatoire à partir de 1973 : réduit les points du Pilier I de 19 % dès 2024 (4,75 % sont versés sur votre fonds privé)."
+      },
+      "children": {
+        "label": "Enfants élevés (Art. 51)",
+        "hint": "Avec la durée complète de cotisation, l’âge légal baisse de 6 mois par enfant (jusqu’à 3 ans et 6 mois pour 7+ enfants)."
+      }
     },
     "contributionPeriods": {
       "title": "Periodes de Cotisation",
@@ -557,7 +576,8 @@
         "title": "Chronologie",
         "currentAge": "Age Actuel",
         "retirementAge": "Age de la Retraite",
-        "years": "ans"
+        "years": "ans",
+        "yearsAndMonths": "{{years}} ans, {{months}} mois"
       },
       "contributionProgress": {
         "title": "Progression des Cotisations",
@@ -588,7 +608,12 @@
         "standardAge": "Âge légal",
         "basedOn": "Base sur {{points}} points au total",
         "formula": "Base sur la formule de calcul de pension roumaine 2024",
-        "completeMinimum": "Completez la periode minimale de cotisation pour voir votre pension estimee"
+        "completeMinimum": "Completez la periode minimale de cotisation pour voir votre pension estimee",
+        "netMonthly": "Net estimé (perçu)",
+        "taxBreakdown": "CASS 10 % : -{{cass}} · Impôt 10 % : -{{tax}} (au-delà de {{threshold}})",
+        "taxExempt": "Exonéré de CASS et d’impôt (sous le seuil de {{threshold}})",
+        "socialIndemnityNote": "Complété jusqu’à l’indemnité sociale minimale de {{minimum}} (+{{topUp}}).",
+        "pillarIINote": "Inclut l’ajustement Pilier II (Art. 85(12))"
       }
     },
     "gapAnalysis": {

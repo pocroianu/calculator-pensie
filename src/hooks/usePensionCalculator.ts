@@ -99,17 +99,25 @@ export const usePensionCalculator = () => {
 
     // Use law-version-aware calculation when a historical law version is selected,
     // otherwise use the standard calculation (which uses VPR from config)
+    const calcOptions = {
+      gender: inputs.gender,
+      contributesToPillarII: inputs.contributesToPillarII,
+      childrenCount: inputs.childrenCount,
+    };
+
     let result;
     if (lawVersion.isHistoricalVersion) {
       result = calculateMonthlyPensionWithLawVersion(
         inputs.contributionPeriods,
         inputs.birthDate,
         lawVersion.parameters,
+        calcOptions,
       );
     } else {
       result = calculateMonthlyPension(
         inputs.contributionPeriods,
         inputs.birthDate,
+        calcOptions,
       );
     }
 

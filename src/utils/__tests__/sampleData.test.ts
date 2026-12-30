@@ -22,7 +22,7 @@ describe('sample data', () => {
     const rows = cumulativePointsByYear(contributionPeriods);
     expect(rows.find(row => row.year === 2020)?.stabilityPoints).toBe(0);
     expect(rows.find(row => row.year === 2021)?.stabilityPoints).toBe(0.5);
-    expect(rows[rows.length - 1]).toMatchObject({ stabilityPoints: result.details.stabilityPoints, totalPoints: 32.56 });
+    expect(rows[rows.length - 1]).toMatchObject({ stabilityPoints: result.details.stabilityPoints, totalPoints: Number(result.details.totalPoints.toFixed(2)) });
   });
 
   it('recognises the untouched example', () => {

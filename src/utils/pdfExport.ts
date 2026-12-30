@@ -15,6 +15,9 @@ export interface PdfExportData {
     nonContributivePoints?: number;
     totalPoints: number;
     totalContributiveYears?: number;
+    netMonthlyPension?: number;
+    cassDeduction?: number;
+    incomeTaxDeduction?: number;
     currentAge?: number;
     yearsUntilRetirement?: number;
   };
@@ -212,6 +215,16 @@ export function exportToPdf(
   doc.setFontSize(10);
   doc.setTextColor(...lightGray);
   doc.text(t('pension.stats.pointsBreakdown.totalPoints'), margin + 140, yPos + 32);
+
+  if (data.pensionDetails.netMonthlyPension !== undefined && data.pensionDetails.netMonthlyPension > 0) {
+    doc.setFontSize(9);
+    doc.setTextColor(...textColor);
+    doc.text(
+      `${t('pension.stats.pensionEstimate.netMonthly')}: ${formatCurrency(data.pensionDetails.netMonthlyPension)}`,
+      margin + 5,
+      yPos + 38
+    );
+  }
 
   yPos += 50;
 

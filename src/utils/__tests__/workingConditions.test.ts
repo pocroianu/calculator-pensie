@@ -158,43 +158,37 @@ describe('Working Conditions Calculations', () => {
         expect(result.details.error).toBeUndefined();
       });
 
-      it('Group II should increase points by 25%', () => {
-        const normalPeriod = createContributionPeriod('2000-01-01', '2020-01-01', 5000, 'normal');
-        const groupIIPeriod = createContributionPeriod('2000-01-01', '2020-01-01', 5000, 'groupII');
+      it('Group II should add flat +0.25 points per year (Legea 360/2023 Art. 88)', () => {
+        const normalPeriod = createContributionPeriod('2000-01-01', '2019-12-31', 5000, 'normal');
+        const groupIIPeriod = createContributionPeriod('2000-01-01', '2019-12-31', 5000, 'groupII');
 
         const normalResult = calculateMonthlyPension([normalPeriod], standardBirthDate);
         const groupIIResult = calculateMonthlyPension([groupIIPeriod], standardBirthDate);
 
-        const expectedRatio = 1.25;
-        const actualRatio = groupIIResult.details.contributionPoints / normalResult.details.contributionPoints;
-
-        expect(actualRatio).toBeCloseTo(expectedRatio, 2);
+        // 20 full years * 0.25 points/year = +5.00 points
+        expect(groupIIResult.details.contributionPoints - normalResult.details.contributionPoints).toBeCloseTo(5.0, 2);
       });
 
-      it('Group I should increase points by 50%', () => {
-        const normalPeriod = createContributionPeriod('2000-01-01', '2020-01-01', 5000, 'normal');
-        const groupIPeriod = createContributionPeriod('2000-01-01', '2020-01-01', 5000, 'groupI');
+      it('Group I should add flat +0.50 points per year (Legea 360/2023 Art. 88)', () => {
+        const normalPeriod = createContributionPeriod('2000-01-01', '2019-12-31', 5000, 'normal');
+        const groupIPeriod = createContributionPeriod('2000-01-01', '2019-12-31', 5000, 'groupI');
 
         const normalResult = calculateMonthlyPension([normalPeriod], standardBirthDate);
         const groupIResult = calculateMonthlyPension([groupIPeriod], standardBirthDate);
 
-        const expectedRatio = 1.50;
-        const actualRatio = groupIResult.details.contributionPoints / normalResult.details.contributionPoints;
-
-        expect(actualRatio).toBeCloseTo(expectedRatio, 2);
+        // 20 full years * 0.50 points/year = +10.00 points
+        expect(groupIResult.details.contributionPoints - normalResult.details.contributionPoints).toBeCloseTo(10.0, 2);
       });
 
-      it('Special conditions should increase points by 50%', () => {
-        const normalPeriod = createContributionPeriod('2000-01-01', '2020-01-01', 5000, 'normal');
-        const specialPeriod = createContributionPeriod('2000-01-01', '2020-01-01', 5000, 'specialConditions');
+      it('Special conditions should add flat +0.50 points per year (Legea 360/2023 Art. 88)', () => {
+        const normalPeriod = createContributionPeriod('2000-01-01', '2019-12-31', 5000, 'normal');
+        const specialPeriod = createContributionPeriod('2000-01-01', '2019-12-31', 5000, 'specialConditions');
 
         const normalResult = calculateMonthlyPension([normalPeriod], standardBirthDate);
         const specialResult = calculateMonthlyPension([specialPeriod], standardBirthDate);
 
-        const expectedRatio = 1.50;
-        const actualRatio = specialResult.details.contributionPoints / normalResult.details.contributionPoints;
-
-        expect(actualRatio).toBeCloseTo(expectedRatio, 2);
+        // 20 full years * 0.50 points/year = +10.00 points
+        expect(specialResult.details.contributionPoints - normalResult.details.contributionPoints).toBeCloseTo(10.0, 2);
       });
 
       it('Group I and special conditions should produce same point increase', () => {
@@ -302,22 +296,23 @@ describe('Working Conditions Calculations', () => {
         expect(result.monthlyPension).toBeGreaterThan(0);
       });
 
-      it('bonus multiplier should scale proportionally with salary', () => {
-        const lowSalaryNormal = createContributionPeriod('2000-01-01', '2020-01-01', 1000, 'normal');
-        const lowSalaryGroupI = createContributionPeriod('2000-01-01', '2020-01-01', 1000, 'groupI');
-        const highSalaryNormal = createContributionPeriod('2000-01-01', '2020-01-01', 10000, 'normal');
-        const highSalaryGroupI = createContributionPeriod('2000-01-01', '2020-01-01', 10000, 'groupI');
+      it('additive Art. 88 bonus should be independent of salary level', () => {
+        const lowSalaryNormal = createContributionPeriod('2000-01-01', '2019-12-31', 1000, 'normal');
+        const lowSalaryGroupI = createContributionPeriod('2000-01-01', '2019-12-31', 1000, 'groupI');
+        const highSalaryNormal = createContributionPeriod('2000-01-01', '2019-12-31', 10000, 'normal');
+        const highSalaryGroupI = createContributionPeriod('2000-01-01', '2019-12-31', 10000, 'groupI');
 
         const lowNormalResult = calculateMonthlyPension([lowSalaryNormal], standardBirthDate);
         const lowGroupIResult = calculateMonthlyPension([lowSalaryGroupI], standardBirthDate);
         const highNormalResult = calculateMonthlyPension([highSalaryNormal], standardBirthDate);
         const highGroupIResult = calculateMonthlyPension([highSalaryGroupI], standardBirthDate);
 
-        // The ratio between Group I and normal should be the same regardless of salary
-        const lowRatio = lowGroupIResult.details.contributionPoints / lowNormalResult.details.contributionPoints;
-        const highRatio = highGroupIResult.details.contributionPoints / highNormalResult.details.contributionPoints;
+        // Under Art. 88, both low and high earners gain the same flat +0.50 pts/year (+10.00 over 20 years)
+        const lowDelta = lowGroupIResult.details.contributionPoints - lowNormalResult.details.contributionPoints;
+        const highDelta = highGroupIResult.details.contributionPoints - highNormalResult.details.contributionPoints;
 
-        expect(lowRatio).toBeCloseTo(highRatio, 2);
+        expect(lowDelta).toBeCloseTo(10.0, 2);
+        expect(highDelta).toBeCloseTo(10.0, 2);
       });
     });
 
@@ -374,36 +369,32 @@ describe('Working Conditions Calculations', () => {
 
   describe('Pension Calculation Integration', () => {
     describe('working conditions should affect final pension amount', () => {
-      it('Group I pension should be 50% higher than normal (contribution points)', () => {
-        const normalPeriod = createContributionPeriod('2000-01-01', '2020-01-01', 5000, 'normal');
-        const groupIPeriod = createContributionPeriod('2000-01-01', '2020-01-01', 5000, 'groupI');
+      it('Group I pension should add +0.50 contribution points per year', () => {
+        const normalPeriod = createContributionPeriod('2000-01-01', '2019-12-31', 5000, 'normal');
+        const groupIPeriod = createContributionPeriod('2000-01-01', '2019-12-31', 5000, 'groupI');
 
         const normalResult = calculateMonthlyPension([normalPeriod], standardBirthDate);
         const groupIResult = calculateMonthlyPension([groupIPeriod], standardBirthDate);
 
-        // Since pension = totalPoints * REFERENCE_VALUE_2024, and contribution points are 50% higher
-        // The difference in pension should reflect the bonus in contribution points
-        // Note: stability points are the same, so total ratio won't be exactly 1.5
-        expect(groupIResult.details.contributionPoints).toBeCloseTo(normalResult.details.contributionPoints * 1.5, 1);
+        expect(groupIResult.details.contributionPoints).toBeCloseTo(normalResult.details.contributionPoints + 10.0, 2);
       });
 
-      it('Group II pension should be 25% higher than normal (contribution points)', () => {
-        const normalPeriod = createContributionPeriod('2000-01-01', '2020-01-01', 5000, 'normal');
-        const groupIIPeriod = createContributionPeriod('2000-01-01', '2020-01-01', 5000, 'groupII');
+      it('Group II pension should add +0.25 contribution points per year', () => {
+        const normalPeriod = createContributionPeriod('2000-01-01', '2019-12-31', 5000, 'normal');
+        const groupIIPeriod = createContributionPeriod('2000-01-01', '2019-12-31', 5000, 'groupII');
 
         const normalResult = calculateMonthlyPension([normalPeriod], standardBirthDate);
         const groupIIResult = calculateMonthlyPension([groupIIPeriod], standardBirthDate);
 
-        expect(groupIIResult.details.contributionPoints).toBeCloseTo(normalResult.details.contributionPoints * 1.25, 1);
+        expect(groupIIResult.details.contributionPoints).toBeCloseTo(normalResult.details.contributionPoints + 5.0, 2);
       });
 
-      it('pension formula should use REFERENCE_VALUE_2024', () => {
-        const period = createContributionPeriod('2000-01-01', '2020-01-01', 5000, 'normal');
+      it('pension formula should use REFERENCE_VALUE_2024 with Art. 83(2) ceil rounding', () => {
+        const period = createContributionPeriod('2000-01-01', '2019-12-31', 5000, 'normal');
         const result = calculateMonthlyPension([period], standardBirthDate);
 
-        // monthlyPension should equal totalPoints * REFERENCE_VALUE_2024
-        const expectedPension = result.details.totalPoints * REFERENCE_VALUE_2024;
-        expect(result.monthlyPension).toBeCloseTo(expectedPension, 2);
+        const expectedPension = Math.ceil(result.details.totalPoints * REFERENCE_VALUE_2024);
+        expect(result.monthlyPension).toBe(expectedPension);
       });
     });
 
@@ -471,8 +462,8 @@ describe('Working Conditions Calculations', () => {
       expect(SPECIAL_CONDITIONS_BONUS).toBe(0.50);
     });
 
-    it('REFERENCE_VALUE_2024 should be 81.03', () => {
-      expect(REFERENCE_VALUE_2024).toBe(81.03);
+    it('REFERENCE_VALUE_2024 should be 81', () => {
+      expect(REFERENCE_VALUE_2024).toBe(81);
     });
 
     it('MINIMUM_CONTRIBUTION_YEARS should be 15', () => {

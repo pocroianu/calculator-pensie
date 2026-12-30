@@ -9,12 +9,16 @@ import { TrendingUp } from 'lucide-preact';
 interface Props {
   contributionPeriods: ContributionPeriod[];
   birthDate: string;
+  contributesToPillarII?: boolean;
 }
 
-const CumulativePointsChart: Preact.FC<Props> = ({ contributionPeriods }) => {
+const CumulativePointsChart: Preact.FC<Props> = ({ contributionPeriods, contributesToPillarII = false }) => {
   const { t } = useTranslation();
 
-  const chartData = Preact.useMemo(() => cumulativePointsByYear(contributionPeriods), [contributionPeriods]);
+  const chartData = Preact.useMemo(
+    () => cumulativePointsByYear(contributionPeriods, { contributesToPillarII }),
+    [contributionPeriods, contributesToPillarII]
+  );
 
   // If no data, show placeholder
   if (!chartData || chartData.length === 0) {

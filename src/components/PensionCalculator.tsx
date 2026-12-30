@@ -139,6 +139,9 @@ const PensionCalculator = forwardRef<PensionCalculatorRef, PensionCalculatorProp
     handleInputChange('birthDate', next.birthDate);
     handleInputChange('retirementYear', next.retirementYear);
     handleInputChange('contributionPeriods', next.contributionPeriods);
+    handleInputChange('gender', next.gender ?? 'unspecified');
+    handleInputChange('contributesToPillarII', Boolean(next.contributesToPillarII));
+    handleInputChange('childrenCount', next.childrenCount ?? 0);
   }, [handleInputChange]);
 
   // CSV adds to the person's own periods, never to the example
@@ -262,7 +265,8 @@ const PensionCalculator = forwardRef<PensionCalculatorRef, PensionCalculatorProp
 
         <ErrorBoundary title={t('error.calculationError')} description={t('error.calculationErrorDescription')}>
           <PensionStats
-            standardAge={parameters.retirementAge}
+            standardAge={pensionDetails.effectiveRetirementAgeYears ?? parameters.retirementAge}
+            standardAgeMonths={pensionDetails.effectiveRetirementAgeMonths ?? 0}
             pensionDetails={pensionDetails}
             inputs={inputs}
             isSample={isSample}
@@ -311,6 +315,7 @@ const PensionCalculator = forwardRef<PensionCalculatorRef, PensionCalculatorProp
                     className="print-charts-section"
                     contributionPeriods={inputs.contributionPeriods}
                     birthDate={inputs.birthDate}
+                    contributesToPillarII={inputs.contributesToPillarII}
                   />
                 </Suspense>
               </ErrorBoundary>

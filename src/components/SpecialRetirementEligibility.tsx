@@ -1,28 +1,32 @@
 import Preact, { useState, useMemo } from 'preact/compat';
 import { Shield, ChevronDown, ChevronUp, AlertCircle, CheckCircle, Clock, Award } from 'lucide-preact';
 import { useTranslation } from '../i18n/useTranslation';
-import { ContributionPeriod, SpecialRetirementAnalysis } from '../types/pensionTypes';
-import { calculateSpecialRetirementEligibility, RETIREMENT_AGE } from '../utils/pensionCalculations';
+import { ContributionPeriod, Gender, SpecialRetirementAnalysis } from '../types/pensionTypes';
+import { calculateSpecialRetirementEligibility } from '../utils/pensionCalculations';
 import { formatYears } from '../utils/formatters';
 
 interface Props {
   contributionPeriods: ContributionPeriod[];
   birthDate: string;
   totalContributiveYears: number;
+  gender?: Gender;
+  childrenCount?: number;
 }
 
 const SpecialRetirementEligibility: Preact.FC<Props> = ({
   contributionPeriods,
   birthDate,
-  totalContributiveYears
+  totalContributiveYears,
+  gender,
+  childrenCount,
 }) => {
   const { t } = useTranslation();
   const [isExpanded, setIsExpanded] = useState(false);
 
-  // Calculate special retirement eligibility
+  // Calculate special retirement eligibility per Legea nr. 360/2023 Art. 48 Tables 1 & 2
   const analysis: SpecialRetirementAnalysis = useMemo(() => {
-    return calculateSpecialRetirementEligibility(contributionPeriods, birthDate, totalContributiveYears);
-  }, [contributionPeriods, birthDate, totalContributiveYears]);
+    return calculateSpecialRetirementEligibility(contributionPeriods, birthDate, totalContributiveYears, { gender, childrenCount });
+  }, [contributionPeriods, birthDate, totalContributiveYears, gender, childrenCount]);
 
   // Filter to only show categories with some years worked
   const relevantCategories = analysis.eligibilities.filter(e => e.yearsInSpecialConditions > 0);
@@ -94,7 +98,7 @@ const SpecialRetirementEligibility: Preact.FC<Props> = ({
               </div>
               <div className="text-right">
                 <p className="text-lg font-bold text-blue-700">
-                  {RETIREMENT_AGE} {t('common.years')}
+                  {analysis.standardRetirementAge} {t('common.years')}
                 </p>
               </div>
             </div>
@@ -227,7 +231,7 @@ const SpecialRetirementEligibility: Preact.FC<Props> = ({
                 <p className="text-sm text-purple-100">
                   {t('pension.specialRetirement.bestOptionDetails', {
                     age: analysis.earliestSpecialRetirementAge,
-                    reduction: RETIREMENT_AGE - analysis.earliestSpecialRetirementAge
+                    reduction: Number((analysis.standardRetirementAge - analysis.earliestSpecialRetirementAge).toFixed(1))
                   })}
                 </p>
               </div>

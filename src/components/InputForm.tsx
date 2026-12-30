@@ -1,12 +1,13 @@
 import { useMemo, useState, useCallback, useEffect, forwardRef, useImperativeHandle, useRef } from 'preact/compat';
 import { Plus, AlertCircle, AlertTriangle } from 'lucide-preact';
 import { Button, Card } from '@pocroianu/ui/preact';
-import { PensionInputs, ContributionPeriod as ContributionPeriodType } from '../types/pensionTypes';
+import { PensionInputs, ContributionPeriod as ContributionPeriodType, Gender } from '../types/pensionTypes';
 import ContributionPeriod from './ContributionPeriod';
 import PeriodTemplatesPanel from './PeriodTemplatesPanel';
 import SaveTemplateModal from './SaveTemplateModal';
 import TouchDatePicker from './TouchDatePicker';
-import { RETIREMENT_AGE } from '../utils/pensionCalculations';
+import { getStandardRetirementSchedule, getChildrenAgeReductionMonths, applyAgeReductions } from '../data/retirementSchedule';
+import { parseIsoDateParts } from '../data/historicalSalaries';
 import { getPeriodTitle } from '../utils/periodDisplay';
 import { useTranslation } from '../i18n/useTranslation';
 import {
@@ -120,23 +121,54 @@ const InputForm = forwardRef<InputFormRef, InputFormProps>(({ inputs, onChange }
     addButton()?.focus();
   };
 
-  const suggestYear = (birthDate: string) => {
-    const year = isValidDate(birthDate) ? new Date(birthDate).getFullYear() : 0;
-    return year > 1900 ? year + RETIREMENT_AGE : null;
+  const suggestYear = (birthDate: string, gender: Gender | undefined = inputs.gender, childrenCount: number = inputs.childrenCount ?? 0) => {
+    if (!isValidDate(birthDate)) return null;
+    const parts = parseIsoDateParts(birthDate);
+    if (!parts || parts.year <= 1900) return null;
+    const schedule = getStandardRetirementSchedule(birthDate, gender);
+    const reductionMonths = getChildrenAgeReductionMonths(gender, childrenCount, true);
+    const effective = applyAgeReductions(schedule.retirementAgeYears, schedule.retirementAgeMonths, reductionMonths, gender);
+    const totalMonths = parts.month + effective.months;
+    return parts.year + effective.years + Math.floor(totalMonths / 12);
   };
   const suggestedYear = suggestYear(inputs.birthDate);
 
-  // Keep the year in step with the birth date until someone picks their own.
+  // Keep the year in step with the birth date & Anexa 5 schedule until someone picks their own.
   const autoYear = useRef<number | null>(null);
-  const handleBirthDateChange = (date: string) => {
-    onChange('birthDate', date);
-    const next = suggestYear(date);
+  const syncSuggestedYear = (next: number | null) => {
     const current = inputs.retirementYear;
     if (next && next !== current && (!current || current === autoYear.current || current === suggestedYear)) {
       autoYear.current = next;
       onChange('retirementYear', next);
     }
   };
+
+  const handleBirthDateChange = (date: string) => {
+    onChange('birthDate', date);
+    syncSuggestedYear(suggestYear(date, inputs.gender, inputs.childrenCount ?? 0));
+  };
+
+  const handleGenderChange = (gender: Gender) => {
+    lightTap();
+    onChange('gender', gender);
+    const nextChildren = gender === 'female' ? (inputs.childrenCount ?? 0) : 0;
+    if (gender !== 'female' && (inputs.childrenCount ?? 0) > 0) {
+      onChange('childrenCount', 0);
+    }
+    syncSuggestedYear(suggestYear(inputs.birthDate, gender, nextChildren));
+  };
+
+  const handleChildrenChange = (count: number) => {
+    lightTap();
+    onChange('childrenCount', count);
+    syncSuggestedYear(suggestYear(inputs.birthDate, inputs.gender, count));
+  };
+
+  const currentGender: Gender = inputs.gender ?? 'unspecified';
+  const currentPillarII = Boolean(inputs.contributesToPillarII);
+  const currentChildren = inputs.childrenCount ?? 0;
+  const birthParts = inputs.birthDate ? parseIsoDateParts(inputs.birthDate) : null;
+  const pillarIILikelyMandatory = Boolean(birthParts && birthParts.year >= 1973);
 
   const birthDateError = !inputs.birthDate ? null
     : !isValidDate(inputs.birthDate) ? t('validation.invalidDate')
@@ -213,6 +245,81 @@ const InputForm = forwardRef<InputFormRef, InputFormProps>(({ inputs, onChange }
             )}
           </div>
           <p id="retirement-year-hint" className="field-hint">{t('guide.steps.aboutText')} {t('guide.steps.yearNote')}</p>
+
+          <div className="personal-extras">
+            <fieldset>
+              <legend>
+                {t('pension.personalInfo.gender.label')} <span className="optional">({t('common.optional')})</span>
+              </legend>
+              <div className="choice-row" data-testid="gender-selector">
+                {(['unspecified', 'female', 'male'] as const).map(value => (
+                  <button
+                    key={value}
+                    type="button"
+                    className="choice"
+                    aria-pressed={currentGender === value}
+                    onClick={() => handleGenderChange(value)}
+                    data-testid={`gender-${value}`}
+                  >
+                    <span>{t(`pension.personalInfo.gender.${value}`)}</span>
+                  </button>
+                ))}
+              </div>
+              <p className="field-hint">{t('pension.personalInfo.gender.hint')}</p>
+            </fieldset>
+
+            <fieldset>
+              <legend>{t('pension.personalInfo.pillarII.label')}</legend>
+              <div className="choice-row" data-testid="pillar2-selector">
+                <button
+                  type="button"
+                  className="choice"
+                  aria-pressed={!currentPillarII}
+                  onClick={() => { lightTap(); onChange('contributesToPillarII', false); }}
+                  data-testid="pillar2-no"
+                >
+                  <span>{t('pension.personalInfo.pillarII.no')}</span>
+                </button>
+                <button
+                  type="button"
+                  className="choice"
+                  aria-pressed={currentPillarII}
+                  onClick={() => { lightTap(); onChange('contributesToPillarII', true); }}
+                  data-testid="pillar2-yes"
+                >
+                  <span>{t('pension.personalInfo.pillarII.yes')}</span>
+                </button>
+              </div>
+              <p className="field-hint">
+                {pillarIILikelyMandatory
+                  ? t('pension.personalInfo.pillarII.mandatoryHint')
+                  : t('pension.personalInfo.pillarII.hint')}
+              </p>
+            </fieldset>
+
+            {currentGender === 'female' && (
+              <fieldset className="personal-extras-full">
+                <legend>
+                  {t('pension.personalInfo.children.label')} <span className="optional">({t('common.optional')})</span>
+                </legend>
+                <div className="choice-row" data-testid="children-selector">
+                  {[0, 1, 2, 3, 4, 5, 6, 7].map(count => (
+                    <button
+                      key={count}
+                      type="button"
+                      className="choice"
+                      aria-pressed={currentChildren === count}
+                      onClick={() => handleChildrenChange(count)}
+                      data-testid={`children-${count}`}
+                    >
+                      <span>{count === 7 ? '7+' : String(count)}</span>
+                    </button>
+                  ))}
+                </div>
+                <p className="field-hint">{t('pension.personalInfo.children.hint')}</p>
+              </fieldset>
+            )}
+          </div>
         </div>
       </Card>
 

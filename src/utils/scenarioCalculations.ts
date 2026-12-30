@@ -204,7 +204,12 @@ export function calculateScenarioResults(
 ): { monthlyPension: number; yearlyPension: number; details: PensionDetails } {
   const { monthlyPension, details } = calculateMonthlyPension(
     modifiedInputs.contributionPeriods,
-    modifiedInputs.birthDate
+    modifiedInputs.birthDate,
+    {
+      gender: modifiedInputs.gender,
+      contributesToPillarII: modifiedInputs.contributesToPillarII,
+      childrenCount: modifiedInputs.childrenCount,
+    }
   );
 
   return {

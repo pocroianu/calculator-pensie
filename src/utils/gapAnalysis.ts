@@ -13,7 +13,7 @@ import {
   GapFillStrategy,
   GapAnalysisResult,
 } from '../types/pensionTypes';
-import { REFERENCE_VALUE_2024 } from './pensionCalculations';
+import { getReferenceValue } from './pensionCalculations';
 import { hashContributionPeriods } from './memoization';
 
 // Cache for gap analysis results
@@ -157,7 +157,7 @@ export const identifyGaps = (
       const gapEndStr = gapEnd.toISOString().split('T')[0];
 
       const impactOnPoints = calculateGapPointsImpact(gapStartStr, gapEndStr);
-      const impactOnMonthlyPension = impactOnPoints * REFERENCE_VALUE_2024;
+      const impactOnMonthlyPension = impactOnPoints * getReferenceValue();
 
       gaps.push({
         startDate: gapStartStr,
@@ -190,7 +190,7 @@ export const identifyGaps = (
         const gapEndStr = gapEnd.toISOString().split('T')[0];
 
         const impactOnPoints = calculateGapPointsImpact(gapStartStr, gapEndStr);
-        const impactOnMonthlyPension = impactOnPoints * REFERENCE_VALUE_2024;
+        const impactOnMonthlyPension = impactOnPoints * getReferenceValue();
 
         gaps.unshift({
           startDate: gapStartStr,
@@ -223,7 +223,7 @@ export const identifyGaps = (
         const gapEndStr = analysisEndDate.toISOString().split('T')[0];
 
         const impactOnPoints = calculateGapPointsImpact(gapStartStr, gapEndStr);
-        const impactOnMonthlyPension = impactOnPoints * REFERENCE_VALUE_2024;
+        const impactOnMonthlyPension = impactOnPoints * getReferenceValue();
 
         gaps.push({
           startDate: gapStartStr,
@@ -267,7 +267,7 @@ export const suggestGapFillingStrategies = (
       description: 'voluntaryContributions',
       yearsToAdd: Math.min(totalGapYears, 5),
       estimatedPointGain: estimatedPoints,
-      estimatedPensionIncrease: estimatedPoints * REFERENCE_VALUE_2024,
+      estimatedPensionIncrease: estimatedPoints * getReferenceValue(),
       feasibility: 'medium',
     });
   }
@@ -292,7 +292,7 @@ export const suggestGapFillingStrategies = (
       description: 'partTimeWork',
       yearsToAdd: recentGapYears,
       estimatedPointGain: estimatedPoints,
-      estimatedPensionIncrease: estimatedPoints * REFERENCE_VALUE_2024,
+      estimatedPensionIncrease: estimatedPoints * getReferenceValue(),
       feasibility: 'high',
     });
   }
@@ -312,7 +312,7 @@ export const suggestGapFillingStrategies = (
       description: 'childCareCredit',
       yearsToAdd: childCareYears,
       estimatedPointGain: estimatedPoints,
-      estimatedPensionIncrease: estimatedPoints * REFERENCE_VALUE_2024,
+      estimatedPensionIncrease: estimatedPoints * getReferenceValue(),
       feasibility: 'medium',
     });
   }
@@ -336,7 +336,7 @@ export const suggestGapFillingStrategies = (
         description: 'universityCredit',
         yearsToAdd: universityYears,
         estimatedPointGain: estimatedPoints,
-        estimatedPensionIncrease: estimatedPoints * REFERENCE_VALUE_2024,
+        estimatedPensionIncrease: estimatedPoints * getReferenceValue(),
         feasibility: 'high',
       });
     }

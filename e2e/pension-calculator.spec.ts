@@ -716,4 +716,37 @@ test.describe('Guidance and settings', () => {
     await expect(page.locator('.charts-panel .pui-plot svg').first()).toBeVisible();
     await expect(page.getByTestId('birth-date-input')).toBeHidden();
   });
+
+  test('applies Pillar II adjustment, Anexa 5 gender/children schedule, and net tax breakdown', async ({ page }) => {
+    // Woman born in Jan 1967 -> Anexa 5 standard age is 63 (retirement year 2030)
+    await setDate(page, page.getByTestId('birth-date-input'), '1967-01-15');
+    await page.getByTestId('gender-female').click();
+    await expect(page.getByTestId('retirement-year-input')).toHaveValue('2030');
+
+    // Selecting 2 children reduces retirement age by 1 year (Art. 51) -> 2029
+    await expect(page.getByTestId('children-selector')).toBeVisible();
+    await page.getByTestId('children-2').click();
+    await expect(page.getByTestId('retirement-year-input')).toHaveValue('2029');
+
+    // Add a 20-year period with high salary so gross > 3,000 RON (CASS & tax apply)
+    await page.getByTestId('add-period-button').click();
+    await setDate(page, page.getByTestId('start-date-input-0'), '2006-01-01');
+    await setDate(page, page.getByTestId('end-date-input-0'), '2025-12-31');
+    await page.getByTestId('salary-input-0').fill('9000');
+
+    await expect(page.locator('.estimate-amount')).toBeVisible();
+    const grossWithoutPillar2 = await amount(page);
+    expect(grossWithoutPillar2).toBeGreaterThan(3000);
+
+    // Net pension readout should be visible and strictly less than gross above 3,000 RON
+    const netEl = page.getByTestId('net-pension-estimate');
+    await expect(netEl).toBeVisible();
+    const netValue = Number((await netEl.locator('strong').textContent())?.replace(/\D/g, ''));
+    expect(netValue).toBeGreaterThan(3000);
+    expect(netValue).toBeLessThan(grossWithoutPillar2);
+
+    // Enabling Pillar II reduces Pillar I points from May 2008 onwards (Art. 85(12))
+    await page.getByTestId('pillar2-yes').click();
+    await expect.poll(async () => await amount(page)).toBeLessThan(grossWithoutPillar2);
+  });
 });

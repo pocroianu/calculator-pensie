@@ -24,17 +24,29 @@ export interface VPRConfig {
   updatedBy?: string;
 }
 
-// Default VPR configuration with historical values
+// Default VPR configuration with historical values (Legea nr. 360/2023 Art. 84(2), OUG 156/2024, Legea 141/2025)
 export const DEFAULT_VPR_CONFIG: VPRConfig = {
-  currentYear: 2024,
-  currentValue: 81.03,
-  effectiveDate: '2024-09-01',
+  currentYear: 2026,
+  currentValue: 81,
+  effectiveDate: '2026-01-01',
   historicalValues: [
     {
+      year: 2026,
+      value: 81,
+      effectiveDate: '2026-01-01',
+      description: 'Menținut la 81 RON conform Legii nr. 141/2025'
+    },
+    {
+      year: 2025,
+      value: 81,
+      effectiveDate: '2025-01-01',
+      description: 'Menținut la 81 RON conform OUG nr. 156/2024'
+    },
+    {
       year: 2024,
-      value: 81.03,
+      value: 81,
       effectiveDate: '2024-09-01',
-      description: 'VPR = 2.032 RON / 25 = 81.03 RON'
+      description: 'VPR stabilit prin Legea nr. 360/2023 art. 84 alin. (2) = 81 RON'
     },
     {
       year: 2023,
@@ -66,6 +78,10 @@ export function getVPRConfig(): VPRConfig {
       const config = JSON.parse(stored) as VPRConfig;
       // Validate the config has required fields
       if (config.currentYear && config.currentValue && config.effectiveDate) {
+        // Migrate untouched legacy system default (81.03) to exact legal VPR (81 RON)
+        if (config.updatedBy === 'system' && config.currentValue === 81.03) {
+          return DEFAULT_VPR_CONFIG;
+        }
         return config;
       }
     }

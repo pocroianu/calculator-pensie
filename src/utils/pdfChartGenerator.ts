@@ -126,9 +126,10 @@ function renderChartToImage(
 export function generateCumulativePointsChart(
   contributionPeriods: ContributionPeriod[],
   _birthDate: string,
-  t: TranslateFunction
+  t: TranslateFunction,
+  contributesToPillarII: boolean = false
 ): ChartImageData | null {
-  const rows = cumulativePointsByYear(contributionPeriods);
+  const rows = cumulativePointsByYear(contributionPeriods, { contributesToPillarII });
   if (!rows.length) return null;
   const labels = rows.map(row => String(row.year));
   const totalPoints = rows.map(row => row.totalPoints);
@@ -576,10 +577,11 @@ export function generateSalaryHistoryChart(
 export function generateAllChartImages(
   contributionPeriods: ContributionPeriod[],
   birthDate: string,
-  t: TranslateFunction
+  t: TranslateFunction,
+  contributesToPillarII: boolean = false
 ): PdfChartImages {
   return {
-    cumulativePointsChart: generateCumulativePointsChart(contributionPeriods, birthDate, t) ?? undefined,
+    cumulativePointsChart: generateCumulativePointsChart(contributionPeriods, birthDate, t, contributesToPillarII) ?? undefined,
     contributionTypePieChart: generateContributionTypePieChart(contributionPeriods, t) ?? undefined,
     periodTypePieChart: generatePeriodTypePieChart(contributionPeriods, t) ?? undefined,
     salaryHistoryChart: generateSalaryHistoryChart(contributionPeriods, t) ?? undefined,
